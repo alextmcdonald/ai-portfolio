@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   MoreHorizontal,
   Send,
@@ -33,8 +33,23 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
+  const [pillRect, setPillRect] = useState<{ left: number; width: number } | null>(null);
 
   const menuRef = useRef<HTMLDivElement>(null);
+  const navBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const handleNavHover = (id: string) => {
+    setHoveredNavId(id);
+    const btn = navBtnRefs.current[id];
+    if (btn) {
+      setPillRect({ left: btn.offsetLeft, width: btn.offsetWidth });
+    }
+  };
+
+  const handleNavLeave = () => {
+    setHoveredNavId(null);
+    setPillRect(null);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -83,55 +98,67 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </div>
 
       {/* Center: Work, About, Contact Navigation Links */}
-      <LayoutGroup id="header-primary-nav">
-        <nav
-          aria-label="Primary navigation"
-          onMouseLeave={() => setHoveredNavId(null)}
-          className="flex items-center gap-1.5 sm:gap-2.5 justify-self-center"
-        >
-          {[
-            { id: 'work', label: 'Work' },
-            { id: 'resume', label: 'About' },
-            { id: 'contact', label: 'Contact' }
-          ].map((nav) => {
-            const isHovered = hoveredNavId === nav.id;
-            return (
-              <button
-                key={nav.id}
-                type="button"
-                onMouseEnter={() => setHoveredNavId(nav.id)}
-                onFocus={() => setHoveredNavId(nav.id)}
-                onBlur={() => setHoveredNavId(null)}
-                onClick={() => {
-                  sounds.playTap();
-                  onScrollToSection(nav.id);
-                }}
-                className={`relative isolate px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 ${
-                  isLightMode
-                    ? isHovered
-                      ? 'text-[#111111]'
-                      : 'text-stone-500 hover:text-[#111111]'
-                    : isHovered
-                      ? 'text-white'
-                      : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                {isHovered && (
-                  <motion.span
-                    layoutId="headerNavHoverBg"
-                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                    className={`absolute inset-0 rounded-full -z-10 ${
-                      isLightMode ? 'bg-[#f5f5f5]' : 'bg-white/[0.08]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{nav.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </LayoutGroup>
+      <nav
+        aria-label="Primary navigation"
+        onMouseLeave={handleNavLeave}
+        className="relative flex items-center gap-1.5 sm:gap-2.5 justify-self-center"
+      >
+        <AnimatePresence>
+          {pillRect && (
+            <motion.div
+              key="header-nav-hover-pill"
+              initial={{ opacity: 0, left: pillRect.left, width: pillRect.width, scale: 0.96 }}
+              animate={{ opacity: 1, left: pillRect.left, width: pillRect.width, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{
+                left: { type: 'spring', stiffness: 450, damping: 34 },
+                width: { type: 'spring', stiffness: 450, damping: 34 },
+                opacity: { duration: 0.14 },
+                scale: { duration: 0.14 }
+              }}
+              className={`pointer-events-none absolute inset-y-0 rounded-full z-0 ${
+                isLightMode ? 'bg-[#f5f5f5]' : 'bg-white/[0.08]'
+              }`}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
+
+        {[
+          { id: 'work', label: 'Work' },
+          { id: 'resume', label: 'About' },
+          { id: 'contact', label: 'Contact' }
+        ].map((nav) => {
+          const isHovered = hoveredNavId === nav.id;
+          return (
+            <button
+              key={nav.id}
+              ref={(el) => {
+                navBtnRefs.current[nav.id] = el;
+              }}
+              type="button"
+              onMouseEnter={() => handleNavHover(nav.id)}
+              onFocus={() => handleNavHover(nav.id)}
+              onBlur={handleNavLeave}
+              onClick={() => {
+                sounds.playTap();
+                onScrollToSection(nav.id);
+              }}
+              className={`relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 ${
+                isLightMode
+                  ? isHovered
+                    ? 'text-[#111111]'
+                    : 'text-stone-500 hover:text-[#111111]'
+                  : isHovered
+                    ? 'text-white'
+                    : 'text-neutral-400 hover:text-white'
+              }`}
+            >
+              {nav.label}
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Right: Theme Toggle + Minimal Ellipsis Menu */}
       <div className="relative justify-self-end flex items-center gap-1" ref={menuRef}>
