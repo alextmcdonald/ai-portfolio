@@ -73,10 +73,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           Get in touch
         </h2>
         <span
-          className={`text-xs font-mono rounded-md px-2.5 py-1 self-start sm:self-auto ${
+          className={`text-xs font-mono rounded-md px-3 py-1.5 self-start sm:self-auto ${
             isLightMode
-              ? 'text-emerald-700 bg-[#CEFFF2]'
-              : 'text-[#111111] bg-[#CEFFF2]'
+              ? 'text-emerald-700 bg-[#D2FFF9]'
+              : 'text-white bg-[#0E3B35]'
           }`}
         >
           {DESIGNER_INFO.status}

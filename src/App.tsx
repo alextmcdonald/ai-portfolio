@@ -220,8 +220,10 @@ export default function App() {
 
   return (
     <div
-      className={`relative min-h-screen transition-colors duration-250 selection:bg-[#CEFFF2] selection:text-[#111111] ${
-        isLightMode ? 'bg-white text-[#111111]' : 'bg-[#0A0A0A] text-neutral-100'
+      className={`relative min-h-screen transition-colors duration-250 ${
+        isLightMode
+          ? 'bg-white text-[#111111] selection:bg-[#D2FFF9] selection:text-[#111111]'
+          : 'bg-[#0A0A0A] text-neutral-100 selection:bg-[#0E3B35] selection:text-white'
       }`}
     >
       {/* Initial Minimal Loading Screen */}

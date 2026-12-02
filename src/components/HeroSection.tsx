@@ -161,7 +161,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <motion.span
                 layout
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="relative inline-block overflow-hidden rounded-xl sm:rounded-2xl bg-[#CEFFF2] px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline"
+                className={`relative inline-block overflow-hidden rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline ${
+                  isLightMode ? 'bg-[#D2FFF9]' : 'bg-[#0E3B35]'
+                }`}
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
@@ -171,7 +173,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     animate={{ y: '0%', opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="inline-block text-[#111111]"
+                    className={`inline-block ${isLightMode ? 'text-[#111111]' : 'text-white'}`}
                   >
                     {currentWord}
                   </motion.span>
@@ -213,9 +215,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <motion.div
               animate={{ rotate: avatarRotation }}
               transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-              className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border ${
-                isLightMode ? 'border-black/10' : 'border-white/15'
-              }`}
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden"
             >
               <img
                 src={isLightMode ? DESIGNER_INFO.avatarLightUrl || DESIGNER_INFO.avatarUrl : DESIGNER_INFO.avatarUrl}
@@ -268,8 +268,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     )}
                   </AnimatePresence>
 
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 flex items-center justify-center transition-transform duration-150 hover:scale-110">
-                    <span className={`w-2 h-2 rounded-full ${isLightMode ? 'bg-emerald-600' : 'bg-emerald-400'}`} />
+                  <span className="relative w-5 h-5 rounded-full bg-emerald-500/15 flex items-center justify-center">
+                    <span
+                      className={`animate-ping [animation-duration:2.2s] absolute inline-flex w-3 h-3 rounded-full opacity-75 ${
+                        isLightMode ? 'bg-emerald-500' : 'bg-emerald-400'
+                      }`}
+                    />
+                    <span className={`relative w-2 h-2 rounded-full ${isLightMode ? 'bg-emerald-600' : 'bg-emerald-400'}`} />
                   </span>
                 </div>
 
@@ -307,7 +312,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     )}
                   </AnimatePresence>
 
-                  <span className="text-[13px] leading-none transition-transform duration-150 hover:scale-110">
+                  <span className="text-[13px] leading-none">
                     📍
                   </span>
                 </div>
@@ -347,7 +352,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </AnimatePresence>
 
                   <Zap
-                    className="w-3.5 h-3.5 text-amber-400 fill-amber-400 transition-transform duration-150 hover:scale-110"
+                    className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -390,10 +395,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src="/assets/aistudio/image_27796d7c.png"
                     alt="Info"
-                    className={`w-3.5 h-3.5 object-contain transition-opacity ${
+                    className={`w-3.5 h-3.5 object-contain ${
                       isLightMode
-                        ? 'opacity-60 hover:opacity-100'
-                        : 'invert opacity-65 hover:opacity-100'
+                        ? 'opacity-60'
+                        : 'invert opacity-65'
                     }`}
                     draggable={false}
                   />

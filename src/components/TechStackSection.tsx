@@ -120,10 +120,6 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
   return (
     <div className={`py-8 border-y ${isLightMode ? 'border-black/[0.06]' : 'border-white/[0.08]'}`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <span className={`text-xs font-mono tracking-wide ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-          Core tech stack
-        </span>
-
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {TECH_ITEMS.map((item) => {
             const isHovered = hoveredId === item.id;
@@ -174,6 +170,10 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
             );
           })}
         </div>
+
+        <span className={`text-xs font-mono tracking-wide shrink-0 ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+          Core tech stack
+        </span>
       </div>
     </div>
   );
