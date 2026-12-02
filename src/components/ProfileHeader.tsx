@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, LayoutGroup } from 'motion/react';
 import {
   MoreHorizontal,
   Send,
@@ -32,6 +32,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   onToggleTheme
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
 
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -82,29 +83,55 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </div>
 
       {/* Center: Work, About, Contact Navigation Links */}
-      <nav aria-label="Primary navigation" className="flex items-center gap-4 sm:gap-7 justify-self-center">
-        {[
-          { id: 'work', label: 'Work' },
-          { id: 'resume', label: 'About' },
-          { id: 'contact', label: 'Contact' }
-        ].map((nav) => (
-          <button
-            key={nav.id}
-            type="button"
-            onClick={() => {
-              sounds.playTap();
-              onScrollToSection(nav.id);
-            }}
-            className={`text-xs sm:text-sm font-medium hover:underline underline-offset-4 transition-colors cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 py-1 ${
-              isLightMode
-                ? 'text-stone-500 hover:text-[#111111]'
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            {nav.label}
-          </button>
-        ))}
-      </nav>
+      <LayoutGroup id="header-primary-nav">
+        <nav
+          aria-label="Primary navigation"
+          onMouseLeave={() => setHoveredNavId(null)}
+          className="flex items-center gap-1.5 sm:gap-2.5 justify-self-center"
+        >
+          {[
+            { id: 'work', label: 'Work' },
+            { id: 'resume', label: 'About' },
+            { id: 'contact', label: 'Contact' }
+          ].map((nav) => {
+            const isHovered = hoveredNavId === nav.id;
+            return (
+              <button
+                key={nav.id}
+                type="button"
+                onMouseEnter={() => setHoveredNavId(nav.id)}
+                onFocus={() => setHoveredNavId(nav.id)}
+                onBlur={() => setHoveredNavId(null)}
+                onClick={() => {
+                  sounds.playTap();
+                  onScrollToSection(nav.id);
+                }}
+                className={`relative isolate px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 ${
+                  isLightMode
+                    ? isHovered
+                      ? 'text-[#111111]'
+                      : 'text-stone-500 hover:text-[#111111]'
+                    : isHovered
+                      ? 'text-white'
+                      : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                {isHovered && (
+                  <motion.span
+                    layoutId="headerNavHoverBg"
+                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                    className={`absolute inset-0 rounded-full -z-10 ${
+                      isLightMode ? 'bg-[#f5f5f5]' : 'bg-white/[0.08]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{nav.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </LayoutGroup>
 
       {/* Right: Theme Toggle + Minimal Ellipsis Menu */}
       <div className="relative justify-self-end flex items-center gap-1" ref={menuRef}>

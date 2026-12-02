@@ -116,7 +116,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
       {/* Section Header */}
       <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
         <h2
-          className={`text-2xl sm:text-4xl font-normal tracking-[-0.03em] ${
+          className={`text-2xl sm:text-4xl font-medium tracking-[-1.5px] ${
             isLightMode ? 'text-[#111111]' : 'text-white'
           }`}
         >

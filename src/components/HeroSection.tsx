@@ -156,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               isLightMode ? 'text-[#111111]' : 'text-white'
             }`}
           >
-            <span className="block">Design partner for</span>
+            <span className="block font-medium tracking-[-4px]">Design partner for</span>
             <span className="inline-flex items-baseline justify-center flex-wrap gap-x-3 mt-1">
               <motion.span
                 layout
@@ -177,7 +177,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </motion.span>
                 </AnimatePresence>
               </motion.span>
-              <span>teams</span>
+              <span className="font-medium tracking-[-4px]">teams</span>
             </span>
           </h1>
         </div>
@@ -455,7 +455,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`w-full text-lg sm:text-2xl font-normal leading-[1.6] min-h-[5.5rem] ${
+            className={`w-full text-lg sm:text-2xl font-normal tracking-[-1px] leading-[1.6] min-h-[5.5rem] ${
               isLightMode ? 'text-stone-700' : 'text-neutral-300'
             }`}
           >

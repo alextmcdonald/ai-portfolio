@@ -66,7 +66,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-12 sm:mb-14">
         <h2
-          className={`text-2xl sm:text-4xl font-normal tracking-[-0.03em] ${
+          className={`text-2xl sm:text-4xl font-medium tracking-[-1.5px] ${
             isLightMode ? 'text-[#111111]' : 'text-white'
           }`}
         >
