@@ -22,6 +22,8 @@ const ROTATING_WORDS = [
   'agile'
 ];
 
+const HERO_EMOJIS = ['✌️', '🚀', '🦾', '👁️', '👨‍💻', '🧌'];
+
 type AudienceId =
   | 'everyone'
   | 'recruiters'
@@ -79,6 +81,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const [wordsQueue, setWordsQueue] = useState<string[]>(() => [...ROTATING_WORDS]);
   const [wordIndex, setWordIndex] = useState(0);
+  const [heroEmojiIndex, setHeroEmojiIndex] = useState(0);
   const [activeAudience, setActiveAudience] = useState<AudienceId>('everyone');
   const [avatarRotation, setAvatarRotation] = useState(0);
   const [isStatusHovered, setIsStatusHovered] = useState(false);
@@ -150,7 +153,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         id="overview"
         className="min-h-[100svh] w-full flex flex-col justify-between items-center px-6 pt-20 pb-8"
       >
-        <div className="flex-1 flex items-center justify-center w-full">
+        <div className="flex-1 flex flex-col items-center justify-center w-full pb-8 sm:pb-12">
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playTap();
+              setHeroEmojiIndex((prev) => (prev + 1) % HERO_EMOJIS.length);
+            }}
+            aria-label="Cycle hero emoji"
+            className="relative mb-2 sm:mb-2.5 cursor-pointer bg-transparent border-0 p-1 select-none flex items-center justify-center focus:outline-none"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={heroEmojiIndex}
+                initial={{ opacity: 0, scale: 0.72, y: 4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.72, y: -4 }}
+                transition={{ duration: 0.11, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-block text-[54px] leading-none"
+              >
+                {HERO_EMOJIS[heroEmojiIndex]}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+
           <h1
             className={`text-center font-normal tracking-[-0.035em] leading-[1.15] text-[clamp(2.35rem,6vw,4.5rem)] text-balance select-none transition-colors ${
               isLightMode ? 'text-[#111111]' : 'text-white'
