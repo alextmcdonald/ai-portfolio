@@ -87,7 +87,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [isStatusHovered, setIsStatusHovered] = useState(false);
   const [isLocationHovered, setIsLocationHovered] = useState(false);
   const [isEnergyHovered, setIsEnergyHovered] = useState(false);
-  const [isInfoHovered, setIsInfoHovered] = useState(false);
   const [seattleTime, setSeattleTime] = useState<string>(() => {
     try {
       return new Intl.DateTimeFormat('en-US', {
@@ -182,8 +181,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               isLightMode ? 'text-[#111111]' : 'text-white'
             }`}
           >
-            <span className="block font-medium tracking-[-4px]">Design partner for</span>
-            <span className="inline-flex items-baseline justify-center flex-wrap gap-x-3 mt-1">
+            <span className="block font-medium tracking-[-2px] sm:tracking-[-3px] lg:tracking-[-4px]">Design partner for</span>
+            <span className="inline-flex items-baseline justify-center flex-wrap gap-x-1.5 sm:gap-x-2 lg:gap-x-3 mt-1">
               <motion.span
                 layout
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -205,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </motion.span>
                 </AnimatePresence>
               </motion.span>
-              <span className="font-medium tracking-[-4px]">teams</span>
+              <span className="font-medium tracking-[-2px] sm:tracking-[-3px] lg:tracking-[-4px]">teams</span>
             </span>
           </h1>
         </div>
@@ -381,52 +380,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
                     strokeWidth={1.5}
                     aria-hidden="true"
-                  />
-                </div>
-
-                {/* 4. Info Circle */}
-                <div
-                  className="relative inline-flex items-center justify-center cursor-pointer"
-                  onMouseEnter={() => setIsInfoHovered(true)}
-                  onMouseLeave={() => setIsInfoHovered(false)}
-                  onFocus={() => setIsInfoHovered(true)}
-                  onBlur={() => setIsInfoHovered(false)}
-                  onClick={() => setIsInfoHovered((prev) => !prev)}
-                  tabIndex={0}
-                  role="button"
-                  aria-label="This portfolio was designed, coded, and shipped by me (with the help of AI)"
-                >
-                  <AnimatePresence>
-                    {isInfoHovered && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
-                      >
-                        <div
-                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg max-w-[calc(100vw-32px)] truncate ${
-                            isLightMode
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-neutral-800 text-white border border-white/10'
-                          }`}
-                        >
-                          Designed, coded, and shipped by me (with AI)
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <img
-                    src="/assets/aistudio/image_27796d7c.png"
-                    alt="Info"
-                    className={`w-3.5 h-3.5 object-contain ${
-                      isLightMode
-                        ? 'opacity-60'
-                        : 'invert opacity-65'
-                    }`}
-                    draggable={false}
                   />
                 </div>
               </div>
