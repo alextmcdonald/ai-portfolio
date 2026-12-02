@@ -169,7 +169,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.72, y: -4 }}
                 transition={{ duration: 0.11, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-block text-[54px] leading-none"
+                className="inline-block text-[40px] sm:text-[50px] lg:text-[60px] leading-none"
               >
                 {HERO_EMOJIS[heroEmojiIndex]}
               </motion.span>
