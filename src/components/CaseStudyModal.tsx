@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, CheckCircle, ShieldCheck, Sparkles, SlidersHorizontal, BarChart3, Layers, ChevronLeft, ChevronRight, Lock, Eye, EyeOff } from 'lucide-react';
+import { X, CheckCircle, ShieldCheck, Sparkles, SlidersHorizontal, BarChart3, Layers, ChevronLeft, ChevronRight, Lock, Eye, EyeOff, Mail, Send, ArrowLeft } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { CaseStudy } from '../types';
 import { sounds } from '../utils/audio';
@@ -187,6 +187,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   const [passwordInput, setPasswordInput] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isRequestingPassword, setIsRequestingPassword] = useState(false);
+  const [requestEmail, setRequestEmail] = useState('');
+  const [requestMessage, setRequestMessage] = useState('');
+  const [isSubmittingRequest, setIsSubmittingRequest] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
+  const [requestError, setRequestError] = useState<string | null>(null);
   const [hoveredNavTooltip, setHoveredNavTooltip] = useState<{
     text: string;
     x: number;
@@ -208,6 +214,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
     setPasswordInput('');
     setPasswordError('');
     setShowPassword(false);
+    setIsRequestingPassword(false);
+    setRequestEmail('');
+    setRequestMessage('');
+    setIsSubmittingRequest(false);
+    setRequestSent(false);
+    setRequestError(null);
     if (caseStudy) {
       setActiveTab('overview');
       setActiveScreenIndex(0);
@@ -375,6 +387,55 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
     } else {
       sounds.playTap();
       setPasswordError('Incorrect password. Please try again.');
+    }
+  };
+
+  const handleOpenRequestPassword = () => {
+    if (!currentStudy) return;
+    sounds.playTap();
+    setPasswordError('');
+    setRequestError(null);
+    setRequestSent(false);
+    setRequestEmail('');
+    setRequestMessage(
+      `I am requesting access to your ${currentStudy.title} case study. Could you please share the password?`
+    );
+    setIsRequestingPassword(true);
+  };
+
+  const handleRequestSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentStudy || !requestEmail.trim() || !requestMessage.trim()) return;
+
+    sounds.playTap();
+    setIsSubmittingRequest(true);
+    setRequestError(null);
+
+    try {
+      const response = await fetch('https://formspree.io/f/mbgdawzg', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: `${currentStudy.title} Password Request`,
+          email: requestEmail.trim(),
+          message: requestMessage.trim()
+        })
+      });
+
+      if (response.ok) {
+        setIsSubmittingRequest(false);
+        setRequestSent(true);
+        sounds.playSuccess();
+      } else {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error || 'Failed to send message');
+      }
+    } catch {
+      setIsSubmittingRequest(false);
+      setRequestError('Unable to send right now. Please email hi@alexmcdonald.site directly.');
     }
   };
 
@@ -604,102 +665,261 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                           : 'bg-stone-900/80 border-white/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]'
                       }`}
                     >
-                      <h3
-                        className={`flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap ${
-                          light ? 'text-stone-950' : 'text-white'
-                        }`}
-                      >
-                        <Lock
-                          className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${
-                            light ? 'text-stone-800' : 'text-white'
-                          }`}
-                        />
-                        <span>Protected Case Study</span>
-                      </h3>
-
-                      <form onSubmit={handleUnlockSubmit} className="mt-5 space-y-4">
-                        <div>
-                          <label htmlFor="case-study-password-input" className="sr-only">
-                            Case study password
-                          </label>
-                          <div className="relative">
-                            <input
-                              id="case-study-password-input"
-                              type={showPassword ? 'text' : 'password'}
-                              value={passwordInput}
-                              onChange={(e) => {
-                                setPasswordInput(e.target.value);
-                                if (passwordError) setPasswordError('');
-                              }}
-                              placeholder="Enter password"
-                              autoFocus
-                              autoComplete="off"
-                              className={`w-full rounded-2xl pl-4 pr-11 py-3 text-sm outline-none transition-all border ${
-                                passwordError
-                                  ? light
-                                    ? 'bg-rose-50/70 border-rose-400 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-rose-400/25'
-                                    : 'bg-rose-950/30 border-rose-500/60 text-white placeholder:text-white/40 focus:ring-2 focus:ring-rose-500/25'
-                                  : light
-                                    ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
-                                    : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
-                              }`}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => setShowPassword((prev) => !prev)}
-                              aria-label={showPassword ? 'Hide password' : 'Show password'}
-                              className={`absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
-                                light
-                                  ? 'text-stone-500 hover:text-stone-800 hover:bg-stone-200/70'
-                                  : 'text-white/55 hover:text-white hover:bg-white/10'
-                              }`}
-                            >
-                              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                            </button>
-                          </div>
-
-                          {passwordError && (
-                            <p
-                              role="alert"
-                              className={`mt-2 text-xs font-medium ${
-                                light ? 'text-rose-600' : 'text-rose-400'
-                              }`}
-                            >
-                              {passwordError}
-                            </p>
-                          )}
-                        </div>
-
-                        <button
-                          type="submit"
-                          className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer"
-                          style={{ color: '#ffffff' }}
-                        >
-                          <span style={{ color: '#ffffff' }}>Unlock</span>
-                        </button>
-                      </form>
-
-                      {onOpenContact && (
-                        <div className="mt-4 flex items-center gap-1.5 text-xs">
-                          <span className={light ? 'text-stone-500' : 'text-white/55'}>
-                            Need access?
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              sounds.playTap();
-                              onOpenContact();
-                            }}
-                            className={`font-semibold underline underline-offset-4 transition-colors cursor-pointer ${
-                              light
-                                ? 'text-stone-800 hover:text-[#0071e3]'
-                                : 'text-white/85 hover:text-white'
-                            }`}
+                      <AnimatePresence mode="wait" initial={false}>
+                        {!isRequestingPassword ? (
+                          <motion.div
+                            key="enter-password-view"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                           >
-                            Request password
-                          </button>
-                        </div>
-                      )}
+                            <h3
+                              className={`flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap ${
+                                light ? 'text-stone-950' : 'text-white'
+                              }`}
+                            >
+                              <Lock
+                                className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${
+                                  light ? 'text-stone-800' : 'text-white'
+                                }`}
+                              />
+                              <span>Protected Case Study</span>
+                            </h3>
+
+                            <form onSubmit={handleUnlockSubmit} className="mt-5 space-y-4">
+                              <div>
+                                <label htmlFor="case-study-password-input" className="sr-only">
+                                  Case study password
+                                </label>
+                                <div className="relative">
+                                  <input
+                                    id="case-study-password-input"
+                                    type={showPassword ? 'text' : 'password'}
+                                    value={passwordInput}
+                                    onChange={(e) => {
+                                      setPasswordInput(e.target.value);
+                                      if (passwordError) setPasswordError('');
+                                    }}
+                                    placeholder="Enter password"
+                                    autoFocus
+                                    autoComplete="off"
+                                    className={`w-full rounded-2xl pl-4 pr-11 py-3 text-sm outline-none transition-all border ${
+                                      passwordError
+                                        ? light
+                                          ? 'bg-rose-50/70 border-rose-400 text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-rose-400/25'
+                                          : 'bg-rose-950/30 border-rose-500/60 text-white placeholder:text-white/40 focus:ring-2 focus:ring-rose-500/25'
+                                        : light
+                                          ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
+                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                    }`}
+                                  />
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowPassword((prev) => !prev)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    className={`absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
+                                      light
+                                        ? 'text-stone-500 hover:text-stone-800 hover:bg-stone-200/70'
+                                        : 'text-white/55 hover:text-white hover:bg-white/10'
+                                    }`}
+                                  >
+                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                  </button>
+                                </div>
+
+                                {passwordError && (
+                                  <p
+                                    role="alert"
+                                    className={`mt-2 text-xs font-medium ${
+                                      light ? 'text-rose-600' : 'text-rose-400'
+                                    }`}
+                                  >
+                                    {passwordError}
+                                  </p>
+                                )}
+                              </div>
+
+                              <button
+                                type="submit"
+                                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer"
+                                style={{ color: '#ffffff' }}
+                              >
+                                <span style={{ color: '#ffffff' }}>Unlock</span>
+                              </button>
+                            </form>
+
+                            <div className="mt-4 flex items-center gap-1.5 text-xs">
+                              <span className={light ? 'text-stone-500' : 'text-white/55'}>
+                                Need access?
+                              </span>
+                              <button
+                                type="button"
+                                onClick={handleOpenRequestPassword}
+                                className={`font-semibold underline underline-offset-4 transition-colors cursor-pointer ${
+                                  light
+                                    ? 'text-stone-800 hover:text-[#0071e3]'
+                                    : 'text-white/85 hover:text-white'
+                                }`}
+                              >
+                                Request password
+                              </button>
+                            </div>
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            key="request-password-view"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          >
+                            <h3
+                              className={`flex items-center gap-2.5 text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap ${
+                                light ? 'text-stone-950' : 'text-white'
+                              }`}
+                            >
+                              <Mail
+                                className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${
+                                  light ? 'text-stone-800' : 'text-white'
+                                }`}
+                              />
+                              <span>Request Password</span>
+                            </h3>
+
+                            {requestSent ? (
+                              <div className="mt-5 space-y-4">
+                                <div className="flex items-center gap-2.5 text-emerald-500">
+                                  <CheckCircle className="w-5 h-5 shrink-0" />
+                                  <p
+                                    className={`text-sm font-semibold ${
+                                      light ? 'text-stone-900' : 'text-white'
+                                    }`}
+                                  >
+                                    Request sent!
+                                  </p>
+                                </div>
+                                <p
+                                  className={`text-sm leading-relaxed ${
+                                    light ? 'text-stone-600' : 'text-white/75'
+                                  }`}
+                                >
+                                  Thanks for reaching out. I&apos;ll send the password to{' '}
+                                  <span className="font-medium">{requestEmail}</span> shortly.
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    sounds.playTap();
+                                    setIsRequestingPassword(false);
+                                    setRequestSent(false);
+                                  }}
+                                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer"
+                                  style={{ color: '#ffffff' }}
+                                >
+                                  <ArrowLeft className="w-4 h-4" style={{ color: '#ffffff' }} />
+                                  <span style={{ color: '#ffffff' }}>Back to password</span>
+                                </button>
+                              </div>
+                            ) : (
+                              <>
+                                <form onSubmit={handleRequestSubmit} className="mt-5 space-y-3.5">
+                                  <div>
+                                    <label htmlFor="case-study-request-email" className="sr-only">
+                                      Your email
+                                    </label>
+                                    <input
+                                      id="case-study-request-email"
+                                      type="email"
+                                      required
+                                      value={requestEmail}
+                                      onChange={(e) => {
+                                        setRequestEmail(e.target.value);
+                                        if (requestError) setRequestError(null);
+                                      }}
+                                      placeholder="Your email"
+                                      autoFocus
+                                      className={`w-full rounded-2xl px-4 py-3 text-sm outline-none transition-all border ${
+                                        light
+                                          ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
+                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                      }`}
+                                    />
+                                  </div>
+
+                                  <div>
+                                    <label htmlFor="case-study-request-message" className="sr-only">
+                                      Message
+                                    </label>
+                                    <textarea
+                                      id="case-study-request-message"
+                                      required
+                                      rows={4}
+                                      value={requestMessage}
+                                      onChange={(e) => {
+                                        setRequestMessage(e.target.value);
+                                        if (requestError) setRequestError(null);
+                                      }}
+                                      placeholder="Message"
+                                      className={`w-full rounded-2xl px-4 py-3 text-sm leading-relaxed outline-none transition-all border resize-none ${
+                                        light
+                                          ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
+                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                      }`}
+                                    />
+                                  </div>
+
+                                  {requestError && (
+                                    <p
+                                      role="alert"
+                                      className={`text-xs font-medium ${
+                                        light ? 'text-rose-600' : 'text-rose-400'
+                                      }`}
+                                    >
+                                      {requestError}
+                                    </p>
+                                  )}
+
+                                  <button
+                                    type="submit"
+                                    disabled={isSubmittingRequest}
+                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                                    style={{ color: '#ffffff' }}
+                                  >
+                                    {isSubmittingRequest ? (
+                                      <span style={{ color: '#ffffff' }}>Sending...</span>
+                                    ) : (
+                                      <>
+                                        <Send className="w-4 h-4" style={{ color: '#ffffff' }} />
+                                        <span style={{ color: '#ffffff' }}>Send Message</span>
+                                      </>
+                                    )}
+                                  </button>
+                                </form>
+
+                                <div className="mt-4 flex items-center gap-1.5 text-xs">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      sounds.playTap();
+                                      setRequestError(null);
+                                      setIsRequestingPassword(false);
+                                    }}
+                                    className={`inline-flex items-center gap-1 font-semibold underline underline-offset-4 transition-colors cursor-pointer ${
+                                      light
+                                        ? 'text-stone-800 hover:text-[#0071e3]'
+                                        : 'text-white/85 hover:text-white'
+                                    }`}
+                                  >
+                                    <ArrowLeft className="w-3.5 h-3.5" />
+                                    <span>Back to password</span>
+                                  </button>
+                                </div>
+                              </>
+                            )}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </motion.div>
                   </div>
                 ) : currentStudy.figmaUrl ? (
