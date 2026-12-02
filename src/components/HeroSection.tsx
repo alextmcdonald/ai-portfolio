@@ -50,7 +50,7 @@ const AUDIENCE_DESCRIPTIONS: Record<AudienceId, React.ReactNode> = {
   everyone:
     "I specialize in making complex products feel effortless by simplifying B2B workflows, connecting fragmented experiences, and turning complicated requirements into clear, intuitive tools. With a background in product design and front-end development, I’m working at the intersection of design and code to shape not just how products look, but how they work.",
   recruiters:
-    "I've spent 15+ years working across startups and enterprise products, often stepping into complex problems and figuring out how to move things forward. I'm comfortable wearing multiple hats, learning as I go, and taking ideas from rough concepts to polished, functional experiences.",
+    "I bring 15+ years of experience designing and scaling digital products across early-stage startups and complex enterprise platforms. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. My strength lies in combining product strategy, design craft, and technical fluency to move ideas from early concepts to shipped products.",
   founders:
     "I consider myself a design generalist who thrives on translating ambitious goals and early ideas into products that deliver meaningful value. From building a design foundation to owning design solutions end-to-end, I bring a broad skill set and a builder’s mindset to help take your vision to the next level. I’ve helped scale multiple startups with 1 exit (StackSocial).",
   'design-directors':
