@@ -126,8 +126,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            className={`w-4 h-4 transition-transform duration-300 ${
-              isLightMode ? 'rotate-0' : 'rotate-180'
+            className={`w-4 h-4 transition-transform duration-200 ease-in-out ${
+              isLightMode ? 'scale-x-100' : '-scale-x-100'
             }`}
             aria-hidden="true"
           >
