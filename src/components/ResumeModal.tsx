@@ -102,12 +102,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleDownloadResume}
-                    className="h-9 px-4 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-all active:scale-95 shadow-none border-0 cursor-pointer"
-                    style={{ color: '#ffffff' }}
+                    className={`h-9 px-4 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-all active:scale-95 shadow-none border-0 cursor-pointer ${
+                      light
+                        ? 'bg-[#111111] hover:bg-black/85 text-white'
+                        : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                    }`}
                     title="Download resume"
                   >
-                    <Download className="w-3.5 h-3.5 text-white force-white" style={{ color: '#ffffff' }} />
-                    <span className="text-white force-white" style={{ color: '#ffffff' }}>Download</span>
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download</span>
                   </button>
 
                   <button

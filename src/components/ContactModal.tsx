@@ -14,7 +14,8 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
-  onClose
+  onClose,
+  isLightMode = true
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -89,7 +90,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 sounds.playTap();
                 onClose();
               }}
-              className="fixed inset-0 bg-black/45 backdrop-blur-xl overscroll-none touch-none"
+              className={`fixed inset-0 backdrop-blur-xl overscroll-none touch-none ${
+                isLightMode ? 'bg-black/45' : 'bg-black/80'
+              }`}
             />
 
             <motion.div
@@ -97,10 +100,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-              className="relative w-full max-w-lg rounded-3xl bg-white text-[#111111] border border-black/10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.18)] overflow-hidden z-10 my-auto p-6 sm:p-8"
+              className={`relative w-full max-w-lg rounded-3xl border overflow-hidden z-10 my-auto p-6 sm:p-8 ${
+                isLightMode
+                  ? 'bg-white text-[#111111] border-black/10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.18)]'
+                  : 'bg-[#141414] text-white border-white/12 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.75)]'
+              }`}
             >
               <div className="flex items-center justify-between mb-5">
-                <h2 className="text-2xl font-medium tracking-tight text-[#111111]">
+                <h2 className={`text-2xl font-medium tracking-tight ${isLightMode ? 'text-[#111111]' : 'text-white'}`}>
                   Message me
                 </h2>
 
@@ -111,7 +118,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     onClose();
                   }}
                   aria-label="Close message window"
-                  className="w-9 h-9 rounded-full flex items-center justify-center border border-black/12 hover:border-[#111111] text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                    isLightMode
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
+                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#141414]'
+                  }`}
                 >
                   <X className="w-4 h-4 stroke-[2]" />
                 </button>
@@ -119,22 +130,22 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
               {sent ? (
                 <div className="py-10 text-center space-y-3">
-                  <div className="flex items-center justify-center mx-auto text-emerald-600">
+                  <div className={`flex items-center justify-center mx-auto ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`}>
                     <CheckCircle2 className="w-11 h-11 stroke-[1.5]" />
                   </div>
-                  <h3 className="text-xl font-medium text-[#111111]">Message sent!</h3>
-                  <p className="text-sm sm:text-base text-stone-600 max-w-md mx-auto">
+                  <h3 className={`text-xl font-medium ${isLightMode ? 'text-[#111111]' : 'text-white'}`}>Message sent!</h3>
+                  <p className={`text-sm sm:text-base max-w-md mx-auto ${isLightMode ? 'text-stone-600' : 'text-neutral-400'}`}>
                     Thanks for reaching out. Your message has been successfully delivered. Talk soon!
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+                  <p className={`text-sm sm:text-base leading-relaxed ${isLightMode ? 'text-stone-600' : 'text-neutral-400'}`}>
                     Have a 0-to-1 idea, ambitious project in mind, or just want to talk shop? Drop a note below and I&apos;ll respond ASAP.
                   </p>
 
                   <div>
-                    <label htmlFor="modal-name" className="block text-xs font-mono text-stone-400 mb-1.5">
+                    <label htmlFor="modal-name" className={`block text-xs font-mono mb-1.5 ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                       Name
                     </label>
                     <input
@@ -144,12 +155,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none transition-colors"
+                      className={`w-full py-2.5 bg-transparent border-0 border-b text-sm sm:text-base focus:outline-none transition-colors ${
+                        isLightMode
+                          ? 'border-black/15 focus:border-[#111111] text-[#111111] placeholder:text-stone-300'
+                          : 'border-white/15 focus:border-white text-white placeholder:text-neutral-600'
+                      }`}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="modal-email" className="block text-xs font-mono text-stone-400 mb-1.5">
+                    <label htmlFor="modal-email" className={`block text-xs font-mono mb-1.5 ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                       Email
                     </label>
                     <input
@@ -159,12 +174,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none transition-colors"
+                      className={`w-full py-2.5 bg-transparent border-0 border-b text-sm sm:text-base focus:outline-none transition-colors ${
+                        isLightMode
+                          ? 'border-black/15 focus:border-[#111111] text-[#111111] placeholder:text-stone-300'
+                          : 'border-white/15 focus:border-white text-white placeholder:text-neutral-600'
+                      }`}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="modal-note" className="block text-xs font-mono text-stone-400 mb-1.5">
+                    <label htmlFor="modal-note" className={`block text-xs font-mono mb-1.5 ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                       Message
                     </label>
                     <textarea
@@ -174,18 +193,28 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
                       placeholder="Tell me a little about what you're building..."
-                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none resize-none transition-colors"
+                      className={`w-full py-2.5 bg-transparent border-0 border-b text-sm sm:text-base focus:outline-none resize-none transition-colors ${
+                        isLightMode
+                          ? 'border-black/15 focus:border-[#111111] text-[#111111] placeholder:text-stone-300'
+                          : 'border-white/15 focus:border-white text-white placeholder:text-neutral-600'
+                      }`}
                     />
                   </div>
 
                   {submitError && (
-                    <p className="text-xs text-rose-600 font-medium">{submitError}</p>
+                    <p className={`text-xs font-medium ${isLightMode ? 'text-rose-600' : 'text-rose-400'}`}>
+                      {submitError}
+                    </p>
                   )}
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-full bg-[#111111] hover:bg-black/85 active:scale-98 text-white text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className={`w-full py-3.5 rounded-full text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                      isLightMode
+                        ? 'bg-[#111111] hover:bg-black/85 text-white'
+                        : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                    }`}
                   >
                     {isSubmitting ? (
                       <span>Sending message...</span>

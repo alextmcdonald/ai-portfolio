@@ -59,11 +59,13 @@ function shuffleArray<T>(array: T[]): T[] {
 interface ResumeSectionProps {
   onOpenResumeModal: () => void;
   onPhotoModalChange?: (isOpen: boolean) => void;
+  isLightMode?: boolean;
 }
 
 export const ResumeSection: React.FC<ResumeSectionProps> = ({
   onOpenResumeModal,
-  onPhotoModalChange
+  onPhotoModalChange,
+  isLightMode = true
 }) => {
   const [hoveredPhotoTooltip, setHoveredPhotoTooltip] = useState<{
     text: string;
@@ -113,7 +115,11 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
     <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
       {/* Section Header */}
       <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
-        <h2 className="text-2xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
+        <h2
+          className={`text-2xl sm:text-4xl font-normal tracking-[-0.03em] ${
+            isLightMode ? 'text-[#111111]' : 'text-white'
+          }`}
+        >
           About me
         </h2>
 
@@ -123,7 +129,11 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             sounds.playTap();
             onOpenResumeModal();
           }}
-          className="px-5 py-2.5 rounded-full border border-black/15 hover:border-black/35 bg-white text-[#111111] text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
+          className={`px-5 py-2.5 rounded-full border text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer ${
+            isLightMode
+              ? 'border-black/15 hover:border-black/35 bg-white text-[#111111]'
+              : 'border-white/15 hover:border-white/40 bg-[#0A0A0A] text-white'
+          }`}
         >
           <FileText className="w-4 h-4" />
           <span>View resume</span>
@@ -131,35 +141,55 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
       </div>
 
       {/* Editorial Narrative */}
-      <div className="w-full space-y-5 mb-12 sm:mb-16">
-        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+      <div
+        className={`w-full space-y-5 mb-12 sm:mb-16 text-base sm:text-[19px] leading-[1.7] font-normal ${
+          isLightMode ? 'text-stone-700' : 'text-neutral-300'
+        }`}
+      >
+        <p>
           I&apos;m a firm believer that well-designed digital products can not only enhance the overall experience of users but also help address real-world issues and make a tangible positive impact in people’s lives. My approach is driven by a passion for simplifying complexity, exploring new possibilities, and turning ambitious ideas into meaningful experiences for all users.
         </p>
 
-        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+        <p>
           Throughout my career, I&apos;ve worked with some incredible people on amazing teams across startups and enterprise companies. My focus has been on marketplace consumer apps and complex B2B software, where I thrive on enhancing products with superior visual and UX design that balances business goals with user needs.
         </p>
 
-        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+        <p>
           Away from the screen, you&apos;ll likely find me outdoors exploring the Pacific Northwest, playing tennis or golf, cycling, running, or spending time with the people who matter most: family.
         </p>
       </div>
 
       {/* Open Hairline Stats Strip (Zero Card Boxes) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-black/[0.08] mb-14 sm:mb-16">
+      <div
+        className={`grid grid-cols-2 lg:grid-cols-4 border-y mb-14 sm:mb-16 ${
+          isLightMode ? 'border-black/[0.08]' : 'border-white/[0.10]'
+        }`}
+      >
         {DESIGNER_INFO.stats.map((stat, idx) => (
           <div
             key={idx}
             className={`py-6 sm:py-7 ${
-              idx % 2 === 1 ? 'pl-5 sm:pl-6 lg:pl-7 border-l border-black/[0.08]' : 'pr-4 sm:pr-6'
+              idx % 2 === 1
+                ? `pl-5 sm:pl-6 lg:pl-7 border-l ${isLightMode ? 'border-black/[0.08]' : 'border-white/[0.10]'}`
+                : 'pr-4 sm:pr-6'
             } ${
-              idx >= 2 ? 'border-t lg:border-t-0 border-black/[0.08] lg:border-l lg:pl-7' : ''
+              idx >= 2
+                ? `border-t lg:border-t-0 ${isLightMode ? 'border-black/[0.08]' : 'border-white/[0.10]'} lg:border-l lg:pl-7`
+                : ''
             } ${idx === 1 ? 'lg:pr-6' : ''}`}
           >
-            <div className="text-3xl sm:text-4xl font-normal tracking-tight font-mono tabular-nums text-[#111111]">
+            <div
+              className={`text-3xl sm:text-4xl font-normal tracking-tight font-mono tabular-nums ${
+                isLightMode ? 'text-[#111111]' : 'text-white'
+              }`}
+            >
               {stat.value}
             </div>
-            <div className="text-sm font-medium text-stone-600 mt-1.5">
+            <div
+              className={`text-sm font-medium mt-1.5 ${
+                isLightMode ? 'text-stone-600' : 'text-neutral-400'
+              }`}
+            >
               {stat.label}
             </div>
           </div>
@@ -200,7 +230,9 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                     setHoveredPhotoTooltip({ text: photo.description, x: e.clientX, y: e.clientY })
                   }
                   onMouseLeave={() => setHoveredPhotoTooltip(null)}
-                  className={`shrink-0 relative rounded-2xl overflow-hidden bg-stone-100 ${photo.tilt}`}
+                  className={`shrink-0 relative rounded-2xl overflow-hidden ${
+                    isLightMode ? 'bg-stone-100' : 'bg-neutral-900'
+                  } ${photo.tilt}`}
                   style={{
                     width: photo.width || (idx % 2 === 0 ? '240px' : '205px'),
                     height: '275px'
@@ -230,7 +262,11 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.12 }}
-                className="fixed pointer-events-none z-[9999] px-3 py-1.5 rounded-full bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg"
+                className={`fixed pointer-events-none z-[9999] px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shadow-lg ${
+                  isLightMode
+                    ? 'bg-[#111111] text-white'
+                    : 'bg-neutral-800 text-white border border-white/10'
+                }`}
                 style={{
                   left:
                     typeof window !== 'undefined' && hoveredPhotoTooltip.x + 220 > window.innerWidth
@@ -262,18 +298,29 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           onMouseLeave={() => setIsPaused(false)}
         >
           <div>
-            <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-black/[0.08]">
-              <h3 className="text-lg font-medium tracking-tight text-[#111111]">
+            <div
+              className={`flex items-center justify-between gap-4 pb-5 mb-6 border-b ${
+                isLightMode ? 'border-black/[0.08]' : 'border-white/[0.10]'
+              }`}
+            >
+              <h3
+                className={`text-lg font-medium tracking-tight ${
+                  isLightMode ? 'text-[#111111]' : 'text-white'
+                }`}
+              >
                 Recommendations
               </h3>
 
               <div className="flex items-center gap-2 shrink-0">
-
                 <button
                   type="button"
                   onClick={handlePrevRec}
                   aria-label="Previous recommendation"
-                  className="w-8 h-8 rounded-full border border-black/15 hover:border-black/35 flex items-center justify-center text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
+                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                    isLightMode
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
+                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#0A0A0A]'
+                  }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -282,7 +329,11 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                   type="button"
                   onClick={handleNextRec}
                   aria-label="Next recommendation"
-                  className="w-8 h-8 rounded-full border border-black/15 hover:border-black/35 flex items-center justify-center text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
+                  className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                    isLightMode
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
+                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#0A0A0A]'
+                  }`}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -302,14 +353,22 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                         : 'opacity-0 translate-y-2 pointer-events-none z-0'
                     }`}
                   >
-                    <p className="text-base sm:text-[17px] leading-[1.7] text-stone-700 font-normal">
+                    <p
+                      className={`text-base sm:text-[17px] leading-[1.7] font-normal ${
+                        isLightMode ? 'text-stone-700' : 'text-neutral-300'
+                      }`}
+                    >
                       &ldquo;{rec.quote}&rdquo;
                       {rec.readMoreUrl && (
                         <a
                           href={rec.readMoreUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 ml-2 text-[#111111] underline underline-offset-4 hover:text-stone-600 transition-colors"
+                          className={`inline-flex items-center gap-1 ml-2 underline underline-offset-4 transition-colors ${
+                            isLightMode
+                              ? 'text-[#111111] hover:text-stone-600'
+                              : 'text-white hover:text-neutral-300'
+                          }`}
                         >
                           <span>Read more</span>
                           <ExternalLink className="w-3.5 h-3.5 inline-block shrink-0" />
@@ -318,7 +377,13 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                     </p>
 
                     <div className="pt-2 flex items-center gap-3.5">
-                      <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-stone-100 border border-black/[0.08]">
+                      <div
+                        className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 border ${
+                          isLightMode
+                            ? 'bg-stone-100 border-black/[0.08]'
+                            : 'bg-neutral-800 border-white/15'
+                        }`}
+                      >
                         {rec.avatarUrl ? (
                           <img
                             src={rec.avatarUrl}
@@ -329,17 +394,29 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                             }}
                           />
                         ) : (
-                          <span className="font-semibold text-xs text-stone-700">
+                          <span
+                            className={`font-semibold text-xs ${
+                              isLightMode ? 'text-stone-700' : 'text-neutral-200'
+                            }`}
+                          >
                             {rec.avatarInitials}
                           </span>
                         )}
                       </div>
 
                       <div>
-                        <div className="text-sm font-medium text-[#111111]">
+                        <div
+                          className={`text-sm font-medium ${
+                            isLightMode ? 'text-[#111111]' : 'text-white'
+                          }`}
+                        >
                           {rec.name}
                         </div>
-                        <div className="text-xs sm:text-sm text-stone-500">
+                        <div
+                          className={`text-xs sm:text-sm ${
+                            isLightMode ? 'text-stone-500' : 'text-neutral-400'
+                          }`}
+                        >
                           {rec.role}
                           {rec.company && ` · ${rec.company}`}
                         </div>
@@ -372,33 +449,43 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                 </span>
               </div>
 
-              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+              <h4
+                className={`text-base font-medium tracking-tight ${
+                  isLightMode ? 'text-[#111111]' : 'text-white'
+                }`}
+              >
                 {LATEST_STRAVA_ACTIVITY.title}
               </h4>
 
               <div className="flex items-center gap-5 text-xs">
                 <div>
-                  <span className="block text-[11px] text-stone-400">Distance</span>
-                  <span className="font-mono tabular-nums text-stone-700">
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Distance
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.distance}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-stone-400">Steps</span>
-                  <span className="font-mono tabular-nums text-stone-700">
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Steps
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.steps}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] text-stone-400">Time</span>
-                  <span className="font-mono tabular-nums text-stone-700">
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Time
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.time}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-stone-50">
+            <div className={`w-20 h-20 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
               <img
                 src={LATEST_STRAVA_ACTIVITY.imageUrl}
                 alt={LATEST_STRAVA_ACTIVITY.title}
@@ -417,18 +504,22 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center gap-2">
-                <Music className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span className="text-xs font-mono text-emerald-600 font-medium">
+                <Music className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                <span className={`text-xs font-mono font-medium ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`}>
                   Current listening
                 </span>
               </div>
-              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+              <h4
+                className={`text-base font-medium tracking-tight ${
+                  isLightMode ? 'text-[#111111]' : 'text-white'
+                }`}
+              >
                 Apple Music Chill
               </h4>
-              <p className="text-xs text-stone-500">Radio Station</p>
+              <p className={`text-xs ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>Radio Station</p>
             </div>
 
-            <div className="w-18 h-18 rounded-xl overflow-hidden shrink-0 bg-stone-50">
+            <div className={`w-18 h-18 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
               <img
                 src={appleChillImg || STATUS_CARD_MEDIA.albumCover}
                 alt="Apple Music Chill"
@@ -447,18 +538,22 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                <span className="text-xs font-mono text-indigo-600 font-medium">
+                <BookOpen className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`} />
+                <span className={`text-xs font-mono font-medium ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`}>
                   Current reading
                 </span>
               </div>
-              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+              <h4
+                className={`text-base font-medium tracking-tight ${
+                  isLightMode ? 'text-[#111111]' : 'text-white'
+                }`}
+              >
                 Lean UX
               </h4>
-              <p className="text-xs text-stone-500">Jeff Gothelf &amp; Josh Seiden</p>
+              <p className={`text-xs ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>Jeff Gothelf &amp; Josh Seiden</p>
             </div>
 
-            <div className="w-18 h-18 rounded-xl overflow-hidden shrink-0 bg-stone-50">
+            <div className={`w-18 h-18 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
               <img
                 src={STATUS_CARD_MEDIA.bookCover}
                 alt="Lean UX Book Cover"

@@ -30,7 +30,11 @@ interface TechItem {
   customIcon?: React.ReactNode;
 }
 
-export const TechStackSection: React.FC = () => {
+interface TechStackSectionProps {
+  isLightMode?: boolean;
+}
+
+export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode = true }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -66,8 +70,8 @@ export const TechStackSection: React.FC = () => {
       )
     },
     { id: 'claude-code', name: 'Claude Code', brandColor: `#${siClaudecode.hex}`, path: siClaudecode.path },
-    { id: 'cursor', name: 'Cursor', brandColor: '#111111', path: siCursor.path },
-    { id: 'v0', name: 'v0', brandColor: '#111111', path: siV0.path },
+    { id: 'cursor', name: 'Cursor', brandColor: isLightMode ? '#111111' : '#f5f5f5', path: siCursor.path },
+    { id: 'v0', name: 'v0', brandColor: isLightMode ? '#111111' : '#f5f5f5', path: siV0.path },
     { id: 'html5', name: 'HTML5', brandColor: `#${siHtml5.hex}`, path: siHtml5.path },
     {
       id: 'css3',
@@ -93,7 +97,7 @@ export const TechStackSection: React.FC = () => {
     { id: 'typescript', name: 'TypeScript', brandColor: `#${siTypescript.hex}`, path: siTypescript.path },
     { id: 'react', name: 'React', brandColor: `#${siReact.hex}`, path: siReact.path },
     { id: 'tailwind', name: 'Tailwind CSS', brandColor: `#${siTailwindcss.hex}`, path: siTailwindcss.path },
-    { id: 'github', name: 'GitHub', brandColor: '#181717', path: siGithub.path },
+    { id: 'github', name: 'GitHub', brandColor: isLightMode ? '#181717' : '#f5f5f5', path: siGithub.path },
     { id: 'storybook', name: 'Storybook', brandColor: `#${siStorybook.hex}`, path: siStorybook.path },
     {
       id: 'figma',
@@ -114,9 +118,9 @@ export const TechStackSection: React.FC = () => {
   ];
 
   return (
-    <div className="py-8 border-y border-black/[0.06]">
+    <div className={`py-8 border-y ${isLightMode ? 'border-black/[0.06]' : 'border-white/[0.08]'}`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <span className="text-xs font-mono text-stone-400 tracking-wide">
+        <span className={`text-xs font-mono tracking-wide ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
           Core tech stack
         </span>
 
@@ -134,7 +138,11 @@ export const TechStackSection: React.FC = () => {
                       transition={{ duration: 0.14 }}
                       className="hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none"
                     >
-                      <div className="px-2.5 py-1 rounded-md bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-md">
+                      <div
+                        className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
+                          isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
+                        }`}
+                      >
                         {item.name}
                       </div>
                     </motion.div>
@@ -148,7 +156,11 @@ export const TechStackSection: React.FC = () => {
                   onMouseLeave={() => setHoveredId(null)}
                   onTouchStart={() => setHoveredId(item.id)}
                   aria-label={item.name}
-                  className="w-9 h-9 rounded-full flex items-center justify-center bg-white border border-black/[0.08] hover:border-black/25 transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${
+                    isLightMode
+                      ? 'bg-white border-black/[0.08] hover:border-black/25'
+                      : 'bg-[#141414] border-white/[0.10] hover:border-white/30'
+                  }`}
                 >
                   {item.customIcon ? (
                     item.customIcon

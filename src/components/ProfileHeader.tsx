@@ -18,6 +18,8 @@ interface ProfileHeaderProps {
   onScrollToSection: (sectionId: string) => void;
   onCopyEmail: () => void;
   emailCopied: boolean;
+  isLightMode: boolean;
+  onToggleTheme: () => void;
 }
 
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
@@ -25,7 +27,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   onOpenResume,
   onScrollToSection,
   onCopyEmail,
-  emailCopied
+  emailCopied,
+  isLightMode,
+  onToggleTheme
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -52,7 +56,11 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-14 sm:h-16 px-4 sm:px-7 bg-white/88 backdrop-blur-md grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none">
+    <header
+      className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 px-4 sm:px-7 backdrop-blur-md grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none transition-colors duration-200 ${
+        isLightMode ? 'bg-white/88' : 'bg-[#0A0A0A]/88'
+      }`}
+    >
       {/* Left: Logo */}
       <div className="flex items-center justify-self-start min-w-0">
         <button
@@ -65,7 +73,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           className="group flex items-center cursor-pointer bg-transparent border-0 p-1 -ml-1 shrink-0"
         >
           <img
-            src="/assets/icons/logo-black.svg"
+            src={isLightMode ? '/assets/icons/logo-black.svg' : '/assets/icons/logo-white.svg'}
             alt="Alex McDonald"
             className="h-[15px] w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity select-none"
             draggable={false}
@@ -87,22 +95,58 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               sounds.playTap();
               onScrollToSection(nav.id);
             }}
-            className="text-xs sm:text-sm font-medium text-stone-500 hover:text-[#111111] hover:underline underline-offset-4 transition-colors cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 py-1"
+            className={`text-xs sm:text-sm font-medium hover:underline underline-offset-4 transition-colors cursor-pointer bg-transparent border-0 whitespace-nowrap shrink-0 py-1 ${
+              isLightMode
+                ? 'text-stone-500 hover:text-[#111111]'
+                : 'text-neutral-400 hover:text-white'
+            }`}
           >
             {nav.label}
           </button>
         ))}
       </nav>
 
-      {/* Right: Minimal Ellipsis Menu */}
-      <div className="relative justify-self-end" ref={menuRef}>
+      {/* Right: Theme Toggle + Minimal Ellipsis Menu */}
+      <div className="relative justify-self-end flex items-center gap-1" ref={menuRef}>
+        <button
+          type="button"
+          onClick={() => {
+            sounds.playTap();
+            onToggleTheme();
+          }}
+          title={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-label={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-pressed={!isLightMode}
+          className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer bg-transparent border-0 ${
+            isLightMode
+              ? 'text-stone-600 hover:text-[#111111] hover:bg-black/[0.04]'
+              : 'text-neutral-400 hover:text-white hover:bg-white/[0.08]'
+          }`}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className={`w-4 h-4 transition-transform duration-300 ${
+              isLightMode ? 'rotate-0' : 'rotate-180'
+            }`}
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="2" />
+            <path d="M12 2.5A9.5 9.5 0 0 0 12 21.5Z" fill="currentColor" />
+          </svg>
+        </button>
+
         <button
           type="button"
           onClick={() => {
             sounds.playTap();
             setIsMenuOpen((prev) => !prev);
           }}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-stone-500 hover:text-[#111111] hover:bg-black/[0.04] transition-colors cursor-pointer bg-transparent border-0"
+          className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer bg-transparent border-0 ${
+            isLightMode
+              ? 'text-stone-500 hover:text-[#111111] hover:bg-black/[0.04]'
+              : 'text-neutral-400 hover:text-white hover:bg-white/[0.08]'
+          }`}
           title="Menu & Contact"
           aria-label="Open menu"
           aria-expanded={isMenuOpen}
@@ -117,7 +161,11 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.96 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute right-0 top-11 z-50 w-72 p-3 rounded-2xl bg-white border border-black/10 shadow-[0_18px_48px_rgba(0,0,0,0.09)] space-y-2.5 text-[#111111]"
+              className={`absolute right-0 top-11 z-50 w-72 p-3 rounded-2xl border space-y-2.5 ${
+                isLightMode
+                  ? 'bg-white border-black/10 shadow-[0_18px_48px_rgba(0,0,0,0.09)] text-[#111111]'
+                  : 'bg-[#141414] border-white/12 shadow-[0_18px_48px_rgba(0,0,0,0.65)] text-neutral-100'
+              }`}
             >
               {/* Actions */}
               <div className="flex gap-2">
@@ -128,7 +176,11 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     setIsMenuOpen(false);
                     onOpenContact();
                   }}
-                  className="flex-1 py-2 px-3 rounded-full bg-[#111111] hover:bg-black/85 text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className={`flex-1 py-2 px-3 rounded-full text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                    isLightMode
+                      ? 'bg-[#111111] hover:bg-black/85 text-white'
+                      : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                  }`}
                 >
                   <Send className="w-3 h-3" />
                   <span>Message me</span>
@@ -141,7 +193,11 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     setIsMenuOpen(false);
                     onOpenResume();
                   }}
-                  className="py-2 px-3 rounded-full border border-black/15 hover:border-black/35 text-[#111111] text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className={`py-2 px-3 rounded-full border text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                    isLightMode
+                      ? 'border-black/15 hover:border-black/35 text-[#111111] bg-white'
+                      : 'border-white/15 hover:border-white/35 text-white bg-[#141414]'
+                  }`}
                 >
                   <FileText className="w-3 h-3" />
                   <span>Resume</span>
@@ -149,8 +205,18 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               </div>
 
               {/* Copyable Email */}
-              <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-stone-50 border border-black/[0.06]">
-                <span className="text-xs font-mono text-stone-700 truncate">
+              <div
+                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${
+                  isLightMode
+                    ? 'bg-stone-50 border-black/[0.06]'
+                    : 'bg-neutral-900 border-white/[0.08]'
+                }`}
+              >
+                <span
+                  className={`text-xs font-mono truncate ${
+                    isLightMode ? 'text-stone-700' : 'text-neutral-300'
+                  }`}
+                >
                   {DESIGNER_INFO.email}
                 </span>
                 <button
@@ -159,12 +225,16 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     sounds.playSuccess();
                     onCopyEmail();
                   }}
-                  className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-black/10 hover:border-black/25 text-stone-800 transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors flex items-center gap-1 shrink-0 cursor-pointer ${
+                    isLightMode
+                      ? 'bg-white border-black/10 hover:border-black/25 text-stone-800'
+                      : 'bg-neutral-800 border-white/15 hover:border-white/35 text-neutral-100'
+                  }`}
                 >
                   {emailCopied ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-600" />
-                      <span className="text-emerald-600">Copied</span>
+                      <Check className={`w-3 h-3 ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                      <span className={isLightMode ? 'text-emerald-600' : 'text-emerald-400'}>Copied</span>
                     </>
                   ) : (
                     <>
@@ -176,7 +246,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               </div>
 
               {/* Social Links */}
-              <div className="divide-y divide-black/[0.05]">
+              <div className={`divide-y ${isLightMode ? 'divide-black/[0.05]' : 'divide-white/[0.07]'}`}>
                 {[
                   { name: 'LinkedIn', url: DESIGNER_INFO.socials.linkedin },
                   { name: 'Dribbble', url: DESIGNER_INFO.socials.dribbble },
@@ -194,13 +264,30 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                       sounds.playTap();
                       setIsMenuOpen(false);
                     }}
-                    className="flex items-center justify-between py-2 px-1 text-xs font-medium text-stone-600 hover:text-[#111111] transition-colors group"
+                    className={`flex items-center justify-between py-2 px-1 text-xs font-medium transition-colors group ${
+                      isLightMode
+                        ? 'text-stone-600 hover:text-[#111111]'
+                        : 'text-neutral-400 hover:text-white'
+                    }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <SocialIcon name={social.name} className="w-3.5 h-3.5 fill-current shrink-0 text-stone-400 group-hover:text-[#111111] transition-colors" />
+                      <SocialIcon
+                        name={social.name}
+                        className={`w-3.5 h-3.5 fill-current shrink-0 transition-colors ${
+                          isLightMode
+                            ? 'text-stone-400 group-hover:text-[#111111]'
+                            : 'text-neutral-500 group-hover:text-white'
+                        }`}
+                      />
                       <span className="truncate">{social.name}</span>
                     </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                    <ArrowUpRight
+                      className={`w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ${
+                        isLightMode
+                          ? 'text-stone-400 group-hover:text-[#111111]'
+                          : 'text-neutral-500 group-hover:text-white'
+                      }`}
+                    />
                   </a>
                 ))}
               </div>

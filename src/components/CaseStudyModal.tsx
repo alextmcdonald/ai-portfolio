@@ -742,10 +742,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
                               <button
                                 type="submit"
-                                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer"
-                                style={{ color: '#ffffff' }}
+                                className={`w-full inline-flex items-center justify-center px-5 py-3 rounded-full text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                                  light
+                                    ? 'bg-[#111111] hover:bg-black/85 text-white'
+                                    : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                                }`}
                               >
-                                <span style={{ color: '#ffffff' }}>Unlock</span>
+                                <span>Unlock</span>
                               </button>
                             </form>
 
@@ -814,11 +817,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                     setIsRequestingPassword(false);
                                     setRequestSent(false);
                                   }}
-                                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer"
-                                  style={{ color: '#ffffff' }}
+                                  className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                                    light
+                                      ? 'bg-[#111111] hover:bg-black/85 text-white'
+                                      : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                                  }`}
                                 >
-                                  <ArrowLeft className="w-4 h-4" style={{ color: '#ffffff' }} />
-                                  <span style={{ color: '#ffffff' }}>Back to password</span>
+                                  <ArrowLeft className="w-4 h-4" />
+                                  <span>Back to password</span>
                                 </button>
                               </div>
                             ) : (
@@ -883,15 +889,18 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                   <button
                                     type="submit"
                                     disabled={isSubmittingRequest}
-                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50"
-                                    style={{ color: '#ffffff' }}
+                                    className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50 ${
+                                      light
+                                        ? 'bg-[#111111] hover:bg-black/85 text-white'
+                                        : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                                    }`}
                                   >
                                     {isSubmittingRequest ? (
-                                      <span style={{ color: '#ffffff' }}>Sending...</span>
+                                      <span>Sending...</span>
                                     ) : (
                                       <>
-                                        <Send className="w-4 h-4" style={{ color: '#ffffff' }} />
-                                        <span style={{ color: '#ffffff' }}>Send Message</span>
+                                        <Send className="w-4 h-4" />
+                                        <span>Send Message</span>
                                       </>
                                     )}
                                   </button>
@@ -1011,13 +1020,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               >
                 {/* SECTION 1: OVERVIEW & EXECUTIVE SUMMARY */}
                 <section id="cs-section-overview" className="space-y-6 pt-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
+              <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${light ? 'text-sky-600' : 'text-sky-400'}`}>
                 <Sparkles className="w-4 h-4" />
                 <span>Executive Summary</span>
               </div>
 
               {/* Hero Showcase Image */}
-              <div className="relative rounded-2xl overflow-hidden aspect-video max-h-84 w-full group border border-white/15">
+              <div className={`relative rounded-2xl overflow-hidden aspect-video max-h-84 w-full group border ${light ? 'border-black/10' : 'border-white/15'}`}>
                 {currentStudy.videoUrl ? (
                   <video
                     src={currentStudy.videoUrl}
@@ -1044,20 +1053,20 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               {/* Problem vs Solution Split */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="glass-thin p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <div className="text-xs font-bold uppercase tracking-wider text-rose-300">
+                <div className={`glass-thin p-5 rounded-2xl border ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/10'}`}>
+                  <div className={`text-xs font-bold uppercase tracking-wider ${light ? 'text-rose-600' : 'text-rose-300'}`}>
                     The Challenge
                   </div>
-                  <p className="mt-2 text-sm text-white/80 leading-relaxed font-normal">
+                  <p className={`mt-2 text-sm leading-relaxed font-normal ${light ? 'text-stone-700' : 'text-white/80'}`}>
                     {currentStudy.problem}
                   </p>
                 </div>
 
-                <div className="glass-thin p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                <div className={`glass-thin p-5 rounded-2xl border ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/10'}`}>
+                  <div className={`text-xs font-bold uppercase tracking-wider ${light ? 'text-emerald-700' : 'text-emerald-300'}`}>
                     The Architecture
                   </div>
-                  <p className="mt-2 text-sm text-white/80 leading-relaxed font-normal">
+                  <p className={`mt-2 text-sm leading-relaxed font-normal ${light ? 'text-stone-700' : 'text-white/80'}`}>
                     {currentStudy.solution}
                   </p>
                 </div>
@@ -1065,13 +1074,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               {/* Early UI Interface Explorations */}
               <div className="space-y-3">
-                <h3 className="text-base font-bold text-white">
+                <h3 className={`text-base font-bold ${light ? 'text-stone-950' : 'text-white'}`}>
                   Interface Explorations & Ergonomic Studies
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {gallery.explorations.map((item, idx) => (
-                    <div key={idx} className="rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 group flex flex-col">
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-black/30 border-b border-white/5">
+                    <div key={idx} className={`rounded-2xl overflow-hidden border group flex flex-col ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.03] border-white/10'}`}>
+                      <div className={`aspect-[16/10] w-full overflow-hidden border-b ${light ? 'bg-stone-100 border-black/5' : 'bg-black/30 border-white/5'}`}>
                         <img
                           src={item.image}
                           alt={item.title}
@@ -1080,8 +1089,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         />
                       </div>
                       <div className="p-4 flex-1 flex flex-col justify-between">
-                        <div className="text-sm font-semibold text-white">{item.title}</div>
-                        <div className="text-xs text-white/60 mt-1">{item.caption}</div>
+                        <div className={`text-sm font-semibold ${light ? 'text-stone-950' : 'text-white'}`}>{item.title}</div>
+                        <div className={`text-xs mt-1 ${light ? 'text-stone-600' : 'text-white/60'}`}>{item.caption}</div>
                       </div>
                     </div>
                   ))}
@@ -1090,17 +1099,17 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               {/* Research Insights */}
               <div className="space-y-3">
-                <h3 className="text-base font-bold text-white">
+                <h3 className={`text-base font-bold ${light ? 'text-stone-950' : 'text-white'}`}>
                   Ergonomic & Usability Insights
                 </h3>
                 <div className="space-y-2.5">
                   {currentStudy.researchInsights.map((insight, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.04] border border-white/10"
+                      className={`flex items-start gap-3 p-3.5 rounded-xl border ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/10'}`}
                     >
-                      <CheckCircle className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-white/85 leading-relaxed">
+                      <CheckCircle className={`w-4 h-4 shrink-0 mt-0.5 ${light ? 'text-sky-600' : 'text-sky-400'}`} />
+                      <span className={`text-xs sm:text-sm leading-relaxed ${light ? 'text-stone-800' : 'text-white/85'}`}>
                         {insight}
                       </span>
                     </div>
@@ -1111,7 +1120,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
             {/* SECTION 2: PROCESS & DESIGN DECISIONS (No horizontal divider line) */}
             <section id="cs-section-process" className="space-y-6 pt-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400">
+              <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${light ? 'text-sky-600' : 'text-sky-400'}`}>
                 <Layers className="w-4 h-4" />
                 <span>Design Decisions & Workflows</span>
               </div>
@@ -1120,15 +1129,15 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {currentStudy.designDecisions.map((decision, idx) => (
                   <div
                     key={idx}
-                    className="glass-thin p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2"
+                    className={`glass-thin p-5 rounded-2xl border space-y-2 ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/10'}`}
                   >
-                    <div className="flex items-center gap-2 text-sm font-bold text-white">
-                      <span className="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-xs">
+                    <div className={`flex items-center gap-2 text-sm font-bold ${light ? 'text-stone-950' : 'text-white'}`}>
+                      <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${light ? 'bg-stone-900 text-white' : 'bg-white/20 text-white'}`}>
                         {idx + 1}
                       </span>
                       <span>{decision.title}</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-white/80 leading-relaxed pl-7">
+                    <p className={`text-xs sm:text-sm leading-relaxed pl-7 ${light ? 'text-stone-700' : 'text-white/80'}`}>
                       {decision.description}
                     </p>
                   </div>
@@ -1138,10 +1147,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               {/* Interactive Screen Switcher with High-Res UI Mockup */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className={`text-base font-bold ${light ? 'text-stone-950' : 'text-white'}`}>
                     Key Interaction Workflows & UI Prototype Screens
                   </h3>
-                  <span className="text-xs text-white/50 font-mono">
+                  <span className={`text-xs font-mono ${light ? 'text-stone-500' : 'text-white/50'}`}>
                     Screen {activeScreenIndex + 1} of {currentStudy.prototypeScreens.length}
                   </span>
                 </div>
@@ -1157,7 +1166,9 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       }}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
                         activeScreenIndex === idx
-                          ? 'bg-sky-500/25 text-sky-200 border-sky-400/40'
+                          ? light
+                            ? 'bg-sky-600 text-white border-sky-600'
+                            : 'bg-sky-500/25 text-sky-200 border-sky-400/40'
                           : light
                             ? 'bg-white/95 text-stone-800 hover:bg-white border-black/10 shadow-xs'
                             : 'bg-white/12 text-white hover:bg-white/20 border-white/15'
@@ -1169,7 +1180,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 </div>
 
                 {/* Rich UI Mockup Display for Active Screen */}
-                <div className="relative rounded-2xl overflow-hidden aspect-[16/9] max-h-80 w-full group bg-black/40 border border-white/15">
+                <div className={`relative rounded-2xl overflow-hidden aspect-[16/9] max-h-80 w-full group border ${light ? 'bg-stone-100 border-black/10' : 'bg-black/40 border-white/15'}`}>
                   <img
                     src={currentScreenImage}
                     alt={currentStudy.prototypeScreens[activeScreenIndex]?.name || 'UI Workflow'}
@@ -1197,13 +1208,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
             {/* SECTION 3: SYSTEM SPECIFICATIONS (No horizontal divider line) */}
             <section id="cs-section-tokens" className="space-y-6 pt-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+              <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${light ? 'text-emerald-700' : 'text-emerald-400'}`}>
                 <SlidersHorizontal className="w-4 h-4" />
                 <span>System Specifications & Tokens</span>
               </div>
 
               {/* Design System UI Specimen Preview Image */}
-              <div className="rounded-2xl overflow-hidden aspect-[21/9] max-h-52 w-full relative group bg-black/40 border border-white/15">
+              <div className={`rounded-2xl overflow-hidden aspect-[21/9] max-h-52 w-full relative group border ${light ? 'bg-stone-100 border-black/10' : 'bg-black/40 border-white/15'}`}>
                 <img
                   src={gallery.systemSpecImage}
                   alt="Design System Specimen"
@@ -1217,12 +1228,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                <div className="flex items-center gap-2 text-sm font-bold text-white mb-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className={`p-4 rounded-2xl border ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/10'}`}>
+                <div className={`flex items-center gap-2 text-sm font-bold mb-2 ${light ? 'text-stone-950' : 'text-white'}`}>
+                  <ShieldCheck className={`w-4 h-4 ${light ? 'text-emerald-600' : 'text-emerald-400'}`} />
                   <span>Technical Architecture & Token Rationale</span>
                 </div>
-                <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
+                <p className={`text-xs sm:text-sm leading-relaxed ${light ? 'text-stone-700' : 'text-white/75'}`}>
                   Engineered to align directly with visionOS spatial guidelines, sub-pixel rendering tolerances, and WCAG AA contrast standards.
                 </p>
               </div>
@@ -1231,12 +1242,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {currentStudy.systemSpecs.map((spec, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white/[0.03] border border-white/10 gap-1"
+                    className={`flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl border gap-1 ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.03] border-white/10'}`}
                   >
-                    <span className="text-xs font-semibold text-white/60">
+                    <span className={`text-xs font-semibold ${light ? 'text-stone-600' : 'text-white/60'}`}>
                       {spec.key}
                     </span>
-                    <span className="text-xs font-mono text-white/90 bg-white/10 px-2 py-0.5 rounded-md border border-white/10 self-start sm:self-auto">
+                    <span className={`text-xs font-mono px-2 py-0.5 rounded-md border self-start sm:self-auto ${light ? 'text-stone-900 bg-white border-black/10' : 'text-white/90 bg-white/10 border-white/10'}`}>
                       {spec.value}
                     </span>
                   </div>
@@ -1246,13 +1257,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
             {/* SECTION 4: METRICS & IMPACT (No horizontal divider line) */}
             <section id="cs-section-metrics" className="space-y-6 pt-4 pb-6">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-400">
+              <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${light ? 'text-indigo-600' : 'text-indigo-400'}`}>
                 <BarChart3 className="w-4 h-4" />
                 <span>Impact & Results</span>
               </div>
 
               {/* Production Telemetry Dashboard UI Preview */}
-              <div className="rounded-2xl overflow-hidden aspect-[21/9] max-h-52 w-full relative group bg-black/40 border border-white/15">
+              <div className={`rounded-2xl overflow-hidden aspect-[21/9] max-h-52 w-full relative group border ${light ? 'bg-stone-100 border-black/10' : 'bg-black/40 border-white/15'}`}>
                 <img
                   src={gallery.impactImage}
                   alt="Production Telemetry Dashboard"
@@ -1270,26 +1281,26 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {currentStudy.metrics.map((metric, idx) => (
                   <div
                     key={idx}
-                    className="glass-thin p-5 rounded-2xl bg-white/[0.04] border border-white/15"
+                    className={`glass-thin p-5 rounded-2xl border ${light ? 'bg-stone-50 border-black/10' : 'bg-white/[0.04] border-white/15'}`}
                   >
-                    <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums tracking-tight">
+                    <div className={`text-2xl sm:text-3xl font-bold tabular-nums tracking-tight ${light ? 'text-stone-950' : 'text-white'}`}>
                       {metric.value}
                     </div>
-                    <div className="text-xs sm:text-sm font-semibold text-white/90 mt-1">
+                    <div className={`text-xs sm:text-sm font-semibold mt-1 ${light ? 'text-stone-900' : 'text-white/90'}`}>
                       {metric.label}
                     </div>
-                    <div className="text-xs text-white/60 mt-1 leading-snug">
+                    <div className={`text-xs mt-1 leading-snug ${light ? 'text-stone-600' : 'text-white/60'}`}>
                       {metric.subtext}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="p-5 rounded-2xl bg-emerald-500/[0.08] border border-emerald-500/25">
-                <h4 className="text-sm font-bold text-emerald-300">
+              <div className={`p-5 rounded-2xl border ${light ? 'bg-emerald-50 border-emerald-200' : 'bg-emerald-500/[0.08] border-emerald-500/25'}`}>
+                <h4 className={`text-sm font-bold ${light ? 'text-emerald-900' : 'text-emerald-300'}`}>
                   Business & Architectural Longevity
                 </h4>
-                <p className="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">
+                <p className={`text-xs sm:text-sm mt-1.5 leading-relaxed ${light ? 'text-stone-700' : 'text-white/80'}`}>
                   The token architecture and ergonomic guidelines established in {currentStudy.title} now serve as the baseline foundation for production shipping across 3 multi-platform core squads.
                 </p>
               </div>

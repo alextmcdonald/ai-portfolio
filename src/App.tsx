@@ -26,13 +26,33 @@ export default function App() {
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
 
+  const [isLightMode, setIsLightMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('portfolio-theme') !== 'dark';
+    } catch {
+      return true;
+    }
+  });
+
   // Initial loading wheel state while portrait & case study thumbnails preload
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
   const [loadingProgress, setLoadingProgress] = useState<number>(0);
 
   useEffect(() => {
-    document.documentElement.classList.add('light-mode');
-  }, []);
+    const root = document.documentElement;
+    if (isLightMode) {
+      root.classList.add('light-mode');
+      root.classList.remove('dark-mode');
+    } else {
+      root.classList.add('dark-mode');
+      root.classList.remove('light-mode');
+    }
+    try {
+      localStorage.setItem('portfolio-theme', isLightMode ? 'light' : 'dark');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isLightMode]);
 
   // Preload portrait and case study images on initial visit
   useEffect(() => {
@@ -199,7 +219,11 @@ export default function App() {
   }, [isScrollLocked]);
 
   return (
-    <div className="relative min-h-screen bg-white text-[#111111] selection:bg-[#CEFFF2] selection:text-[#111111]">
+    <div
+      className={`relative min-h-screen transition-colors duration-250 selection:bg-[#CEFFF2] selection:text-[#111111] ${
+        isLightMode ? 'bg-white text-[#111111]' : 'bg-[#0A0A0A] text-neutral-100'
+      }`}
+    >
       {/* Initial Minimal Loading Screen */}
       <AnimatePresence>
         {isInitialLoading && (
@@ -210,11 +234,23 @@ export default function App() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             aria-busy="true"
             aria-label="Loading portfolio"
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+            className={`fixed inset-0 z-[100] flex items-center justify-center ${
+              isLightMode ? 'bg-white' : 'bg-[#0A0A0A]'
+            }`}
           >
             <div className="relative w-20 h-20 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-2 border-black/10 border-t-[#111111] animate-spin" />
-              <span className="font-mono text-xs tabular-nums tracking-wider text-stone-600">
+              <div
+                className={`absolute inset-0 rounded-full border-2 animate-spin ${
+                  isLightMode
+                    ? 'border-black/10 border-t-[#111111]'
+                    : 'border-white/10 border-t-white'
+                }`}
+              />
+              <span
+                className={`font-mono text-xs tabular-nums tracking-wider ${
+                  isLightMode ? 'text-stone-600' : 'text-neutral-400'
+                }`}
+              >
                 {loadingProgress}%
               </span>
             </div>
@@ -229,19 +265,23 @@ export default function App() {
         onScrollToSection={handleScrollToSection}
         onCopyEmail={handleCopyEmail}
         emailCopied={emailCopied}
+        isLightMode={isLightMode}
+        onToggleTheme={() => setIsLightMode((prev) => !prev)}
       />
 
-      {/* Main Pure White Editorial Flow */}
+      {/* Main Editorial Flow */}
       <main className="w-full">
         <HeroSection
           onScrollToSection={handleScrollToSection}
           onOpenResume={() => setIsResumeModalOpen(true)}
+          isLightMode={isLightMode}
         />
 
         <section id="work" className="w-full">
           <CaseStudiesSection
             onSelectCaseStudy={(study) => setSelectedCaseStudy(study)}
             unlockedStudyIds={unlockedStudyIds}
+            isLightMode={isLightMode}
           />
         </section>
 
@@ -249,6 +289,7 @@ export default function App() {
           <ResumeSection
             onOpenResumeModal={() => setIsResumeModalOpen(true)}
             onPhotoModalChange={setIsPhotoModalOpen}
+            isLightMode={isLightMode}
           />
         </section>
 
@@ -256,12 +297,17 @@ export default function App() {
           <ContactSection
             onCopyEmail={handleCopyEmail}
             emailCopied={emailCopied}
+            isLightMode={isLightMode}
           />
         </section>
       </main>
 
       {/* Minimal Footer */}
-      <footer className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
+      <footer
+        className={`w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono ${
+          isLightMode ? 'text-stone-400' : 'text-neutral-500'
+        }`}
+      >
         <div className="flex items-center gap-2">
           <span>© {new Date().getFullYear()} · Hand crafted by {DESIGNER_INFO.name}</span>
         </div>
@@ -272,7 +318,11 @@ export default function App() {
             sounds.playTap();
             handleScrollToSection('overview');
           }}
-          className="inline-flex items-center gap-1.5 text-stone-500 hover:text-[#111111] transition-colors group cursor-pointer bg-transparent border-0"
+          className={`inline-flex items-center gap-1.5 transition-colors group cursor-pointer bg-transparent border-0 ${
+            isLightMode
+              ? 'text-stone-500 hover:text-[#111111]'
+              : 'text-neutral-400 hover:text-white'
+          }`}
         >
           <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
           <span>Back to top</span>
@@ -292,14 +342,14 @@ export default function App() {
           setSelectedCaseStudy(null);
           setIsContactModalOpen(true);
         }}
-        isLightMode={true}
+        isLightMode={isLightMode}
       />
 
       {/* Resume Modal Sheet */}
       <ResumeModal
         isOpen={isResumeModalOpen}
         onClose={() => setIsResumeModalOpen(false)}
-        isLightMode={true}
+        isLightMode={isLightMode}
       />
 
       {/* Contact Modal Sheet */}
@@ -308,7 +358,7 @@ export default function App() {
         onClose={() => setIsContactModalOpen(false)}
         onCopyEmail={handleCopyEmail}
         emailCopied={emailCopied}
-        isLightMode={true}
+        isLightMode={isLightMode}
       />
     </div>
   );

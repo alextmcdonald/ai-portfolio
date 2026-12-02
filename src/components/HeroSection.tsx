@@ -8,6 +8,7 @@ import { TechStackSection } from './TechStackSection';
 interface HeroSectionProps {
   onScrollToSection: (sectionId: string) => void;
   onOpenResume: () => void;
+  isLightMode?: boolean;
 }
 
 const ROTATING_WORDS = [
@@ -73,7 +74,8 @@ function shuffleWords(words: string[], previousLastWord?: string): string[] {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onScrollToSection,
-  onOpenResume
+  onOpenResume,
+  isLightMode = true
 }) => {
   const [wordsQueue, setWordsQueue] = useState<string[]>(() => [...ROTATING_WORDS]);
   const [wordIndex, setWordIndex] = useState(0);
@@ -149,7 +151,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="min-h-[100svh] w-full flex flex-col justify-between items-center px-6 pt-20 pb-8"
       >
         <div className="flex-1 flex items-center justify-center w-full">
-          <h1 className="text-center font-normal tracking-[-0.035em] leading-[1.15] text-[clamp(2.35rem,6vw,4.5rem)] text-[#111111] text-balance select-none">
+          <h1
+            className={`text-center font-normal tracking-[-0.035em] leading-[1.15] text-[clamp(2.35rem,6vw,4.5rem)] text-balance select-none transition-colors ${
+              isLightMode ? 'text-[#111111]' : 'text-white'
+            }`}
+          >
             <span className="block">Design partner for</span>
             <span className="inline-flex items-baseline justify-center flex-wrap gap-x-3 mt-1">
               <motion.span
@@ -184,7 +190,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onScrollToSection('intro');
           }}
           aria-label="Scroll to introduction and work"
-          className="w-11 h-11 flex items-center justify-center text-stone-400 hover:text-[#111111] transition-all duration-200 hover:rotate-90 cursor-pointer bg-transparent border-0"
+          className={`w-11 h-11 flex items-center justify-center transition-all duration-200 hover:rotate-90 cursor-pointer bg-transparent border-0 ${
+            isLightMode ? 'text-stone-400 hover:text-[#111111]' : 'text-neutral-500 hover:text-white'
+          }`}
         >
           <Plus className="w-5 h-5 stroke-[1.75]" />
         </button>
@@ -205,10 +213,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <motion.div
               animate={{ rotate: avatarRotation }}
               transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-black/10"
+              className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border ${
+                isLightMode ? 'border-black/10' : 'border-white/15'
+              }`}
             >
               <img
-                src={DESIGNER_INFO.avatarLightUrl || DESIGNER_INFO.avatarUrl}
+                src={isLightMode ? DESIGNER_INFO.avatarLightUrl || DESIGNER_INFO.avatarUrl : DESIGNER_INFO.avatarUrl}
                 alt={DESIGNER_INFO.name}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -218,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#111111]">
+              <h2 className={`text-lg sm:text-xl font-medium tracking-tight ${isLightMode ? 'text-[#111111]' : 'text-white'}`}>
                 {DESIGNER_INFO.name}
               </h2>
 
@@ -245,7 +255,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         transition={{ duration: 0.15 }}
                         className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
                       >
-                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                        <div
+                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
+                            isLightMode
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-neutral-800 text-white border border-white/10'
+                          }`}
+                        >
                           Currently: Open to new opportunities
                         </div>
                       </motion.div>
@@ -253,7 +269,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </AnimatePresence>
 
                   <span className="w-5 h-5 rounded-full bg-emerald-500/15 flex items-center justify-center transition-transform duration-150 hover:scale-110">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    <span className={`w-2 h-2 rounded-full ${isLightMode ? 'bg-emerald-600' : 'bg-emerald-400'}`} />
                   </span>
                 </div>
 
@@ -278,7 +294,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         transition={{ duration: 0.15 }}
                         className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
                       >
-                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                        <div
+                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
+                            isLightMode
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-neutral-800 text-white border border-white/10'
+                          }`}
+                        >
                           Based in {DESIGNER_INFO.location}{seattleTime ? ` · ${seattleTime}` : ''}
                         </div>
                       </motion.div>
@@ -311,7 +333,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         transition={{ duration: 0.15 }}
                         className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
                       >
-                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                        <div
+                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
+                            isLightMode
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-neutral-800 text-white border border-white/10'
+                          }`}
+                        >
                           Powered by cold brew coffee and curiosity
                         </div>
                       </motion.div>
@@ -346,7 +374,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         transition={{ duration: 0.15 }}
                         className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
                       >
-                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg max-w-[calc(100vw-32px)] truncate">
+                        <div
+                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg max-w-[calc(100vw-32px)] truncate ${
+                            isLightMode
+                              ? 'bg-[#111111] text-white'
+                              : 'bg-neutral-800 text-white border border-white/10'
+                          }`}
+                        >
                           Designed, coded, and shipped by me (with AI)
                         </div>
                       </motion.div>
@@ -356,20 +390,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src="/assets/aistudio/image_27796d7c.png"
                     alt="Info"
-                    className="w-3.5 h-3.5 object-contain opacity-60 hover:opacity-100 transition-opacity"
+                    className={`w-3.5 h-3.5 object-contain transition-opacity ${
+                      isLightMode
+                        ? 'opacity-60 hover:opacity-100'
+                        : 'invert opacity-65 hover:opacity-100'
+                    }`}
                     draggable={false}
                   />
                 </div>
               </div>
             </div>
-            <p className="text-sm sm:text-base text-stone-500 font-normal">
+            <p className={`text-sm sm:text-base font-normal ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>
               {DESIGNER_INFO.title} · {DESIGNER_INFO.roleSubtext}
             </p>
           </div>
         </div>
 
         {/* Audience Perspective Tabs */}
-        <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-black/[0.08] mb-6 select-none">
+        <div
+          className={`flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b mb-6 select-none ${
+            isLightMode ? 'border-black/[0.08]' : 'border-white/[0.10]'
+          }`}
+        >
           {AUDIENCE_TABS.map((tab) => {
             const isSelected = activeAudience === tab.id;
             return (
@@ -382,15 +424,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }}
                 className={`relative pb-3 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer border-0 bg-transparent transition-colors duration-150 ${
                   isSelected
-                    ? 'text-[#111111] font-medium'
-                    : 'text-stone-400 font-normal hover:text-stone-700'
+                    ? isLightMode
+                      ? 'text-[#111111] font-medium'
+                      : 'text-white font-medium'
+                    : isLightMode
+                      ? 'text-stone-400 font-normal hover:text-stone-700'
+                      : 'text-neutral-500 font-normal hover:text-neutral-300'
                 }`}
               >
                 <span>{tab.label}</span>
                 {isSelected && (
                   <motion.div
                     layoutId="heroMinimalAudienceUnderline"
-                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#111111]"
+                    className={`absolute bottom-0 left-0 right-0 h-[1.5px] ${
+                      isLightMode ? 'bg-[#111111]' : 'bg-white'
+                    }`}
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
@@ -407,7 +455,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="w-full text-lg sm:text-2xl font-normal leading-[1.6] text-stone-700 min-h-[5.5rem]"
+            className={`w-full text-lg sm:text-2xl font-normal leading-[1.6] min-h-[5.5rem] ${
+              isLightMode ? 'text-stone-700' : 'text-neutral-300'
+            }`}
           >
             {AUDIENCE_DESCRIPTIONS[activeAudience]}
           </motion.p>
@@ -421,7 +471,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               sounds.playTap();
               onScrollToSection('work');
             }}
-            className="group px-6 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
+            className={`group px-6 py-3 rounded-full text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer ${
+              isLightMode
+                ? 'bg-[#111111] hover:bg-black/85 text-white'
+                : 'bg-white hover:bg-neutral-200 text-[#111111]'
+            }`}
           >
             <span>Explore case studies</span>
             <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
@@ -433,15 +487,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               sounds.playTap();
               onOpenResume();
             }}
-            className="group px-6 py-3 rounded-full bg-white border border-black/15 hover:border-black/35 text-[#111111] text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
+            className={`group px-6 py-3 rounded-full border text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer ${
+              isLightMode
+                ? 'bg-white border-black/15 hover:border-black/35 text-[#111111]'
+                : 'bg-[#0A0A0A] border-white/15 hover:border-white/40 text-white'
+            }`}
           >
             <span>View resume</span>
-            <ArrowUpRight className="w-4 h-4 text-stone-500 group-hover:text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight
+              className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                isLightMode
+                  ? 'text-stone-500 group-hover:text-[#111111]'
+                  : 'text-neutral-400 group-hover:text-white'
+              }`}
+            />
           </button>
         </div>
 
         {/* Minimal Tech Stack */}
-        <TechStackSection />
+        <TechStackSection isLightMode={isLightMode} />
       </section>
     </div>
   );
