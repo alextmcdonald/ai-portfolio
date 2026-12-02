@@ -430,14 +430,18 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
         </div>
 
         {/* Life Updates / Activity List (Right, col-span-5) */}
-        <div className="lg:col-span-5 space-y-10">
+        <div
+          className={`lg:col-span-5 flex flex-col divide-y ${
+            isLightMode ? 'divide-black/[0.08]' : 'divide-white/[0.10]'
+          }`}
+        >
           {/* 1. Strava Activity */}
           <a
             href={LATEST_STRAVA_ACTIVITY.activityUrl}
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className="flex items-center justify-between gap-4 group no-underline text-inherit"
+            className="flex items-center justify-between gap-4 pb-6 group no-underline text-inherit"
           >
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex items-center gap-2">
@@ -500,7 +504,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className="flex items-center justify-between gap-4 group no-underline text-inherit"
+            className="flex items-center justify-between gap-4 py-6 group no-underline text-inherit"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center gap-2">
@@ -534,7 +538,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className="flex items-center justify-between gap-4 group no-underline text-inherit"
+            className="flex items-center justify-between gap-4 pt-6 group no-underline text-inherit"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center gap-2">

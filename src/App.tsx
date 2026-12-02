@@ -304,29 +304,31 @@ export default function App() {
 
       {/* Minimal Footer */}
       <footer
-        className={`w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono ${
-          isLightMode ? 'text-stone-400' : 'text-neutral-500'
+        className={`w-full mt-10 sm:mt-14 transition-colors duration-250 text-xs font-mono ${
+          isLightMode ? 'bg-[#f5f5f5] text-stone-500' : 'bg-[#141414] text-neutral-400'
         }`}
       >
-        <div className="flex items-center gap-2">
-          <span>© {new Date().getFullYear()} · Hand crafted by {DESIGNER_INFO.name}</span>
-        </div>
+        <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span>© {new Date().getFullYear()} · Hand crafted by {DESIGNER_INFO.name}</span>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sounds.playTap();
-            handleScrollToSection('overview');
-          }}
-          className={`inline-flex items-center gap-1.5 transition-colors group cursor-pointer bg-transparent border-0 ${
-            isLightMode
-              ? 'text-stone-500 hover:text-[#111111]'
-              : 'text-neutral-400 hover:text-white'
-          }`}
-        >
-          <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
-          <span>Back to top</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              sounds.playTap();
+              handleScrollToSection('overview');
+            }}
+            className={`inline-flex items-center gap-1.5 transition-colors group cursor-pointer bg-transparent border-0 ${
+              isLightMode
+                ? 'text-stone-500 hover:text-[#111111]'
+                : 'text-neutral-400 hover:text-white'
+            }`}
+          >
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <span>Back to top</span>
+          </button>
+        </div>
       </footer>
 
       {/* Case Study Modal Sheet */}
