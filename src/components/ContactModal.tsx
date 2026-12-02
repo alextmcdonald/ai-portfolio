@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, CheckCircle2, Copy, MessageSquare } from 'lucide-react';
-import { DESIGNER_INFO } from '../data/portfolioData';
+import { X, Send, CheckCircle2 } from 'lucide-react';
 import { sounds } from '../utils/audio';
 
 interface ContactModalProps {
@@ -15,21 +14,15 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
-  onClose,
-  onCopyEmail,
-  emailCopied,
-  isLightMode = false
+  onClose
 }) => {
-  const light = isLightMode || (typeof document !== 'undefined' && document.documentElement.classList.contains('light-mode'));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
-  const [focusedField, setFocusedField] = useState<'name' | 'email' | 'note' | null>(null);
   const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Close modal when Esc key is pressed
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -57,7 +50,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json'
         },
         body: JSON.stringify({
           name: name.trim(),
@@ -86,244 +79,129 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   return typeof document !== 'undefined'
     ? createPortal(
         <AnimatePresence>
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 overflow-y-auto overscroll-contain">
-            {/* Scrim */}
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto overscroll-contain">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.18 }}
               onClick={() => {
                 sounds.playTap();
                 onClose();
               }}
-              className={`fixed inset-0 backdrop-blur-2xl overscroll-none touch-none ${
-                light ? 'bg-black/75' : 'bg-black/85'
-              }`}
+              className="fixed inset-0 bg-black/45 backdrop-blur-xl overscroll-none touch-none"
             />
 
-        {/* Modal Window Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-          className={`relative w-full max-w-lg rounded-[32px] border shadow-2xl overflow-hidden z-10 my-auto p-6 sm:p-8 backdrop-blur-2xl transition-colors duration-200 ${
-            light
-              ? 'bg-white/95 text-stone-900 border-black/10 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.18)]'
-              : 'glass-thick bg-stone-950/90 text-white border-white/20'
-          }`}
-        >
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3">
-              <MessageSquare className="w-6 h-6 text-[#0071e3] shrink-0" />
-              <h2 className={`text-[24px] sm:text-[28px] font-bold tracking-tight leading-tight ${
-                light ? 'text-stone-950' : 'text-white'
-              }`}>
-                Message me
-              </h2>
-            </div>
-
-            <button
-              onClick={() => {
-                sounds.playTap();
-                onClose();
-              }}
-              aria-label="Close message window"
-              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 border cursor-pointer ${
-                light
-                  ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                  : 'bg-white/12 hover:bg-white/20 text-white border-white/15'
-              }`}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+              className="relative w-full max-w-lg rounded-3xl bg-white text-[#111111] border border-black/10 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.18)] overflow-hidden z-10 my-auto p-6 sm:p-8"
             >
-              <X className="w-4 h-4 stroke-[2]" />
-            </button>
-          </div>
+              <div className="flex items-center justify-between mb-5">
+                <h2 className="text-2xl font-medium tracking-tight text-[#111111]">
+                  Message me
+                </h2>
 
-          {sent ? (
-            <div className="py-8 text-center space-y-3.5">
-              <div className="flex items-center justify-center mx-auto text-emerald-500">
-                <svg
-                  className="w-14 h-14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playTap();
+                    onClose();
+                  }}
+                  aria-label="Close message window"
+                  className="w-9 h-9 rounded-full flex items-center justify-center border border-black/12 hover:border-[#111111] text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
                 >
-                  <circle cx="12" cy="12" r="8.75" />
-                  <polyline points="8.5 12 11 14.5 15.5 9.5" />
-                </svg>
-              </div>
-              <h3 className={`text-xl sm:text-2xl font-bold tracking-tight ${light ? 'text-stone-900' : 'text-white'}`}>
-                Message sent!
-              </h3>
-              <p className={`text-base sm:text-[18px] leading-relaxed max-w-md mx-auto font-normal ${light ? 'text-stone-700' : 'text-white/85'}`}>
-                Thanks for reaching out. Your message has been successfully delivered. Talk soon! ✌️
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Intro message */}
-              <p
-                className={`text-[18px] leading-relaxed -mt-2 mb-2 pb-[10px] font-normal ${
-                  light ? 'text-stone-600' : 'text-white/75'
-                }`}
-              >
-                Have a 0-to-1 idea, ambitious project in mind, or just want to talk shop? Drop a note below and I&apos;ll respond ASAP.
-              </p>
-
-              {/* Name */}
-              <div
-                className={`relative rounded-2xl border-[1.5px] min-h-[62px] flex items-center transition-all duration-200 ${
-                  focusedField === 'name'
-                    ? light
-                      ? 'bg-white border-[#0071e3] ring-2 ring-[#0071e3]/20 shadow-sm'
-                      : 'bg-black/60 border-white/70 ring-2 ring-white/20 shadow-inner'
-                    : light
-                      ? 'bg-white/80 hover:bg-white border-black/10 hover:border-black/20 shadow-xs'
-                      : 'bg-black/40 border-white/20'
-                }`}
-              >
-                <label
-                  htmlFor="modal-name"
-                  className={`absolute left-5 pointer-events-none transition-all duration-200 ease-out origin-left leading-none ${
-                    focusedField === 'name' || name.length > 0
-                      ? 'top-2.5 translate-y-0 text-[11px] font-semibold tracking-wider uppercase ' + (
-                          focusedField === 'name'
-                            ? (light ? 'text-[#0071e3]' : 'text-sky-400')
-                            : (light ? 'text-stone-500' : 'text-white/50')
-                        )
-                      : 'top-1/2 -translate-y-1/2 text-base sm:text-lg font-medium ' + (light ? 'text-stone-500' : 'text-white/45')
-                  }`}
-                >
-                  Name
-                </label>
-                <input
-                  id="modal-name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onFocus={() => setFocusedField('name')}
-                  onBlur={() => setFocusedField(null)}
-                  style={{ color: light ? '#0f172a' : '#ffffff', backgroundColor: 'transparent' }}
-                  className={`w-full px-5 pt-5 pb-1.5 sm:pt-5.5 sm:pb-2 rounded-2xl bg-transparent border-0 text-sm sm:text-base font-medium focus:outline-none ${
-                    light ? 'text-stone-900' : 'text-white'
-                  }`}
-                />
+                  <X className="w-4 h-4 stroke-[2]" />
+                </button>
               </div>
 
-              {/* Email */}
-              <div
-                className={`relative rounded-2xl border-[1.5px] min-h-[62px] flex items-center transition-all duration-200 ${
-                  focusedField === 'email'
-                    ? light
-                      ? 'bg-white border-[#0071e3] ring-2 ring-[#0071e3]/20 shadow-sm'
-                      : 'bg-black/60 border-white/70 ring-2 ring-white/20 shadow-inner'
-                    : light
-                      ? 'bg-white/80 hover:bg-white border-black/10 hover:border-black/20 shadow-xs'
-                      : 'bg-black/40 border-white/20'
-                }`}
-              >
-                <label
-                  htmlFor="modal-email"
-                  className={`absolute left-5 pointer-events-none transition-all duration-200 ease-out origin-left leading-none ${
-                    focusedField === 'email' || email.length > 0
-                      ? 'top-2.5 translate-y-0 text-[11px] font-semibold tracking-wider uppercase ' + (
-                          focusedField === 'email'
-                            ? (light ? 'text-[#0071e3]' : 'text-sky-400')
-                            : (light ? 'text-stone-500' : 'text-white/50')
-                        )
-                      : 'top-1/2 -translate-y-1/2 text-base sm:text-lg font-medium ' + (light ? 'text-stone-500' : 'text-white/45')
-                  }`}
-                >
-                  Email
-                </label>
-                <input
-                  id="modal-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onFocus={() => setFocusedField('email')}
-                  onBlur={() => setFocusedField(null)}
-                  style={{ color: light ? '#0f172a' : '#ffffff', backgroundColor: 'transparent' }}
-                  className={`w-full px-5 pt-5 pb-1.5 sm:pt-5.5 sm:pb-2 rounded-2xl bg-transparent border-0 text-sm sm:text-base font-medium focus:outline-none ${
-                    light ? 'text-stone-900' : 'text-white'
-                  }`}
-                />
-              </div>
+              {sent ? (
+                <div className="py-10 text-center space-y-3">
+                  <div className="flex items-center justify-center mx-auto text-emerald-600">
+                    <CheckCircle2 className="w-11 h-11 stroke-[1.5]" />
+                  </div>
+                  <h3 className="text-xl font-medium text-[#111111]">Message sent!</h3>
+                  <p className="text-sm sm:text-base text-stone-600 max-w-md mx-auto">
+                    Thanks for reaching out. Your message has been successfully delivered. Talk soon!
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    Have a 0-to-1 idea, ambitious project in mind, or just want to talk shop? Drop a note below and I&apos;ll respond ASAP.
+                  </p>
 
-              {/* Message */}
-              <div
-                className={`relative rounded-2xl border-[1.5px] transition-all duration-200 ${
-                  focusedField === 'note'
-                    ? light
-                      ? 'bg-white border-[#0071e3] ring-2 ring-[#0071e3]/20 shadow-sm'
-                      : 'bg-black/60 border-white/70 ring-2 ring-white/20 shadow-inner'
-                    : light
-                      ? 'bg-white/80 hover:bg-white border-black/10 hover:border-black/20 shadow-xs'
-                      : 'bg-black/40 border-white/20'
-                }`}
-              >
-                <label
-                  htmlFor="modal-note"
-                  className={`absolute left-5 pointer-events-none transition-all duration-200 ease-out origin-left ${
-                    focusedField === 'note' || note.length > 0
-                      ? 'top-2.5 text-[11px] font-semibold tracking-wider uppercase ' + (
-                          focusedField === 'note'
-                            ? (light ? 'text-[#0071e3]' : 'text-sky-400')
-                            : (light ? 'text-stone-500' : 'text-white/50')
-                        )
-                      : 'top-4 text-base sm:text-lg font-medium ' + (light ? 'text-stone-500' : 'text-white/45')
-                  }`}
-                >
-                  Message
-                </label>
-                <textarea
-                  id="modal-note"
-                  required
-                  rows={4}
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  onFocus={() => setFocusedField('note')}
-                  onBlur={() => setFocusedField(null)}
-                  style={{ color: light ? '#0f172a' : '#ffffff', backgroundColor: 'transparent' }}
-                  className={`w-full px-5 pt-7.5 pb-3 rounded-2xl bg-transparent border-0 text-sm sm:text-base font-medium focus:outline-none resize-none min-h-[135px] ${
-                    light ? 'text-stone-900' : 'text-white'
-                  }`}
-                />
-              </div>
+                  <div>
+                    <label htmlFor="modal-name" className="block text-xs font-mono text-stone-400 mb-1.5">
+                      Name
+                    </label>
+                    <input
+                      id="modal-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none transition-colors"
+                    />
+                  </div>
 
-              {submitError && (
-                <p className="text-xs text-red-400 text-center font-medium px-2">
-                  {submitError}
-                </p>
+                  <div>
+                    <label htmlFor="modal-email" className="block text-xs font-mono text-stone-400 mb-1.5">
+                      Email
+                    </label>
+                    <input
+                      id="modal-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="modal-note" className="block text-xs font-mono text-stone-400 mb-1.5">
+                      Message
+                    </label>
+                    <textarea
+                      id="modal-note"
+                      required
+                      rows={4}
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder="Tell me a little about what you're building..."
+                      className="w-full py-2.5 bg-transparent border-0 border-b border-black/15 focus:border-[#111111] text-sm sm:text-base text-[#111111] placeholder:text-stone-300 focus:outline-none resize-none transition-colors"
+                    />
+                  </div>
+
+                  {submitError && (
+                    <p className="text-xs text-rose-600 font-medium">{submitError}</p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 rounded-full bg-[#111111] hover:bg-black/85 active:scale-98 text-white text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    {isSubmitting ? (
+                      <span>Sending message...</span>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>Send message</span>
+                      </>
+                    )}
+                  </button>
+                </form>
               )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold active:scale-98 transition-all flex items-center justify-center gap-2 mt-2 shadow-[0_4px_20px_rgba(0,113,227,0.3)] cursor-pointer disabled:opacity-50"
-                style={{ color: '#ffffff' }}
-              >
-                {isSubmitting ? (
-                  <span style={{ color: '#ffffff' }}>Sending message...</span>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" style={{ color: '#ffffff' }} />
-                    <span style={{ color: '#ffffff' }}>Send message</span>
-                  </>
-                )}
-              </button>
-            </form>
-          )}
-        </motion.div>
-      </div>
-    </AnimatePresence>,
-    document.body
-  )
-: null;
+            </motion.div>
+          </div>
+        </AnimatePresence>,
+        document.body
+      )
+    : null;
 };

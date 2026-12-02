@@ -514,8 +514,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   sounds.playTap();
                   onClose();
                 }}
-                className={`fixed inset-0 backdrop-blur-2xl overscroll-none touch-none ${
-                  light ? 'bg-black/92' : 'bg-black/85'
+                className={`fixed inset-0 backdrop-blur-xl overscroll-none touch-none ${
+                  light ? 'bg-black/45' : 'bg-black/85'
                 }`}
               />
 
@@ -742,7 +742,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
                               <button
                                 type="submit"
-                                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer"
+                                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer"
                                 style={{ color: '#ffffff' }}
                               >
                                 <span style={{ color: '#ffffff' }}>Unlock</span>
@@ -814,7 +814,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                     setIsRequestingPassword(false);
                                     setRequestSent(false);
                                   }}
-                                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer"
+                                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer"
                                   style={{ color: '#ffffff' }}
                                 >
                                   <ArrowLeft className="w-4 h-4" style={{ color: '#ffffff' }} />
@@ -883,7 +883,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                   <button
                                     type="submit"
                                     disabled={isSubmittingRequest}
-                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white text-sm font-medium transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50"
                                     style={{ color: '#ffffff' }}
                                   >
                                     {isSubmittingRequest ? (

@@ -6,9 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Flame,
-  Activity,
-  Heart,
   Music,
   BookOpen
 } from 'lucide-react';
@@ -26,8 +23,6 @@ const LATEST_STRAVA_ACTIVITY = {
   time: '1h 0m',
   imageUrl: '/assets/aistudio/strava_map_e953e91e.png',
   activityUrl: 'https://www.strava.com/athletes/127252273',
-  athleteUrl: 'https://www.strava.com/athletes/127252273',
-  athleteHandle: '127252273',
 };
 
 interface PersonalPhoto {
@@ -39,86 +34,19 @@ interface PersonalPhoto {
 }
 
 const PERSONAL_PHOTOS: PersonalPhoto[] = [
-  {
-    id: 'img-7012',
-    url: '/assets/images/about/IMG_7012.jpeg',
-    tilt: '-rotate-2',
-    width: '185px', // Tall portrait (9:16)
-    description: 'Seattle Half Marathon finish line'
-  },
-  {
-    id: 'img-8568',
-    url: '/assets/images/about/IMG_8568.jpeg',
-    tilt: '-rotate-1',
-    width: '218px', // Portrait (3:4)
-    description: 'Pike Place Market, Seattle'
-  },
-  {
-    id: 'img-4126',
-    url: '/assets/images/about/IMG_4126.JPG',
-    tilt: 'rotate-2',
-    width: '385px', // Landscape (4:3)
-    description: 'Pacific Science Center & Seattle Center'
-  },
-  {
-    id: 'dsc00309',
-    url: '/assets/images/about/DSC00309-1.jpg',
-    tilt: '-rotate-2',
-    width: '200px', // Portrait (2:3)
-    description: 'Sunny afternoon stroll'
-  },
-  {
-    id: 'img-6915',
-    url: '/assets/images/about/IMG_6915.JPG',
-    tilt: 'rotate-1',
-    width: '290px', // Square (1:1)
-    description: 'Seattle Marathon 13.1 expo'
-  },
-  {
-    id: 'rnd-4',
-    url: '/assets/images/about/RND-4.jpg',
-    tilt: '-rotate-2',
-    width: '410px', // Landscape (3:2)
-    description: 'Dinner & design team discussions'
-  },
-  {
-    id: 'img-3292',
-    url: '/assets/images/about/IMG_3292.jpeg',
-    tilt: 'rotate-2',
-    width: '218px', // Portrait (3:4)
-    description: 'Mailbox Peak summit hike'
-  },
-  {
-    id: 'about-3594',
-    url: '/assets/images/about/3594173892521836429.jpg',
-    tilt: '-rotate-1',
-    width: '385px', // Landscape (4:3)
-    description: 'Bandon Dunes, Oregon'
-  },
-  {
-    id: 'img-7074',
-    url: '/assets/images/about/IMG_7074.jpeg',
-    tilt: 'rotate-2',
-    width: '185px', // Tall portrait (9:16)
-    description: 'Issaquah Reindeer Festival'
-  },
-  {
-    id: 'img-9850',
-    url: '/assets/images/about/IMG_9850.JPG',
-    tilt: '-rotate-2',
-    width: '320px', // Slight landscape
-    description: 'Morning 5K community parkrun'
-  },
-  {
-    id: 'img-5111',
-    url: '/assets/images/about/IMG_5111.jpeg',
-    tilt: 'rotate-1',
-    width: '205px', // Portrait
-    description: 'Los Angeles Marathon start line'
-  }
+  { id: 'img-7012', url: '/assets/images/about/IMG_7012.jpeg', tilt: '-rotate-1', width: '185px', description: 'Seattle Half Marathon finish line' },
+  { id: 'img-8568', url: '/assets/images/about/IMG_8568.jpeg', tilt: 'rotate-1', width: '218px', description: 'Pike Place Market, Seattle' },
+  { id: 'img-4126', url: '/assets/images/about/IMG_4126.JPG', tilt: 'rotate-1', width: '385px', description: 'Pacific Science Center & Seattle Center' },
+  { id: 'dsc00309', url: '/assets/images/about/DSC00309-1.jpg', tilt: '-rotate-1', width: '200px', description: 'Sunny afternoon stroll' },
+  { id: 'img-6915', url: '/assets/images/about/IMG_6915.JPG', tilt: 'rotate-1', width: '290px', description: 'Seattle Marathon 13.1 expo' },
+  { id: 'rnd-4', url: '/assets/images/about/RND-4.jpg', tilt: '-rotate-1', width: '410px', description: 'Dinner & design team discussions' },
+  { id: 'img-3292', url: '/assets/images/about/IMG_3292.jpeg', tilt: 'rotate-1', width: '218px', description: 'Mailbox Peak summit hike' },
+  { id: 'about-3594', url: '/assets/images/about/3594173892521836429.jpg', tilt: '-rotate-1', width: '385px', description: 'Bandon Dunes, Oregon' },
+  { id: 'img-7074', url: '/assets/images/about/IMG_7074.jpeg', tilt: 'rotate-1', width: '185px', description: 'Issaquah Reindeer Festival' },
+  { id: 'img-9850', url: '/assets/images/about/IMG_9850.JPG', tilt: '-rotate-1', width: '320px', description: 'Morning 5K community parkrun' },
+  { id: 'img-5111', url: '/assets/images/about/IMG_5111.jpeg', tilt: 'rotate-1', width: '205px', description: 'Los Angeles Marathon start line' }
 ];
 
-// Helper function to shuffle an array (Fisher-Yates)
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -130,23 +58,19 @@ function shuffleArray<T>(array: T[]): T[] {
 
 interface ResumeSectionProps {
   onOpenResumeModal: () => void;
-  isLightMode?: boolean;
   onPhotoModalChange?: (isOpen: boolean) => void;
 }
 
 export const ResumeSection: React.FC<ResumeSectionProps> = ({
   onOpenResumeModal,
-  isLightMode = false,
   onPhotoModalChange
 }) => {
-  // Cursor Tooltip State for Personal Photos on Hover
   const [hoveredPhotoTooltip, setHoveredPhotoTooltip] = useState<{
     text: string;
     x: number;
     y: number;
   } | null>(null);
 
-  // Randomize the order of pictures every time the page loads
   const [shuffledPhotos] = useState<PersonalPhoto[]>(() => shuffleArray(PERSONAL_PHOTOS));
   const trackPhotos = useMemo(() => [...shuffledPhotos, ...shuffledPhotos], [shuffledPhotos]);
 
@@ -154,7 +78,6 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
     onPhotoModalChange?.(false);
   }, [onPhotoModalChange]);
 
-  // Preload carousel photos in background immediately on mount so they are cached before scrolling down
   useEffect(() => {
     PERSONAL_PHOTOS.forEach((photo) => {
       const img = new Image();
@@ -162,21 +85,15 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
     });
   }, []);
 
-  // Recommendations Slideshow State
   const [recIndex, setRecIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const currentRec = RECOMMENDATIONS[recIndex];
-
-  // Auto-play slideshow every 6.5 seconds, paused on hover
   useEffect(() => {
     if (isPaused) return;
-
     autoPlayTimerRef.current = setInterval(() => {
       setRecIndex((prev) => (prev + 1) % RECOMMENDATIONS.length);
     }, 6500);
-
     return () => {
       if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
     };
@@ -192,107 +109,66 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
     setRecIndex((prev) => (prev - 1 + RECOMMENDATIONS.length) % RECOMMENDATIONS.length);
   };
 
-  const handleSelectRec = (index: number) => {
-    sounds.playTap();
-    setRecIndex(index);
-  };
-
   return (
-    <div className="relative">
+    <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
       {/* Section Header */}
-      <div className="flex flex-row items-center justify-between gap-4 mb-8 px-2 sm:px-0">
-        <div>
-          <h2
-            className={`text-3xl sm:text-4xl font-bold tracking-tight ${
-              isLightMode ? 'text-stone-900' : 'text-white'
-            }`}
-          >
-            About me
-          </h2>
-        </div>
+      <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
+        <h2 className="text-2xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
+          About me
+        </h2>
 
-        {/* Primary Action Button */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => {
-              sounds.playTap();
-              onOpenResumeModal();
-            }}
-            className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all active:scale-95 flex items-center gap-2 cursor-pointer border ${
-              isLightMode
-                ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs backdrop-blur-md'
-                : 'bg-white/12 hover:bg-white/20 text-white border-white/15'
-            }`}
-          >
-            <FileText className="w-4 h-4" />
-            <span className="text-[14px] leading-[20px]">View resume</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            sounds.playTap();
+            onOpenResumeModal();
+          }}
+          className="px-5 py-2.5 rounded-full border border-black/15 hover:border-black/35 bg-white text-[#111111] text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
+        >
+          <FileText className="w-4 h-4" />
+          <span>View resume</span>
+        </button>
       </div>
 
-      {/* Editorial Narrative & Pillars Grid */}
-      <div className="flex flex-col space-y-8 mb-10 px-2 sm:px-0">
-        {/* Narrative Biography */}
-        <div className="space-y-4 max-w-4xl">
-          <p
-            className={`text-base sm:text-[20px] leading-relaxed sm:leading-[32.5px] ${
-              isLightMode ? 'text-stone-700' : 'text-white/85'
-            }`}
-          >
-            I&apos;m a firm believer that well-designed digital products can not only enhance the overall experience of users but also help address real-world issues and make a tangible positive impact in people’s lives. My approach is driven by a passion for simplifying complexity, exploring new possibilities, and turning ambitious ideas into meaningful experiences for all users.
-          </p>
+      {/* Editorial Narrative */}
+      <div className="w-full space-y-5 mb-12 sm:mb-16">
+        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+          I&apos;m a firm believer that well-designed digital products can not only enhance the overall experience of users but also help address real-world issues and make a tangible positive impact in people’s lives. My approach is driven by a passion for simplifying complexity, exploring new possibilities, and turning ambitious ideas into meaningful experiences for all users.
+        </p>
 
-          <p
-            className={`text-base sm:text-[20px] leading-relaxed sm:leading-[32.5px] ${
-              isLightMode ? 'text-stone-700' : 'text-white/85'
-            }`}
-          >
-            Throughout my career, I&apos;ve worked with some incredible people on amazing teams across startups and enterprise companies. My focus has been on marketplace consumer apps and complex B2B software, where I thrive on enhancing products with superior visual and UX design that balances organizational goals with user needs.
-          </p>
+        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+          Throughout my career, I&apos;ve worked with some incredible people on amazing teams across startups and enterprise companies. My focus has been on marketplace consumer apps and complex B2B software, where I thrive on enhancing products with superior visual and UX design that balances business goals with user needs.
+        </p>
 
-          <p
-            className={`text-base sm:text-[20px] leading-relaxed sm:leading-[32.5px] ${
-              isLightMode ? 'text-stone-700' : 'text-white/85'
-            }`}
-          >
-            Away from the screen, you&apos;ll likely find me outdoors exploring the Pacific Northwest, playing tennis or golf, cycling, running, or spending time with the people who matter most: family.
-          </p>
-        </div>
+        <p className="text-base sm:text-[19px] leading-[1.7] text-stone-700 font-normal">
+          Away from the screen, you&apos;ll likely find me outdoors exploring the Pacific Northwest, playing tennis or golf, cycling, running, or spending time with the people who matter most: family.
+        </p>
       </div>
 
-      {/* 4 Core Career Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 px-2 sm:px-0">
+      {/* Open Hairline Stats Strip (Zero Card Boxes) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-black/[0.08] mb-14 sm:mb-16">
         {DESIGNER_INFO.stats.map((stat, idx) => (
           <div
             key={idx}
-            className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl border transition-all duration-300 ${
-              isLightMode
-                ? 'bg-black/[0.05] hover:bg-black/[0.08] border-black/10'
-                : 'bg-black/50 hover:bg-black/70 border-white/10'
-            }`}
+            className={`py-6 sm:py-7 ${
+              idx % 2 === 1 ? 'pl-5 sm:pl-6 lg:pl-7 border-l border-black/[0.08]' : 'pr-4 sm:pr-6'
+            } ${
+              idx >= 2 ? 'border-t lg:border-t-0 border-black/[0.08] lg:border-l lg:pl-7' : ''
+            } ${idx === 1 ? 'lg:pr-6' : ''}`}
           >
-            <div
-              className={`text-[36px] leading-[44px] font-bold tracking-tight font-mono ${
-                isLightMode ? 'text-stone-900' : 'text-white'
-              }`}
-            >
+            <div className="text-3xl sm:text-4xl font-normal tracking-tight font-mono tabular-nums text-[#111111]">
               {stat.value}
             </div>
-            <div
-              className={`text-[14px] font-semibold tracking-tight mt-1.5 ${
-                isLightMode ? 'text-stone-700' : 'text-white/85'
-              }`}
-            >
+            <div className="text-sm font-medium text-stone-600 mt-1.5">
               {stat.label}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Personal Pictures: Infinite Scrolling Ribbon (Strictly zero background, pure images) */}
+      {/* Infinite Photo Ribbon */}
       <div
-        className="mb-[35px] landscape:mb-[43px] sm:mb-12 sm:landscape:mb-12 overflow-hidden -mx-2 sm:mx-0 relative select-none"
-        style={{ background: 'transparent' }}
+        className="mb-14 sm:mb-20 overflow-hidden -mx-5 sm:-mx-8 relative select-none"
         onMouseLeave={() => setHoveredPhotoTooltip(null)}
       >
         <style>{`
@@ -302,103 +178,49 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           }
         `}</style>
         <div
-          className="flex items-center w-max py-3 px-1"
+          className="flex items-center w-max py-2"
           style={{
             animation: 'infiniteScrollLeft 150s linear infinite',
-            animationPlayState: 'running',
-            willChange: 'transform',
-            background: 'transparent'
+            willChange: 'transform'
           }}
         >
-          {/* Primary Track */}
-          <div className="flex shrink-0 items-center gap-4 sm:gap-6 pr-4 sm:pr-6">
-            {trackPhotos.map((photo, idx) => (
-              <div
-                key={`track1-${photo.id}-${idx}`}
-                onMouseEnter={(e) => {
-                  setHoveredPhotoTooltip({
-                    text: photo.description,
-                    x: e.clientX,
-                    y: e.clientY
-                  });
-                }}
-                onMouseMove={(e) => {
-                  setHoveredPhotoTooltip({
-                    text: photo.description,
-                    x: e.clientX,
-                    y: e.clientY
-                  });
-                }}
-                onMouseLeave={() => {
-                  setHoveredPhotoTooltip(null);
-                }}
-                className={`shrink-0 cursor-default relative rounded-[22px] sm:rounded-[26px] overflow-hidden ${
-                  photo.tilt
-                } ${
-                  isLightMode ? 'bg-stone-200/60' : 'bg-stone-800/60'
-                }`}
-                style={{
-                  width: photo.width || (idx % 2 === 0 ? '240px' : '205px'),
-                  height: '290px'
-                }}
-              >
-                <img
-                  src={photo.url}
-                  alt={photo.description}
-                  className="w-full h-full object-cover select-none pointer-events-none rounded-[22px] sm:rounded-[26px]"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Secondary Track (Identical clone for seamless continuous looping) */}
-          <div className="flex shrink-0 items-center gap-4 sm:gap-6 pr-4 sm:pr-6" aria-hidden="true">
-            {trackPhotos.map((photo, idx) => (
-              <div
-                key={`track2-${photo.id}-${idx}`}
-                onMouseEnter={(e) => {
-                  setHoveredPhotoTooltip({
-                    text: photo.description,
-                    x: e.clientX,
-                    y: e.clientY
-                  });
-                }}
-                onMouseMove={(e) => {
-                  setHoveredPhotoTooltip({
-                    text: photo.description,
-                    x: e.clientX,
-                    y: e.clientY
-                  });
-                }}
-                onMouseLeave={() => {
-                  setHoveredPhotoTooltip(null);
-                }}
-                className={`shrink-0 cursor-default relative rounded-[22px] sm:rounded-[26px] overflow-hidden ${
-                  photo.tilt
-                } ${
-                  isLightMode ? 'bg-stone-200/60' : 'bg-stone-800/60'
-                }`}
-                style={{
-                  width: photo.width || (idx % 2 === 0 ? '240px' : '205px'),
-                  height: '290px'
-                }}
-              >
-                <img
-                  src={photo.url}
-                  alt={photo.description}
-                  className="w-full h-full object-cover select-none pointer-events-none rounded-[22px] sm:rounded-[26px]"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-            ))}
-          </div>
+          {[0, 1].map((cloneIdx) => (
+            <div
+              key={cloneIdx}
+              aria-hidden={cloneIdx === 1}
+              className="flex shrink-0 items-center gap-4 sm:gap-6 pr-4 sm:pr-6"
+            >
+              {trackPhotos.map((photo, idx) => (
+                <div
+                  key={`track${cloneIdx}-${photo.id}-${idx}`}
+                  onMouseEnter={(e) =>
+                    setHoveredPhotoTooltip({ text: photo.description, x: e.clientX, y: e.clientY })
+                  }
+                  onMouseMove={(e) =>
+                    setHoveredPhotoTooltip({ text: photo.description, x: e.clientX, y: e.clientY })
+                  }
+                  onMouseLeave={() => setHoveredPhotoTooltip(null)}
+                  className={`shrink-0 relative rounded-2xl overflow-hidden bg-stone-100 ${photo.tilt}`}
+                  style={{
+                    width: photo.width || (idx % 2 === 0 ? '240px' : '205px'),
+                    height: '275px'
+                  }}
+                >
+                  <img
+                    src={photo.url}
+                    alt={photo.description}
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Floating Hover Description Tooltip to the right of the cursor */}
+      {/* Floating Photo Caption Tooltip */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -408,28 +230,18 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.12 }}
-                className={`fixed pointer-events-none z-[9999] px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-tight shadow-lg backdrop-blur-md whitespace-nowrap select-none force-white keep-white text-white ${
-                  isLightMode
-                    ? 'bg-black/75 shadow-stone-950/25'
-                    : 'bg-black/70 shadow-black/50'
-                }`}
+                className="fixed pointer-events-none z-[9999] px-3 py-1.5 rounded-full bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg"
                 style={{
-                  color: '#ffffff',
                   left:
-                    typeof window !== 'undefined' &&
-                    hoveredPhotoTooltip.x + 220 > window.innerWidth
+                    typeof window !== 'undefined' && hoveredPhotoTooltip.x + 220 > window.innerWidth
                       ? Math.max(12, hoveredPhotoTooltip.x - 16)
                       : hoveredPhotoTooltip.x + 16,
                   top:
                     typeof window !== 'undefined'
-                      ? Math.min(
-                          Math.max(12, hoveredPhotoTooltip.y - 14),
-                          window.innerHeight - 44
-                        )
+                      ? Math.min(Math.max(12, hoveredPhotoTooltip.y - 14), window.innerHeight - 44)
                       : hoveredPhotoTooltip.y - 14,
                   transform:
-                    typeof window !== 'undefined' &&
-                    hoveredPhotoTooltip.x + 220 > window.innerWidth
+                    typeof window !== 'undefined' && hoveredPhotoTooltip.x + 220 > window.innerWidth
                       ? 'translateX(-100%)'
                       : 'none'
                 }}
@@ -441,114 +253,72 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           document.body
         )}
 
-      {/* Bottom Area: Recommendations + Custom Strava Integration */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* RECOMMENDATIONS SLIDESHOW (Left Column, col-span-7) */}
+      {/* Recommendations + Life Updates Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Recommendations (Left, col-span-7) */}
         <div
-          className={`lg:col-span-7 rounded-[30px] p-6 sm:p-8 border relative overflow-hidden transition-colors duration-300 flex flex-col justify-between min-h-[460px] lg:h-[460px] ${
-            isLightMode
-              ? 'bg-white/55 border-black/10 text-stone-900 shadow-sm'
-              : 'bg-white/[0.03] border-white/15 text-white shadow-md'
-          }`}
+          className="lg:col-span-7"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Slideshow Header & Navigation Controls */}
           <div>
-            <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 relative z-10">
-              <div className="min-w-0">
-                <h3
-                  className={`text-lg sm:text-xl font-bold tracking-tight truncate ${
-                    isLightMode ? 'text-stone-900' : 'text-white'
-                  }`}
-                >
-                  Recommendations
-                </h3>
-              </div>
+            <div className="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-black/[0.08]">
+              <h3 className="text-lg font-medium tracking-tight text-[#111111]">
+                Recommendations
+              </h3>
 
-              {/* Navigation Controls: Arrows and Index Indicator */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span
-                  className={`hidden sm:inline text-xs font-mono mr-2 ${
-                    isLightMode ? 'text-stone-500' : 'text-white/50'
-                  }`}
-                >
-                  0{recIndex + 1} / 0{RECOMMENDATIONS.length}
-                </span>
+              <div className="flex items-center gap-2 shrink-0">
 
                 <button
+                  type="button"
                   onClick={handlePrevRec}
                   aria-label="Previous recommendation"
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
-                    isLightMode
-                      ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                      : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
-                  }`}
+                  className="w-8 h-8 rounded-full border border-black/15 hover:border-black/35 flex items-center justify-center text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleNextRec}
                   aria-label="Next recommendation"
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
-                    isLightMode
-                      ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                      : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
-                  }`}
+                  className="w-8 h-8 rounded-full border border-black/15 hover:border-black/35 flex items-center justify-center text-stone-700 hover:text-[#111111] transition-colors cursor-pointer bg-white"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* Slideshow Recommendations: Stacked in single grid cell so container is always as tall as longest testimonial */}
-            <div className="grid grid-cols-1 items-start relative z-10">
+            <div className="grid grid-cols-1 items-start">
               {RECOMMENDATIONS.map((rec, idx) => {
                 const isActive = idx === recIndex;
                 return (
                   <div
                     key={rec.id}
                     aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 space-y-4 transition-all duration-300 ease-out ${
+                    className={`col-start-1 row-start-1 space-y-5 transition-all duration-300 ease-out ${
                       isActive
                         ? 'opacity-100 translate-y-0 pointer-events-auto z-10'
                         : 'opacity-0 translate-y-2 pointer-events-none z-0'
                     }`}
                   >
-                    {/* Full Testimonial Quote */}
-                    <p
-                      className={`text-sm sm:text-base md:text-[17px] leading-relaxed font-normal italic whitespace-pre-line ${
-                        isLightMode ? 'text-stone-800' : 'text-white/85'
-                      }`}
-                    >
+                    <p className="text-base sm:text-[17px] leading-[1.7] text-stone-700 font-normal">
                       &ldquo;{rec.quote}&rdquo;
                       {rec.readMoreUrl && (
-                        <span className="inline-block ml-1.5 font-normal italic">
-                          <a
-                            href={rec.readMoreUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 font-normal italic text-[#0071e3] hover:underline hover:text-[#0077ed] transition-colors cursor-pointer"
-                          >
-                            <span className="italic">Read more</span>
-                            <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 inline-block shrink-0 not-italic" />
-                          </a>
-                        </span>
+                        <a
+                          href={rec.readMoreUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 ml-2 text-[#111111] underline underline-offset-4 hover:text-stone-600 transition-colors"
+                        >
+                          <span>Read more</span>
+                          <ExternalLink className="w-3.5 h-3.5 inline-block shrink-0" />
+                        </a>
                       )}
                     </p>
 
-                    {/* Recommender Metadata */}
-                    <div className="pt-3 flex items-center gap-3.5">
-                      {/* Avatar Headshot Image */}
-                      <div
-                        className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 ${
-                          isLightMode
-                            ? 'bg-stone-200 text-stone-700'
-                            : 'bg-white/10 text-white'
-                        }`}
-                      >
+                    <div className="pt-2 flex items-center gap-3.5">
+                      <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-stone-100 border border-black/[0.08]">
                         {rec.avatarUrl ? (
                           <img
                             src={rec.avatarUrl}
@@ -559,38 +329,19 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                             }}
                           />
                         ) : (
-                          <span className="font-bold text-xs tracking-wider">
+                          <span className="font-semibold text-xs text-stone-700">
                             {rec.avatarInitials}
                           </span>
                         )}
                       </div>
 
                       <div>
-                        <div
-                          className={`text-sm font-bold ${
-                            isLightMode ? 'text-stone-900' : 'text-white'
-                          }`}
-                        >
+                        <div className="text-sm font-medium text-[#111111]">
                           {rec.name}
                         </div>
-                        <div
-                          className={`text-sm ${
-                            isLightMode ? 'text-stone-500' : 'text-white/60'
-                          }`}
-                        >
+                        <div className="text-xs sm:text-sm text-stone-500">
                           {rec.role}
-                          {rec.company && (
-                            <>
-                              {' '}·{' '}
-                              <span
-                                className={
-                                  isLightMode ? 'text-stone-700 font-medium' : 'text-white/80'
-                                }
-                              >
-                                {rec.company}
-                              </span>
-                            </>
-                          )}
+                          {rec.company && ` · ${rec.company}`}
                         </div>
                       </div>
                     </div>
@@ -599,189 +350,119 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               })}
             </div>
           </div>
-
-          {/* Carousel Dot Indicators */}
-          <div className="flex items-center justify-center gap-2 mt-6 relative z-10">
-            {RECOMMENDATIONS.map((rec, idx) => {
-              const isActive = idx === recIndex;
-              return (
-                <button
-                  key={rec.id}
-                  onClick={() => handleSelectRec(idx)}
-                  aria-label={`Go to recommendation ${idx + 1}`}
-                  className={`transition-all duration-300 rounded-full h-2 cursor-pointer ${
-                    isActive
-                      ? isLightMode
-                        ? 'w-7 bg-stone-700'
-                        : 'w-7 bg-stone-300'
-                      : isLightMode
-                        ? 'w-2 bg-stone-400/60 hover:bg-stone-500'
-                        : 'w-2 bg-white/25 hover:bg-white/45'
-                  }`}
-                />
-              );
-            })}
-          </div>
         </div>
 
-        {/* RIGHT COLUMN: 3 Stacked Status Cards (col-span-5) */}
-        <div className="lg:col-span-5 flex flex-col gap-3 justify-between h-full lg:h-[460px]">
-          {/* 1. STRAVA CARD (Simplified with Right Map) */}
+        {/* Life Updates / Activity List (Right, col-span-5) */}
+        <div className="lg:col-span-5 space-y-10">
+          {/* 1. Strava Activity */}
           <a
             href={LATEST_STRAVA_ACTIVITY.activityUrl}
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className={`rounded-[28px] sm:rounded-[32px] p-5 border transition-all duration-300 flex flex-row items-stretch justify-between gap-4 cursor-pointer no-underline text-inherit ${
-              isLightMode
-                ? 'bg-white/55 border-black/10 text-stone-900 shadow-sm'
-                : 'bg-white/[0.03] border-white/15 text-white shadow-md'
-            }`}
+            className="flex items-center justify-between gap-4 group no-underline text-inherit"
           >
-            <div className="min-w-0 flex-1 self-stretch flex flex-col justify-between pl-0 ml-[5px] mt-[3px] mb-0 h-[90px]">
-              <div className="flex items-center gap-2 h-5 mb-1.5">
-                <svg className="w-4 h-4 fill-[#FC4C02] shrink-0" viewBox="0 0 24 24">
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex items-center gap-2">
+                <svg className="w-3.5 h-3.5 fill-[#FC4C02] shrink-0" viewBox="0 0 24 24">
                   <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7.925 15.626h4.171" />
                 </svg>
-                <span className="text-[13px] font-bold uppercase tracking-wider text-[#FC4C02]">
-                  RECENT ACTIVITY
+                <span className="text-xs font-mono text-[#FC4C02] font-medium">
+                  Recent activity
                 </span>
               </div>
 
-              <div className="mt-auto">
-                <h4 className={`text-lg font-bold tracking-tight leading-snug ${isLightMode ? 'text-stone-900' : 'text-white'}`}>
-                  {LATEST_STRAVA_ACTIVITY.title}
-                </h4>
-                <div className="flex items-center gap-4 sm:gap-6 mt-[7px] h-[30px] leading-6">
-                  <div>
-                    <div className={`text-[10px] leading-[12px] font-medium uppercase tracking-wider mb-1 ${isLightMode ? 'text-stone-400' : 'text-white/45'}`}>
-                      Distance
-                    </div>
-                    <div className={`text-sm font-normal leading-none whitespace-nowrap ${isLightMode ? 'text-stone-500' : 'text-white/60'}`}>
-                      {LATEST_STRAVA_ACTIVITY.distance}
-                    </div>
-                  </div>
-                  <div>
-                    <div className={`text-[10px] leading-[12px] font-medium uppercase tracking-wider mb-1 ${isLightMode ? 'text-stone-400' : 'text-white/45'}`}>
-                      Steps
-                    </div>
-                    <div className={`text-sm font-normal leading-none whitespace-nowrap ${isLightMode ? 'text-stone-500' : 'text-white/60'}`}>
-                      {LATEST_STRAVA_ACTIVITY.steps}
-                    </div>
-                  </div>
-                  <div>
-                    <div className={`text-[10px] leading-[12px] font-medium uppercase tracking-wider mb-1 ${isLightMode ? 'text-stone-400' : 'text-white/45'}`}>
-                      Time
-                    </div>
-                    <div className={`text-sm font-normal leading-none whitespace-nowrap ${isLightMode ? 'text-stone-500' : 'text-white/60'}`}>
-                      {LATEST_STRAVA_ACTIVITY.time}
-                    </div>
-                  </div>
+              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+                {LATEST_STRAVA_ACTIVITY.title}
+              </h4>
+
+              <div className="flex items-center gap-5 text-xs">
+                <div>
+                  <span className="block text-[11px] text-stone-400">Distance</span>
+                  <span className="font-mono tabular-nums text-stone-700">
+                    {LATEST_STRAVA_ACTIVITY.distance}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-stone-400">Steps</span>
+                  <span className="font-mono tabular-nums text-stone-700">
+                    {LATEST_STRAVA_ACTIVITY.steps}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[11px] text-stone-400">Time</span>
+                  <span className="font-mono tabular-nums text-stone-700">
+                    {LATEST_STRAVA_ACTIVITY.time}
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Right Side: Activity Image */}
-            <div
-              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 relative flex items-center justify-center ${
-                isLightMode ? 'bg-stone-100' : 'bg-stone-900'
-              }`}
-              title="Recent Activity Preview"
-            >
+            <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-stone-50">
               <img
                 src={LATEST_STRAVA_ACTIVITY.imageUrl}
                 alt={LATEST_STRAVA_ACTIVITY.title}
-                className="w-full h-full object-cover select-none transition-transform duration-300 hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </a>
 
-          {/* 2. CURRENT LISTENING CARD */}
+          {/* 2. Listening */}
           <a
             href="https://music.apple.com/us/station/apple-music-chill/ra.1740614260"
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className={`rounded-[24px] sm:rounded-[28px] p-3.5 sm:px-5 h-[138px] min-h-[138px] border transition-all duration-300 flex flex-row items-center justify-between gap-4 cursor-pointer no-underline text-inherit ${
-              isLightMode
-                ? 'bg-white/55 border-black/10 text-stone-900 shadow-sm'
-                : 'bg-white/[0.03] border-white/15 text-white shadow-md'
-            }`}
+            className="flex items-center justify-between gap-4 group no-underline text-inherit"
           >
-            <div className="min-w-0 flex-1 self-center h-[90px] flex flex-col justify-between ml-[5px] mt-[3px]">
-              <div className="flex items-center gap-2 h-5">
-                <Music className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span className="text-[13px] font-bold uppercase tracking-wider text-emerald-500 leading-none">
-                  CURRENT LISTENING
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <Music className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span className="text-xs font-mono text-emerald-600 font-medium">
+                  Current listening
                 </span>
               </div>
-
-              <div className="mt-auto">
-                <h4 className={`text-base sm:text-lg font-bold tracking-tight leading-snug ${isLightMode ? 'text-stone-900' : 'text-white'}`}>
-                  Apple Music Chill
-                </h4>
-                <p className={`text-[14px] leading-[20px] font-normal ${isLightMode ? 'text-stone-500' : 'text-white/60'} mt-[5px]`}>
-                  Radio Station
-                </p>
-              </div>
+              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+                Apple Music Chill
+              </h4>
+              <p className="text-xs text-stone-500">Radio Station</p>
             </div>
 
-            {/* Right Side: Album Cover Square (Uploadable Image) */}
-            <div
-              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 self-center relative ${
-                isLightMode ? 'bg-stone-100' : 'bg-stone-900'
-              }`}
-              title="Apple Music Chill - Radio Station"
-            >
+            <div className="w-18 h-18 rounded-xl overflow-hidden shrink-0 bg-stone-50">
               <img
                 src={appleChillImg || STATUS_CARD_MEDIA.albumCover}
-                alt="Apple Music Chill - Radio Station"
-                className="w-full h-full object-cover select-none transition-transform duration-300 hover:scale-105"
+                alt="Apple Music Chill"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </a>
 
-          {/* 3. CURRENT READING CARD */}
+          {/* 3. Reading */}
           <a
             href="https://www.goodreads.com/en/book/show/13436116-lean-ux"
             target="_blank"
             rel="noreferrer"
             onClick={() => sounds.playTap()}
-            className={`rounded-[24px] sm:rounded-[28px] p-3.5 sm:px-5 h-[138px] min-h-[138px] border transition-all duration-300 flex flex-row items-center justify-between gap-4 cursor-pointer no-underline text-inherit ${
-              isLightMode
-                ? 'bg-white/55 border-black/10 text-stone-900 shadow-sm'
-                : 'bg-white/[0.03] border-white/15 text-white shadow-md'
-            }`}
+            className="flex items-center justify-between gap-4 group no-underline text-inherit"
           >
-            <div className="min-w-0 flex-1 self-center h-[90px] flex flex-col justify-between ml-[5px] mt-[3px]">
-              <div className="flex items-center gap-2 h-5">
-                <BookOpen className={`w-4 h-4 shrink-0 ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`} />
-                <span className={`text-[13px] font-bold uppercase tracking-wider leading-none ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`}>
-                  CURRENT READING
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                <span className="text-xs font-mono text-indigo-600 font-medium">
+                  Current reading
                 </span>
               </div>
-
-              <div className="mt-auto">
-                <h4 className={`text-base sm:text-lg font-bold tracking-tight leading-snug ${isLightMode ? 'text-stone-900' : 'text-white'}`}>
-                  Lean UX
-                </h4>
-                <p className={`text-[14px] leading-[20px] font-normal ${isLightMode ? 'text-stone-500' : 'text-white/60'} mt-[5px]`}>
-                  Jeff Gothelf & Josh Seiden
-                </p>
-              </div>
+              <h4 className="text-base font-medium text-[#111111] tracking-tight">
+                Lean UX
+              </h4>
+              <p className="text-xs text-stone-500">Jeff Gothelf &amp; Josh Seiden</p>
             </div>
 
-            {/* Right Side: Book Cover Square (Uploadable Image) */}
-            <div
-              className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 self-center relative ${
-                isLightMode ? 'bg-stone-100' : 'bg-stone-900'
-              }`}
-              title="Lean UX by Jeff Gothelf & Josh Seiden"
-            >
+            <div className="w-18 h-18 rounded-xl overflow-hidden shrink-0 bg-stone-50">
               <img
                 src={STATUS_CARD_MEDIA.bookCover}
                 alt="Lean UX Book Cover"
-                className="w-full h-full object-cover select-none transition-transform duration-300 hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </a>

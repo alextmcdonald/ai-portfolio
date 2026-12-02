@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  ArrowDown,
-  ArrowUpRight
-} from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Plus, Zap } from 'lucide-react';
 import { DESIGNER_INFO } from '../data/portfolioData';
 import { sounds } from '../utils/audio';
 import { TechStackSection } from './TechStackSection';
@@ -11,8 +8,6 @@ import { TechStackSection } from './TechStackSection';
 interface HeroSectionProps {
   onScrollToSection: (sectionId: string) => void;
   onOpenResume: () => void;
-  onOpenContact: () => void;
-  isLightMode: boolean;
 }
 
 const ROTATING_WORDS = [
@@ -26,7 +21,13 @@ const ROTATING_WORDS = [
   'agile'
 ];
 
-type AudienceId = 'everyone' | 'recruiters' | 'founders' | 'design-directors' | 'product-managers' | 'engineers';
+type AudienceId =
+  | 'everyone'
+  | 'recruiters'
+  | 'founders'
+  | 'design-directors'
+  | 'product-managers'
+  | 'engineers';
 
 interface AudienceTab {
   id: AudienceId;
@@ -72,13 +73,49 @@ function shuffleWords(words: string[], previousLastWord?: string): string[] {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onScrollToSection,
-  onOpenResume,
-  onOpenContact,
-  isLightMode
+  onOpenResume
 }) => {
   const [wordsQueue, setWordsQueue] = useState<string[]>(() => [...ROTATING_WORDS]);
   const [wordIndex, setWordIndex] = useState(0);
   const [activeAudience, setActiveAudience] = useState<AudienceId>('everyone');
+  const [avatarRotation, setAvatarRotation] = useState(0);
+  const [isStatusHovered, setIsStatusHovered] = useState(false);
+  const [isLocationHovered, setIsLocationHovered] = useState(false);
+  const [isEnergyHovered, setIsEnergyHovered] = useState(false);
+  const [isInfoHovered, setIsInfoHovered] = useState(false);
+  const [seattleTime, setSeattleTime] = useState<string>(() => {
+    try {
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(new Date());
+    } catch {
+      return '';
+    }
+  });
+
+  useEffect(() => {
+    const updateTime = () => {
+      try {
+        setSeattleTime(
+          new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Los_Angeles',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          }).format(new Date())
+        );
+      } catch {
+        // fallback
+      }
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -87,7 +124,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         if (nextIndex < wordsQueue.length) {
           return nextIndex;
         }
-        // Cycle completed: randomize the words for the next cycle
         setWordsQueue((prevQueue) => {
           const lastWord = prevQueue[prevQueue.length - 1];
           return shuffleWords(ROTATING_WORDS, lastWord);
@@ -98,80 +134,264 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => clearInterval(timer);
   }, [wordsQueue.length]);
 
+  const handleAvatarClick = () => {
+    sounds.playAvatarClick();
+    setAvatarRotation((prev) => prev + 360);
+  };
+
   const currentWord = wordsQueue[wordIndex] || ROTATING_WORDS[0];
 
   return (
-    <div className="relative px-2 sm:px-0">
-      {/* Hero Headline & Manifesto */}
-      <div className="w-full -mt-[5px] pb-0">
-        <h2 className={`text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.18] text-balance ${
-          isLightMode ? 'text-stone-900' : 'text-white'
-        }`}>
-          <span className="block xl:inline">Design partner for </span>
-          <motion.span layout className="inline-flex items-baseline whitespace-nowrap">
-            <motion.span
-              layout
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="relative inline-block overflow-hidden align-baseline h-[1.22em] -mb-[0.22em]"
-            >
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={currentWord}
-                  layout
-                  initial={{ y: '100%', opacity: 0, filter: 'blur(3px)' }}
-                  animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-                  exit={{ y: '-100%', opacity: 0, filter: 'blur(3px)' }}
-                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                  className="inline-block text-[#0071e3]"
-                >
-                  {currentWord}
-                </motion.span>
-              </AnimatePresence>
-            </motion.span>
+    <div className="w-full">
+      {/* STAGE 1: Full-Viewport Minimalist White Canvas matching reference */}
+      <section
+        id="overview"
+        className="min-h-[100svh] w-full flex flex-col justify-between items-center px-6 pt-20 pb-8"
+      >
+        <div className="flex-1 flex items-center justify-center w-full">
+          <h1 className="text-center font-normal tracking-[-0.035em] leading-[1.15] text-[clamp(2.35rem,6vw,4.5rem)] text-[#111111] text-balance select-none">
+            <span className="block">Design partner for</span>
+            <span className="inline-flex items-baseline justify-center flex-wrap gap-x-3 mt-1">
+              <motion.span
+                layout
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="relative inline-block overflow-hidden rounded-xl sm:rounded-2xl bg-[#CEFFF2] px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline"
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={currentWord}
+                    layout
+                    initial={{ y: '100%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    exit={{ y: '-100%', opacity: 0 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block text-[#111111]"
+                  >
+                    {currentWord}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
+              <span>teams</span>
+            </span>
+          </h1>
+        </div>
 
-            {/* "teams" stays continuously present and smoothly glides left/right */}
-            <motion.span
-              layout
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-block"
+        {/* Bottom Center "+" Affordance */}
+        <button
+          type="button"
+          onClick={() => {
+            sounds.playTap();
+            onScrollToSection('intro');
+          }}
+          aria-label="Scroll to introduction and work"
+          className="w-11 h-11 flex items-center justify-center text-stone-400 hover:text-[#111111] transition-all duration-200 hover:rotate-90 cursor-pointer bg-transparent border-0"
+        >
+          <Plus className="w-5 h-5 stroke-[1.75]" />
+        </button>
+      </section>
+
+      {/* STAGE 2: Stripped-Down Intro, Identity, Audience Perspectives & Stack */}
+      <section
+        id="intro"
+        className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28"
+      >
+        {/* Minimal Identity Row */}
+        <div className="flex items-center gap-4 sm:gap-5 mb-10">
+          <div
+            onClick={handleAvatarClick}
+            className="relative cursor-pointer select-none shrink-0"
+            title={DESIGNER_INFO.name}
+          >
+            <motion.div
+              animate={{ rotate: avatarRotation }}
+              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-black/10"
             >
-              &nbsp;teams
-            </motion.span>
-          </motion.span>
-        </h2>
+              <img
+                src={DESIGNER_INFO.avatarLightUrl || DESIGNER_INFO.avatarUrl}
+                alt={DESIGNER_INFO.name}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+              <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#111111]">
+                {DESIGNER_INFO.name}
+              </h2>
+
+              {/* 4 Interactive Status & Info Micro-Icons */}
+              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                {/* 1. Availability Dot */}
+                <div
+                  className="relative inline-flex items-center justify-center cursor-pointer"
+                  onMouseEnter={() => setIsStatusHovered(true)}
+                  onMouseLeave={() => setIsStatusHovered(false)}
+                  onFocus={() => setIsStatusHovered(true)}
+                  onBlur={() => setIsStatusHovered(false)}
+                  onClick={() => setIsStatusHovered((prev) => !prev)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label="Currently: Open to new opportunities"
+                >
+                  <AnimatePresence>
+                    {isStatusHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
+                      >
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                          Currently: Open to new opportunities
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <span className="w-5 h-5 rounded-full bg-emerald-500/15 flex items-center justify-center transition-transform duration-150 hover:scale-110">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                  </span>
+                </div>
+
+                {/* 2. Location Pin */}
+                <div
+                  className="relative inline-flex items-center justify-center cursor-pointer"
+                  onMouseEnter={() => setIsLocationHovered(true)}
+                  onMouseLeave={() => setIsLocationHovered(false)}
+                  onFocus={() => setIsLocationHovered(true)}
+                  onBlur={() => setIsLocationHovered(false)}
+                  onClick={() => setIsLocationHovered((prev) => !prev)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Based in ${DESIGNER_INFO.location}${seattleTime ? ` – Local time: ${seattleTime}` : ''}`}
+                >
+                  <AnimatePresence>
+                    {isLocationHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
+                      >
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                          Based in {DESIGNER_INFO.location}{seattleTime ? ` · ${seattleTime}` : ''}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <span className="text-[13px] leading-none transition-transform duration-150 hover:scale-110">
+                    📍
+                  </span>
+                </div>
+
+                {/* 3. Lightning Bolt */}
+                <div
+                  className="relative inline-flex items-center justify-center cursor-pointer"
+                  onMouseEnter={() => setIsEnergyHovered(true)}
+                  onMouseLeave={() => setIsEnergyHovered(false)}
+                  onFocus={() => setIsEnergyHovered(true)}
+                  onBlur={() => setIsEnergyHovered(false)}
+                  onClick={() => setIsEnergyHovered((prev) => !prev)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label="Powered by cold brew coffee and curiosity"
+                >
+                  <AnimatePresence>
+                    {isEnergyHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
+                      >
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg">
+                          Powered by cold brew coffee and curiosity
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <Zap
+                    className="w-3.5 h-3.5 text-amber-400 fill-amber-400 transition-transform duration-150 hover:scale-110"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                {/* 4. Info Circle */}
+                <div
+                  className="relative inline-flex items-center justify-center cursor-pointer"
+                  onMouseEnter={() => setIsInfoHovered(true)}
+                  onMouseLeave={() => setIsInfoHovered(false)}
+                  onFocus={() => setIsInfoHovered(true)}
+                  onBlur={() => setIsInfoHovered(false)}
+                  onClick={() => setIsInfoHovered((prev) => !prev)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label="This portfolio was designed, coded, and shipped by me (with the help of AI)"
+                >
+                  <AnimatePresence>
+                    {isInfoHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
+                      >
+                        <div className="px-2.5 py-1.5 rounded-lg bg-[#111111] text-white text-xs font-medium whitespace-nowrap shadow-lg max-w-[calc(100vw-32px)] truncate">
+                          Designed, coded, and shipped by me (with AI)
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <img
+                    src="/assets/aistudio/image_27796d7c.png"
+                    alt="Info"
+                    className="w-3.5 h-3.5 object-contain opacity-60 hover:opacity-100 transition-opacity"
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            </div>
+            <p className="text-sm sm:text-base text-stone-500 font-normal">
+              {DESIGNER_INFO.title} · {DESIGNER_INFO.roleSubtext}
+            </p>
+          </div>
+        </div>
 
         {/* Audience Perspective Tabs */}
-        <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar border-0 mt-5 sm:mt-6 mb-1 py-1 select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-black/[0.08] mb-6 select-none">
           {AUDIENCE_TABS.map((tab) => {
             const isSelected = activeAudience === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => {
                   sounds.playTap();
                   setActiveAudience(tab.id);
                 }}
-                className={`relative pb-2 pt-1 px-0.5 text-xs sm:text-sm transition-colors duration-200 whitespace-nowrap cursor-pointer shrink-0 border-0 bg-transparent ${
+                className={`relative pb-3 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer border-0 bg-transparent transition-colors duration-150 ${
                   isSelected
-                    ? isLightMode
-                      ? 'text-stone-900 font-semibold'
-                      : 'text-white font-semibold'
-                    : isLightMode
-                      ? 'text-stone-400 font-normal hover:text-stone-700'
-                      : 'text-white/50 font-normal hover:text-white/85'
+                    ? 'text-[#111111] font-medium'
+                    : 'text-stone-400 font-normal hover:text-stone-700'
                 }`}
               >
                 <span>{tab.label}</span>
                 {isSelected && (
                   <motion.div
-                    layoutId="heroActiveAudienceTabUnderline"
-                    className={`absolute bottom-0 left-0 right-0 h-[1px] rounded-full ${
-                      isLightMode ? 'bg-stone-900' : 'bg-white'
-                    }`}
-                    style={{
-                      backgroundColor: isLightMode ? '#0f172a' : '#ffffff'
-                    }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    layoutId="heroMinimalAudienceUnderline"
+                    className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#111111]"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                   />
                 )}
               </button>
@@ -183,53 +403,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <AnimatePresence mode="wait">
           <motion.p
             key={activeAudience}
-            initial={{ opacity: 0, y: 3 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`mt-2.5 text-base sm:text-xl font-normal leading-relaxed max-w-[950px] min-h-[4.5rem] sm:min-h-[3.75rem] ${
-              isLightMode ? 'text-stone-600' : 'text-white/80'
-            }`}
+            className="w-full text-lg sm:text-2xl font-normal leading-[1.6] text-stone-700 min-h-[5.5rem]"
           >
             {AUDIENCE_DESCRIPTIONS[activeAudience]}
           </motion.p>
         </AnimatePresence>
 
-        {/* Call to Actions (Prominent White Capsule + Recessed Capsule) */}
-        <div className="flex flex-wrap items-center gap-4 mt-5 sm:mt-6 mb-3">
-          {/* Prominent visionOS Button */}
+        {/* Minimal Action Buttons */}
+        <div className="flex flex-wrap items-center gap-3.5 mt-8 mb-12">
           <button
+            type="button"
             onClick={() => {
               sounds.playTap();
               onScrollToSection('work');
             }}
-            className="group/btn px-7 py-3.5 rounded-full text-sm font-semibold active:scale-97 transition-all duration-200 flex items-center gap-2 bg-[#0071e3] hover:bg-[#0077ed] text-white force-white shadow-[0_4px_20px_rgba(0,113,227,0.3)] cursor-pointer"
-            style={{ color: '#ffffff' }}
+            className="group px-6 py-3 rounded-full bg-[#111111] hover:bg-black/85 text-white text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
           >
-            <span style={{ color: '#ffffff' }}>Explore case studies</span>
-            <ArrowDown className="w-4 h-4 group-hover/btn:translate-y-0.5 transition-transform duration-200" style={{ color: '#ffffff' }} />
+            <span>Explore case studies</span>
+            <ArrowDown className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
 
-          {/* Secondary Recessed Button */}
           <button
+            type="button"
             onClick={() => {
               sounds.playTap();
               onOpenResume();
             }}
-            className={`group/btn px-6 py-3.5 rounded-full text-sm font-semibold active:scale-95 transition-all duration-150 flex items-center gap-2 cursor-pointer border ${
-              isLightMode
-                ? 'bg-white/95 hover:bg-white active:bg-stone-100 text-stone-800 hover:text-stone-950 border-black/10 shadow-xs backdrop-blur-md'
-                : 'bg-white/12 hover:bg-white/20 text-white border-white/15 backdrop-blur-md'
-            }`}
+            className="group px-6 py-3 rounded-full bg-white border border-black/15 hover:border-black/35 text-[#111111] text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer"
           >
             <span>View resume</span>
-            <ArrowUpRight className={`w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200 ${isLightMode ? 'text-stone-600 group-hover/btn:text-stone-900' : 'text-white'}`} />
+            <ArrowUpRight className="w-4 h-4 text-stone-500 group-hover:text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>
-      </div>
 
-      {/* Tech Stack Showcase */}
-      <TechStackSection isLightMode={isLightMode} />
+        {/* Minimal Tech Stack */}
+        <TechStackSection />
+      </section>
     </div>
   );
 };

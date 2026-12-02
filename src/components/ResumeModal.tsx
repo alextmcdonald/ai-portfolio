@@ -65,8 +65,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 sounds.playTap();
                 onClose();
               }}
-              className={`fixed inset-0 backdrop-blur-2xl overscroll-none touch-none ${
-                light ? 'bg-black/75' : 'bg-black/85'
+              className={`fixed inset-0 backdrop-blur-xl overscroll-none touch-none ${
+                light ? 'bg-black/45' : 'bg-black/85'
               }`}
             />
 
@@ -89,10 +89,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             >
               {/* Header */}
               <div className={`flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 border-b border-0 border-b-transparent shrink-0 select-none ${
-                light ? 'bg-stone-50 text-stone-950' : 'bg-stone-900 text-white'
+                light ? 'bg-white text-stone-950 border-b border-black/[0.06]' : 'bg-stone-900 text-white'
               }`}>
                 <div>
-                  <h2 className={`text-[24px] sm:text-[28px] font-bold tracking-tight leading-tight ${
+                  <h2 className={`text-[24px] sm:text-[28px] font-medium tracking-tight leading-tight ${
                     light ? 'text-stone-950' : 'text-white'
                   }`}>
                     Alex McDonald&apos;s Resume
@@ -102,7 +102,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleDownloadResume}
-                    className="h-9 px-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white flex items-center gap-1.5 text-xs sm:text-sm font-semibold transition-all active:scale-95 shadow-none border-0 cursor-pointer"
+                    className="h-9 px-4 rounded-full bg-[#111111] hover:bg-black/85 text-white force-white flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-all active:scale-95 shadow-none border-0 cursor-pointer"
                     style={{ color: '#ffffff' }}
                     title="Download resume"
                   >

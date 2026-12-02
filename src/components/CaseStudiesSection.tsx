@@ -7,39 +7,38 @@ import { sounds } from '../utils/audio';
 interface CaseStudiesSectionProps {
   onSelectCaseStudy: (caseStudy: CaseStudy) => void;
   unlockedStudyIds?: string[];
-  isLightMode?: boolean;
 }
 
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
-  unlockedStudyIds = [],
-  isLightMode = false
+  unlockedStudyIds = []
 }) => {
   return (
-    <div className="relative w-full">
-      {/* Case Studies Cards: Full-Bleed Image Cards with solid studio background photography */}
-      <div className="space-y-8 sm:space-y-10 w-full">
+    <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
+      {/* Section Header */}
+      <div className="mb-12 sm:mb-16">
+        <h2 className="text-2xl sm:text-4xl font-normal tracking-[-0.03em] text-[#111111]">
+          Selected work
+        </h2>
+      </div>
+
+      {/* Editorial Case Studies List */}
+      <div className="space-y-16 sm:space-y-24">
         {CASE_STUDIES.map((study, index) => {
           const isPasswordLocked = Boolean(study.password && !unlockedStudyIds.includes(study.id));
 
           return (
-            <div
+            <article
               key={study.id}
               onClick={() => {
                 if (study.isNDA) return;
                 sounds.playGlassChime();
                 onSelectCaseStudy(study);
               }}
-              className={`group relative rounded-[28px] sm:rounded-[36px] overflow-hidden transition-all duration-500 min-h-[440px] sm:min-h-[500px] flex flex-col justify-between px-4 sm:px-8 lg:px-10 py-8 sm:py-12 ${
-                study.isNDA ? 'cursor-default' : 'cursor-pointer'
-              } ${
-                isLightMode
-                  ? `border border-stone-900/10 ${study.isNDA ? '' : 'hover:border-stone-900/20'} shadow-xl bg-white`
-                  : `border border-white/15 ${study.isNDA ? '' : 'hover:border-white/30'} shadow-2xl bg-stone-950`
-              }`}
+              className={`group ${study.isNDA ? 'cursor-default' : 'cursor-pointer'}`}
             >
-              {/* Full-bleed Image / Video Backdrop Spanning Entire Div */}
-              <div className={`absolute inset-0 z-0 overflow-hidden ${isLightMode ? 'bg-stone-100' : 'bg-stone-950'}`}>
+              {/* Clean Media Container (Zero overlay text, zero gradient scrim) */}
+              <div className="relative rounded-3xl overflow-hidden bg-stone-50 aspect-[16/9] sm:aspect-[21/10]">
                 {study.videoUrl ? (
                   <video
                     src={study.videoUrl}
@@ -47,8 +46,8 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     loop
                     muted
                     playsInline
-                    className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
-                      study.isNDA ? '' : 'group-hover:scale-105'
+                    className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                      study.isNDA ? '' : 'group-hover:scale-[1.018]'
                     }`}
                   />
                 ) : (
@@ -58,88 +57,43 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     decoding="sync"
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover transition-transform duration-1000 ease-out ${
-                      study.isNDA ? '' : 'group-hover:scale-105'
+                    className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                      study.isNDA ? '' : 'group-hover:scale-[1.018]'
                     }`}
                   />
                 )}
-
-                {/* Mode-Adaptive Gradient Scrims: Soft light scrim for daylight mode, cinematic dark scrim for dark mode */}
-                {isLightMode ? (
-                  <>
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/55 to-transparent pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-transparent to-white/15 pointer-events-none" />
-                  </>
-                ) : (
-                  <>
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/25 pointer-events-none" />
-                  </>
-                )}
               </div>
 
-              {/* Top Row: Category / Tags Badges */}
-              <div className="relative z-10 self-end px-2 sm:px-0 flex items-center gap-2 flex-wrap justify-end">
-                {(study.cardTags || [study.category]).map((tag, idx) => (
-                  <div
-                    key={idx}
-                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full backdrop-blur-md text-[11px] font-mono font-medium transition-colors ${
-                      isLightMode
-                        ? 'bg-white/85 border border-stone-900/10 text-stone-800 shadow-xs'
-                        : 'bg-black/60 border border-white/15 text-white'
-                    }`}
-                    style={isLightMode ? { color: '#1c1917' } : { color: '#ffffff' }}
-                  >
-                    <span className="font-mono">{tag}</span>
-                  </div>
-                ))}
-              </div>
+              {/* Clean Below-Media Editorial Details */}
+              <div className="mt-5 sm:mt-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div className="space-y-2 max-w-2xl">
+                  <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111111] inline-flex items-center gap-2.5">
+                    <span>{study.title.split('—')[0].trim()}</span>
+                    {(study.isNDA || isPasswordLocked) && (
+                      <Lock
+                        className="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 shrink-0"
+                        aria-label={study.isNDA ? 'Under NDA' : 'Password protected'}
+                      />
+                    )}
+                  </h3>
 
-              {/* Bottom-Aligned Section: Left-aligned Title, Description, and Pill Button */}
-              <div className="relative z-10 max-w-xl mt-auto pt-6 pb-2 px-2 sm:px-0">
-                <h3
-                  className={`text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] inline-flex items-center gap-2.5 sm:gap-3.5 flex-wrap ${
-                    isLightMode ? 'text-stone-950' : 'text-white'
-                  }`}
-                  style={isLightMode ? { color: '#0f0f10' } : { color: '#ffffff' }}
-                >
-                  <span>{study.title.split('—')[0].trim()}</span>
-                  {(study.isNDA || isPasswordLocked) && (
-                    <Lock
-                      className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${
-                        isLightMode ? 'text-stone-700' : 'text-white/85'
-                      }`}
-                      aria-label={study.isNDA ? 'Under NDA' : 'Password protected'}
-                    />
-                  )}
-                </h3>
+                  <p className="text-base sm:text-lg text-stone-600 font-normal leading-relaxed">
+                    {study.subtitle}
+                  </p>
+                </div>
 
-                <p
-                  className={`mt-4 text-lg sm:text-[24px] leading-relaxed sm:leading-[34px] font-normal w-full max-w-[400px] sm:w-[400px] ${
-                    isLightMode ? 'text-stone-700' : 'text-white/90'
-                  }`}
-                  style={isLightMode ? { color: '#334155', width: '400px', maxWidth: '100%' } : { color: '#ffffff', width: '400px', maxWidth: '100%' }}
-                >
-                  {study.subtitle}
-                </p>
-
-                <div className="mt-6 sm:mt-7">
+                {/* Action Button */}
+                <div className="shrink-0">
                   {study.isNDA ? (
                     <button
                       type="button"
                       disabled
                       aria-disabled="true"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                      }}
-                      className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-default select-none border-0 ${
-                        isLightMode
-                          ? 'bg-stone-900/10 text-stone-800 backdrop-blur-md shadow-xs'
-                          : 'bg-white/15 text-white backdrop-blur-md shadow-xs'
-                      }`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/10 text-stone-400 text-sm font-medium cursor-default"
                     >
-                      <span className="text-[14px] leading-[20px]">Under NDA</span>
-                      <Lock className="w-3.5 h-3.5 shrink-0" />
+                      <span>Under NDA</span>
+                      <Lock className="w-3.5 h-3.5" />
                     </button>
                   ) : (
                     <button
@@ -149,22 +103,19 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                         sounds.playGlassChime();
                         onSelectCaseStudy(study);
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white force-white text-sm font-semibold transition-all duration-200 shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-95 group/btn cursor-pointer"
-                      style={{ color: '#ffffff' }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 bg-white text-[#111111] group-hover:border-black/35 hover:border-black/35 text-sm font-medium transition-all duration-200 cursor-pointer"
                     >
-                      <span className="text-[14px] leading-[20px]" style={{ color: '#ffffff' }}>
-                        {isPasswordLocked ? 'Unlock case study' : 'View case study'}
-                      </span>
+                      <span>{isPasswordLocked ? 'Unlock case study' : 'View case study'}</span>
                       {isPasswordLocked ? (
-                        <Lock className="w-3.5 h-3.5 text-white shrink-0" style={{ color: '#ffffff' }} />
+                        <Lock className="w-3.5 h-3.5 shrink-0" />
                       ) : (
-                        <ArrowUpRight className="w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" style={{ color: '#ffffff' }} />
+                        <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                       )}
                     </button>
                   )}
                 </div>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
