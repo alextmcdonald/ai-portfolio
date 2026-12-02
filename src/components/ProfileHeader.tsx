@@ -195,7 +195,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                   }}
                   className={`py-2 px-3 rounded-full border text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     isLightMode
-                      ? 'border-black/15 hover:border-black/35 text-[#111111] bg-white'
+                      ? 'border-black/15 hover:border-black/35 text-[#111111] bg-[#FAFAF9]'
                       : 'border-white/15 hover:border-white/35 text-white bg-[#141414]'
                   }`}
                 >
@@ -227,8 +227,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                   }}
                   className={`px-2 py-0.5 rounded-full text-[11px] font-medium border transition-colors flex items-center gap-1 shrink-0 cursor-pointer ${
                     isLightMode
-                      ? 'bg-white border-black/10 hover:border-black/25 text-stone-800'
-                      : 'bg-neutral-800 border-white/15 hover:border-white/35 text-neutral-100'
+                      ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-[#111111]'
+                      : 'bg-[#141414] border-white/15 hover:border-white/40 text-white'
                   }`}
                 >
                   {emailCopied ? (

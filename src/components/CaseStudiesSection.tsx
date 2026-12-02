@@ -129,8 +129,8 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       }}
                       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all duration-200 cursor-pointer ${
                         isLightMode
-                          ? 'border-black/15 bg-white text-[#111111] group-hover:border-black/35 hover:border-black/35'
-                          : 'border-white/15 bg-[#0A0A0A] text-white group-hover:border-white/40 hover:border-white/40'
+                          ? 'border-black/15 bg-[#FAFAF9] text-[#111111] group-hover:border-black/35 hover:border-black/35'
+                          : 'border-white/15 bg-[#141414] text-white group-hover:border-white/40 hover:border-white/40'
                       }`}
                     >
                       <span>{isPasswordLocked ? 'Unlock case study' : 'View case study'}</span>

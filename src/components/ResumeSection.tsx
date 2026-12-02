@@ -131,8 +131,8 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
           }}
           className={`px-5 py-2.5 rounded-full border text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer ${
             isLightMode
-              ? 'border-black/15 hover:border-black/35 bg-white text-[#111111]'
-              : 'border-white/15 hover:border-white/40 bg-[#0A0A0A] text-white'
+              ? 'border-black/15 hover:border-black/35 bg-[#FAFAF9] text-[#111111]'
+              : 'border-white/15 hover:border-white/40 bg-[#141414] text-white'
           }`}
         >
           <FileText className="w-4 h-4" />
@@ -318,8 +318,8 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                   aria-label="Previous recommendation"
                   className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                     isLightMode
-                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
-                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#0A0A0A]'
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-[#FAFAF9]'
+                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#141414]'
                   }`}
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -331,8 +331,8 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                   aria-label="Next recommendation"
                   className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                     isLightMode
-                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
-                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#0A0A0A]'
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-[#FAFAF9]'
+                      : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#141414]'
                   }`}
                 >
                   <ChevronRight className="w-4 h-4" />

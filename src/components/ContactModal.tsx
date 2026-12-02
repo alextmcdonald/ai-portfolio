@@ -120,7 +120,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   aria-label="Close message window"
                   className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                     isLightMode
-                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-white'
+                      ? 'border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111] bg-[#FAFAF9]'
                       : 'border-white/15 hover:border-white/40 text-neutral-300 hover:text-white bg-[#141414]'
                   }`}
                 >

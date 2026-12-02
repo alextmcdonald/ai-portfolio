@@ -541,7 +541,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {/* Header matching ResumeModal */}
                 <div
                   className={`flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 border-b border-0 border-b-transparent shrink-0 select-none ${
-                    light ? 'bg-stone-50 text-stone-950' : 'bg-stone-900 text-white'
+                    light ? 'bg-stone-50 text-stone-950' : 'bg-[#191715] text-white'
                   }`}
                 >
                   <div>
@@ -576,8 +576,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       aria-label={`Previous case study: ${prevStudy?.title || ''}`}
                       className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer ${
                         light
-                          ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                          : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
+                          ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111]'
+                          : 'bg-[#141414] border-white/15 hover:border-white/40 text-neutral-300 hover:text-white'
                       }`}
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -602,8 +602,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       aria-label={`Next case study: ${nextStudy?.title || ''}`}
                       className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer ${
                         light
-                          ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                          : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
+                          ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111]'
+                          : 'bg-[#141414] border-white/15 hover:border-white/40 text-neutral-300 hover:text-white'
                       }`}
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -619,8 +619,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       aria-label="Close case study"
                       className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer ${
                         light
-                          ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                          : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
+                          ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111]'
+                          : 'bg-[#141414] border-white/15 hover:border-white/40 text-neutral-300 hover:text-white'
                       }`}
                     >
                       <X className="w-4 h-4" />
@@ -632,7 +632,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {isLocked ? (
                   <div
                     className={`relative flex-1 min-h-0 w-full flex items-center justify-center p-5 sm:p-10 overflow-y-auto rounded-b-[24px] sm:rounded-b-[32px] ${
-                      light ? 'bg-stone-50 text-stone-900' : 'bg-stone-950 text-white'
+                      light ? 'bg-stone-50 text-stone-900' : 'bg-[#191715] text-white'
                     }`}
                   >
                     {/* Subtle blurred hero backdrop */}
@@ -650,7 +650,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         className={`absolute inset-0 ${
                           light
                             ? 'bg-gradient-to-b from-white/85 via-white/75 to-white/95'
-                            : 'bg-gradient-to-b from-stone-950/85 via-stone-950/75 to-stone-950/95'
+                            : 'bg-gradient-to-b from-[#191715]/85 via-[#191715]/75 to-[#191715]/95'
                         }`}
                       />
                     </div>
@@ -662,7 +662,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                       className={`relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-8 border backdrop-blur-xl ${
                         light
                           ? 'bg-white/90 border-stone-900/10 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.12)]'
-                          : 'bg-stone-900/80 border-white/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]'
+                          : 'bg-black/90 border-white/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]'
                       }`}
                     >
                       <AnimatePresence mode="wait" initial={false}>
@@ -711,7 +711,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                           : 'bg-rose-950/30 border-rose-500/60 text-white placeholder:text-white/40 focus:ring-2 focus:ring-rose-500/25'
                                         : light
                                           ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
-                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                          : 'bg-stone-900/90 border-white/15 text-white placeholder:text-white/40 focus:bg-stone-900 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
                                     }`}
                                   />
                                   <button
@@ -848,7 +848,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                       className={`w-full rounded-2xl px-4 py-3 text-sm outline-none transition-all border ${
                                         light
                                           ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
-                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                          : 'bg-stone-900/90 border-white/15 text-white placeholder:text-white/40 focus:bg-stone-900 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
                                       }`}
                                     />
                                   </div>
@@ -870,7 +870,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                                       className={`w-full rounded-2xl px-4 py-3 text-sm leading-relaxed outline-none transition-all border resize-none ${
                                         light
                                           ? 'bg-stone-100/90 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20'
-                                          : 'bg-black/40 border-white/15 text-white placeholder:text-white/40 focus:bg-black/60 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
+                                          : 'bg-stone-900/90 border-white/15 text-white placeholder:text-white/40 focus:bg-stone-900 focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/25'
                                       }`}
                                     />
                                   </div>
@@ -934,7 +934,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 ) : currentStudy.figmaUrl ? (
                   <div
                     className={`relative flex-1 min-h-0 w-full overflow-hidden case-study-iframe-container rounded-b-[24px] sm:rounded-b-[32px] p-0 m-0 border-0 shadow-none ${
-                      light ? 'bg-stone-100' : 'bg-stone-900'
+                      light ? 'bg-stone-100' : 'bg-[#191715]'
                     }`}
                     style={{
                       WebkitOverflowScrolling: 'touch',

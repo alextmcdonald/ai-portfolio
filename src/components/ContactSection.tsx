@@ -106,8 +106,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               }}
               className={`px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors shrink-0 inline-flex items-center gap-1.5 cursor-pointer ${
                 isLightMode
-                  ? 'border-black/15 hover:border-black/35 text-[#111111] bg-white'
-                  : 'border-white/15 hover:border-white/40 text-white bg-[#0A0A0A]'
+                  ? 'border-black/15 hover:border-black/35 text-[#111111] bg-[#FAFAF9]'
+                  : 'border-white/15 hover:border-white/40 text-white bg-[#141414]'
               }`}
             >
               {emailCopied ? (

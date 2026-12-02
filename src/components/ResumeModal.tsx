@@ -122,8 +122,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     title="Close resume modal"
                     className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer ${
                       light
-                        ? 'bg-white/95 hover:bg-white text-stone-800 hover:text-stone-950 border-black/10 shadow-xs'
-                        : 'bg-white/12 hover:bg-white/20 border-white/15 text-white'
+                        ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111]'
+                        : 'bg-[#141414] border-white/15 hover:border-white/40 text-neutral-300 hover:text-white'
                     }`}
                   >
                     <X className="w-4 h-4" />

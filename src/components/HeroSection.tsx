@@ -489,8 +489,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             }}
             className={`group px-6 py-3 rounded-full border text-sm font-medium transition-all active:scale-97 inline-flex items-center gap-2 cursor-pointer ${
               isLightMode
-                ? 'bg-white border-black/15 hover:border-black/35 text-[#111111]'
-                : 'bg-[#0A0A0A] border-white/15 hover:border-white/40 text-white'
+                ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-[#111111]'
+                : 'bg-[#141414] border-white/15 hover:border-white/40 text-white'
             }`}
           >
             <span>View resume</span>
