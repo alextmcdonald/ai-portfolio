@@ -72,13 +72,24 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 pl-4 sm:pl-7 pr-[18px] backdrop-blur-2xl grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none transition-colors duration-200 ${
-        isLightMode ? 'bg-white/65' : 'bg-[#0A0A0A]/65'
-      }`}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 h-14 sm:h-16 pl-4 sm:pl-7 pr-[18px] grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none">
+      {/* Progressive Top Gradient Blur */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-20 sm:h-24"
+      >
+        <div className="absolute inset-0 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_28%,rgba(0,0,0,0.6)_62%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_28%,rgba(0,0,0,0.6)_62%,transparent_100%)]" />
+        <div
+          className={`absolute inset-0 bg-gradient-to-b transition-colors duration-200 ${
+            isLightMode
+              ? 'from-white/85 via-white/45 to-transparent'
+              : 'from-[#0A0A0A]/85 via-[#0A0A0A]/45 to-transparent'
+          }`}
+        />
+      </div>
+
       {/* Left: Logo */}
-      <div className="flex items-center justify-self-start min-w-0">
+      <div className="relative z-10 flex items-center justify-self-start min-w-0">
         <button
           type="button"
           onClick={() => {
@@ -101,7 +112,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       <nav
         aria-label="Primary navigation"
         onMouseLeave={handleNavLeave}
-        className="relative flex items-center gap-1.5 sm:gap-2.5 justify-self-center"
+        className="relative z-10 flex items-center gap-1.5 sm:gap-2.5 justify-self-center"
       >
         <AnimatePresence>
           {pillRect && (
@@ -161,7 +172,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       </nav>
 
       {/* Right: Theme Toggle + Minimal Ellipsis Menu */}
-      <div className="relative justify-self-end flex items-center gap-1" ref={menuRef}>
+      <div className="relative z-10 justify-self-end flex items-center gap-1" ref={menuRef}>
         <button
           type="button"
           onClick={() => {

@@ -25,6 +25,7 @@ export default function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [showBottomBlur, setShowBottomBlur] = useState(false);
 
   const [isLightMode, setIsLightMode] = useState<boolean>(() => {
     try {
@@ -53,6 +54,25 @@ export default function App() {
       // ignore storage errors
     }
   }, [isLightMode]);
+
+  useEffect(() => {
+    const updateBottomBlur = () => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+      const isScrolledFromTop = scrollY > 16;
+      const isBeforeBottom = scrollY + winHeight < docHeight - 36;
+      setShowBottomBlur(isScrolledFromTop && isBeforeBottom);
+    };
+
+    updateBottomBlur();
+    window.addEventListener('scroll', updateBottomBlur, { passive: true });
+    window.addEventListener('resize', updateBottomBlur, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateBottomBlur);
+      window.removeEventListener('resize', updateBottomBlur);
+    };
+  }, []);
 
   // Preload portrait and case study images on initial visit
   useEffect(() => {
@@ -332,6 +352,23 @@ export default function App() {
           </button>
         </div>
       </footer>
+
+      {/* Progressive Bottom Gradient Blur (visible while scrolling) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed bottom-0 inset-x-0 z-30 h-12 sm:h-16 transition-opacity duration-300 ${
+          showBottomBlur && !isAnyModalOpen && !isInitialLoading ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="absolute inset-0 backdrop-blur-md [mask-image:linear-gradient(to_top,black_15%,rgba(0,0,0,0.45)_55%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_top,black_15%,rgba(0,0,0,0.45)_55%,transparent_100%)]" />
+        <div
+          className={`absolute inset-0 bg-gradient-to-t transition-colors duration-200 ${
+            isLightMode
+              ? 'from-white/65 via-white/25 to-transparent'
+              : 'from-[#0A0A0A]/65 via-[#0A0A0A]/25 to-transparent'
+          }`}
+        />
+      </div>
 
       {/* Case Study Modal Sheet */}
       <CaseStudyModal
