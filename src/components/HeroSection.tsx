@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Plus, Zap } from 'lucide-react';
 import { DESIGNER_INFO } from '../data/portfolioData';
@@ -121,22 +121,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setWordIndex((prevIndex) => {
-        const nextIndex = prevIndex + 1;
-        if (nextIndex < wordsQueue.length) {
-          return nextIndex;
-        }
-        setWordsQueue((prevQueue) => {
-          const lastWord = prevQueue[prevQueue.length - 1];
-          return shuffleWords(ROTATING_WORDS, lastWord);
-        });
-        return 0;
+  const advanceWord = useCallback(() => {
+    setWordIndex((prevIndex) => {
+      const nextIndex = prevIndex + 1;
+      if (nextIndex < wordsQueue.length) {
+        return nextIndex;
+      }
+      setWordsQueue((prevQueue) => {
+        const lastWord = prevQueue[prevQueue.length - 1];
+        return shuffleWords(ROTATING_WORDS, lastWord);
       });
-    }, 4800);
-    return () => clearInterval(timer);
+      return 0;
+    });
   }, [wordsQueue.length]);
+
+  useEffect(() => {
+    const timer = setInterval(advanceWord, 4800);
+    return () => clearInterval(timer);
+  }, [advanceWord, wordIndex]);
 
   const handleAvatarClick = () => {
     sounds.playAvatarClick();
@@ -185,8 +187,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="inline-flex items-baseline justify-center flex-wrap gap-x-1.5 sm:gap-x-2 lg:gap-x-3 mt-1">
               <motion.span
                 layout
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  sounds.playTap();
+                  advanceWord();
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    sounds.playTap();
+                    advanceWord();
+                  }
+                }}
+                aria-label={`Cycle keyword (current: ${currentWord})`}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className={`relative inline-block overflow-hidden rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline ${
+                className={`relative inline-block overflow-hidden rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline cursor-pointer focus:outline-none ${
                   isLightMode ? 'bg-[#D2FFF9]' : 'bg-[#0E3B35]'
                 }`}
               >
@@ -198,7 +214,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     animate={{ y: '0%', opacity: 1 }}
                     exit={{ y: '-100%', opacity: 0 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className={`inline-block ${isLightMode ? 'text-[#111111]' : 'text-white'}`}
+                    className={`relative inline-block whitespace-nowrap font-serif-display italic font-normal tracking-[-0.01em] pr-[0.06em] underline decoration-[2px] sm:decoration-[3px] underline-offset-[0.12em] ${
+                      isLightMode ? 'text-[#111111]' : 'text-white'
+                    }`}
                   >
                     {currentWord}
                   </motion.span>
