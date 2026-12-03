@@ -48,7 +48,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
 
 const AUDIENCE_DESCRIPTIONS: Record<AudienceId, React.ReactNode> = {
   everyone:
-    "I specialize in making complex products feel effortless by simplifying B2B workflows, connecting fragmented experiences, and turning complicated requirements into clear, intuitive tools. With a background in product design and front-end development, I’m working at the intersection of design and code to shape not just how products look, but how they work.",
+    "I help startups build products from the ground up and large enterprises rethink complex platforms and workflows. My studies in sociology and background in business give me a deep understanding of human behavior and how to approach problems beyond the interface. I combine this perspective with product design and front-end development to shape not just how products look, but how they work.",
   recruiters:
     "I bring 15+ years of experience designing and scaling digital products across early-stage startups and complex enterprise platforms. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. My strength lies in combining product strategy, design craft, and technical fluency to move ideas from early concepts to shipped products.",
   founders:
