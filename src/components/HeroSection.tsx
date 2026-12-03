@@ -239,7 +239,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             isLightMode ? 'text-stone-400 hover:text-[#111111]' : 'text-neutral-500 hover:text-white'
           }`}
         >
-          <Plus className="w-5 h-5 stroke-[1.75]" />
+          <Plus className={`w-5 h-5 stroke-[1.75] ${isLightMode ? 'text-[#79716b]' : ''}`} />
         </button>
       </section>
 
@@ -402,7 +402,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               </div>
             </div>
-            <p className={`text-sm sm:text-base font-normal ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>
+            <p className={`text-sm sm:text-base font-normal ${isLightMode ? 'text-[#79716b]' : 'text-neutral-400'}`}>
               {DESIGNER_INFO.title} · {DESIGNER_INFO.roleSubtext}
             </p>
           </div>

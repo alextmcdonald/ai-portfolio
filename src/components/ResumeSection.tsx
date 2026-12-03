@@ -147,11 +147,11 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
         }`}
       >
         <p>
-          Throughout my career, I&apos;ve worked with some incredible people on amazing teams across startups and enterprise companies. My focus has been on marketplace consumer apps and complex B2B software, where I thrive on enhancing products with superior visual and UX design that balances business goals with user needs.
+          Throughout my career, I&apos;ve worked with some incredible people on amazing teams across startups and enterprise companies. My focus has been on marketplace consumer apps and complex B2B software, where I thrive on solving complex design challenges, implementing scalable design systems, and enhancing products with superior visual + UX design that balances business goals with user needs.
         </p>
 
         <p>
-          I&apos;m a firm believer that well-designed digital products can not only enhance the overall experience of users but also help address real-world issues and make a tangible positive impact in people’s lives. My approach is driven by a passion for simplifying complexity, exploring new possibilities, and turning ambitious ideas into meaningful experiences for all users.
+          I&apos;m a firm believer that well-designed digital products can not only level up the overall experience of users but also help address real-world issues and make a tangible positive impact in people’s lives. My approach is driven by a passion for simplifying complexity, exploring new possibilities, and turning ambitious ideas into meaningful experiences for all users.
         </p>
 
         <p>

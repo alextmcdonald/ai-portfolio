@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { CaseStudy } from '../types';
 import { sounds } from '../utils/audio';
@@ -10,15 +11,20 @@ interface CaseStudiesSectionProps {
   isLightMode?: boolean;
 }
 
+type WorkViewMode = 'list' | 'grid';
+
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
   unlockedStudyIds = [],
   isLightMode = true
 }) => {
+  const [viewMode, setViewMode] = useState<WorkViewMode>('list');
+  const isGridView = viewMode === 'grid';
+
   return (
     <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
       {/* Section Header */}
-      <div className="mb-12 sm:mb-16">
+      <div className="flex items-center justify-between gap-4 mb-12 sm:mb-16">
         <h2
           className={`text-2xl sm:text-4xl font-medium tracking-[-1.5px] ${
             isLightMode ? 'text-[#111111]' : 'text-white'
@@ -26,127 +32,222 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
         >
           Selected work
         </h2>
+
+        {/* View Mode Toggle */}
+        <div
+          role="group"
+          aria-label="Case studies layout view"
+          className="inline-flex items-center gap-1 shrink-0"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              if (viewMode !== 'list') {
+                sounds.playTap();
+                setViewMode('list');
+              }
+            }}
+            aria-label="List view"
+            aria-pressed={viewMode === 'list'}
+            title="List view"
+            className={`p-1.5 rounded-md transition-colors duration-150 cursor-pointer bg-transparent border-0 ${
+              viewMode === 'list'
+                ? isLightMode
+                  ? 'text-[#111111]'
+                  : 'text-white'
+                : isLightMode
+                  ? 'text-stone-300 hover:text-stone-600'
+                  : 'text-neutral-600 hover:text-neutral-300'
+            }`}
+          >
+            <svg
+              viewBox="0 0 18 18"
+              fill="currentColor"
+              aria-hidden="true"
+              className="w-[18px] h-[18px]"
+            >
+              <rect x="2" y="2" width="14" height="3" rx="1" />
+              <rect x="2" y="7.5" width="14" height="3" rx="1" />
+              <rect x="2" y="13" width="14" height="3" rx="1" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (viewMode !== 'grid') {
+                sounds.playTap();
+                setViewMode('grid');
+              }
+            }}
+            aria-label="Grid view"
+            aria-pressed={viewMode === 'grid'}
+            title="Grid view"
+            className={`p-1.5 rounded-md transition-colors duration-150 cursor-pointer bg-transparent border-0 ${
+              viewMode === 'grid'
+                ? isLightMode
+                  ? 'text-[#111111]'
+                  : 'text-white'
+                : isLightMode
+                  ? 'text-stone-300 hover:text-stone-600'
+                  : 'text-neutral-600 hover:text-neutral-300'
+            }`}
+          >
+            <svg
+              viewBox="0 0 18 18"
+              fill="currentColor"
+              aria-hidden="true"
+              className="w-[18px] h-[18px]"
+            >
+              <rect x="2" y="2" width="6.2" height="6.2" rx="1.4" />
+              <rect x="9.8" y="2" width="6.2" height="6.2" rx="1.4" />
+              <rect x="2" y="9.8" width="6.2" height="6.2" rx="1.4" />
+              <rect x="9.8" y="9.8" width="6.2" height="6.2" rx="1.4" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* Editorial Case Studies List */}
-      <div className="space-y-16 sm:space-y-24">
-        {CASE_STUDIES.map((study, index) => {
-          const isPasswordLocked = Boolean(study.password && !unlockedStudyIds.includes(study.id));
+      {/* Editorial Case Studies List / 2-Column Grid */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={viewMode}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className={
+            isGridView
+              ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-6 sm:gap-x-8 gap-y-12 sm:gap-y-14'
+              : 'space-y-16 sm:space-y-24'
+          }
+        >
+          {CASE_STUDIES.map((study, index) => {
+            const isPasswordLocked = Boolean(study.password && !unlockedStudyIds.includes(study.id));
 
-          return (
-            <article
-              key={study.id}
-              onClick={() => {
-                if (study.isNDA) return;
-                sounds.playGlassChime();
-                onSelectCaseStudy(study);
-              }}
-              className={`group ${study.isNDA ? 'cursor-default' : 'cursor-pointer'}`}
-            >
-              {/* Clean Media Container (Zero overlay text, zero gradient scrim) */}
-              <div
-                className={`relative rounded-3xl overflow-hidden aspect-[16/9] sm:aspect-[21/10] ${
-                  isLightMode ? 'bg-stone-50' : 'bg-neutral-900'
-                }`}
+            return (
+              <article
+                key={study.id}
+                onClick={() => {
+                  if (study.isNDA) return;
+                  sounds.playGlassChime();
+                  onSelectCaseStudy(study);
+                }}
+                className={`group flex flex-col ${study.isNDA ? 'cursor-default' : 'cursor-pointer'}`}
               >
-                {study.videoUrl ? (
-                  <video
-                    src={study.videoUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-                      study.isNDA ? '' : 'group-hover:scale-[1.018]'
-                    }`}
-                  />
-                ) : (
-                  <img
-                    src={study.heroImage}
-                    alt={study.title}
-                    decoding="sync"
-                    fetchPriority={index === 0 ? 'high' : 'auto'}
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-                      study.isNDA ? '' : 'group-hover:scale-[1.018]'
-                    }`}
-                  />
-                )}
-              </div>
-
-              {/* Clean Below-Media Editorial Details */}
-              <div className="mt-5 sm:mt-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-                <div className="space-y-2 max-w-2xl">
-                  <h3
-                    className={`text-2xl sm:text-3xl font-medium tracking-[-0.025em] inline-flex items-center gap-2.5 ${
-                      isLightMode ? 'text-[#111111]' : 'text-white'
-                    }`}
-                  >
-                    <span>{study.title.split('—')[0].trim()}</span>
-                    {(study.isNDA || isPasswordLocked) && (
-                      <Lock
-                        className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${
-                          isLightMode ? 'text-stone-400' : 'text-neutral-500'
-                        }`}
-                        aria-label={study.isNDA ? 'Under NDA' : 'Password protected'}
-                      />
-                    )}
-                  </h3>
-
-                  <p
-                    className={`text-base sm:text-lg font-normal leading-relaxed ${
-                      isLightMode ? 'text-stone-600' : 'text-neutral-400'
-                    }`}
-                  >
-                    {study.subtitle}
-                  </p>
-                </div>
-
-                {/* Action Button */}
-                <div className="shrink-0">
-                  {study.isNDA ? (
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      onClick={(e) => e.stopPropagation()}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium cursor-default ${
-                        isLightMode
-                          ? 'border-black/10 text-stone-400'
-                          : 'border-white/10 text-neutral-500'
+                {/* Clean Media Container (Zero overlay text, zero gradient scrim) */}
+                <div
+                  className={`relative overflow-hidden ${
+                    isGridView
+                      ? 'rounded-2xl sm:rounded-3xl aspect-[16/10]'
+                      : 'rounded-3xl aspect-[16/9] sm:aspect-[21/10]'
+                  } ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}
+                >
+                  {study.videoUrl ? (
+                    <video
+                      src={study.videoUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                        study.isNDA ? '' : 'group-hover:scale-[1.018]'
                       }`}
-                    >
-                      <span>Under NDA</span>
-                      <Lock className="w-3.5 h-3.5" />
-                    </button>
+                    />
                   ) : (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        sounds.playGlassChime();
-                        onSelectCaseStudy(study);
-                      }}
-                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all duration-200 cursor-pointer ${
-                        isLightMode
-                          ? 'border-black/15 bg-[#FAFAF9] text-[#111111] group-hover:border-black/35 hover:border-black/35'
-                          : 'border-white/15 bg-[#141414] text-white group-hover:border-white/40 hover:border-white/40'
+                    <img
+                      src={study.heroImage}
+                      alt={study.title}
+                      decoding="sync"
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+                        study.isNDA ? '' : 'group-hover:scale-[1.018]'
                       }`}
-                    >
-                      <span>{isPasswordLocked ? 'Unlock case study' : 'View case study'}</span>
-                      {isPasswordLocked ? (
-                        <Lock className="w-3.5 h-3.5 shrink-0" />
-                      ) : (
-                        <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-                      )}
-                    </button>
+                    />
                   )}
                 </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+
+                {/* Clean Below-Media Editorial Details */}
+                <div
+                  className={
+                    isGridView
+                      ? 'mt-4 sm:mt-5 flex-1 flex flex-col justify-between gap-4'
+                      : 'mt-5 sm:mt-6 flex flex-col md:flex-row md:items-center justify-between gap-5'
+                  }
+                >
+                  <div className={isGridView ? 'space-y-1.5' : 'space-y-2 max-w-2xl'}>
+                    <h3
+                      className={`font-medium tracking-[-0.025em] inline-flex items-center gap-2.5 ${
+                        isGridView ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
+                      } ${isLightMode ? 'text-[#111111]' : 'text-white'}`}
+                    >
+                      <span>{study.title.split('—')[0].trim()}</span>
+                      {(study.isNDA || isPasswordLocked) && (
+                        <Lock
+                          className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${
+                            isLightMode ? 'text-stone-400' : 'text-neutral-500'
+                          }`}
+                          aria-label={study.isNDA ? 'Under NDA' : 'Password protected'}
+                        />
+                      )}
+                    </h3>
+
+                    <p
+                      className={`font-normal leading-relaxed ${
+                        isGridView ? 'text-sm sm:text-[15px]' : 'text-base sm:text-lg'
+                      } ${isLightMode ? 'text-stone-600' : 'text-neutral-400'}`}
+                    >
+                      {study.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Action Button */}
+                  <div className="shrink-0">
+                    {study.isNDA ? (
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium cursor-default ${
+                          isLightMode
+                            ? 'border-black/10 text-stone-400'
+                            : 'border-white/10 text-neutral-500'
+                        }`}
+                      >
+                        <span>Under NDA</span>
+                        <Lock className="w-3.5 h-3.5" />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          sounds.playGlassChime();
+                          onSelectCaseStudy(study);
+                        }}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium transition-all duration-200 cursor-pointer ${
+                          isLightMode
+                            ? 'border-black/15 bg-[#FAFAF9] text-[#111111] group-hover:border-black/35 hover:border-black/35'
+                            : 'border-white/15 bg-[#141414] text-white group-hover:border-white/40 hover:border-white/40'
+                        }`}
+                      >
+                        <span>{isPasswordLocked ? 'Unlock case study' : 'View case study'}</span>
+                        {isPasswordLocked ? (
+                          <Lock className="w-3.5 h-3.5 shrink-0" />
+                        ) : (
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                        )}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 };
