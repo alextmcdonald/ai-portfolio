@@ -312,7 +312,7 @@ export default function App() {
       >
         <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} · Hand crafted by {DESIGNER_INFO.name}</span>
+            <span>© {new Date().getFullYear()} · Hand crafted with ❤️</span>
           </div>
 
           <button
