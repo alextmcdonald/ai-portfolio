@@ -205,7 +205,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           aria-label="Open menu"
           aria-expanded={isMenuOpen}
         >
-          <MoreHorizontal className="w-4.5 h-4.5 stroke-[2]" />
+          <MoreHorizontal className="w-5 h-5 stroke-[2]" />
         </button>
 
         <AnimatePresence>
