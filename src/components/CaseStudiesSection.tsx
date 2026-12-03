@@ -194,7 +194,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                     </h3>
 
                     <p
-                      className={`font-normal leading-relaxed ${
+                      className={`font-normal leading-relaxed tracking-[-0.33px] ${
                         isGridView ? 'text-sm sm:text-[15px]' : 'text-base sm:text-lg'
                       } ${isLightMode ? 'text-stone-600' : 'text-neutral-400'}`}
                     >

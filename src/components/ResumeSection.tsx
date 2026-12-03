@@ -141,7 +141,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
 
       {/* Editorial Narrative */}
       <div
-        className={`w-full space-y-5 mb-12 sm:mb-16 text-base sm:text-[19px] leading-[1.7] font-normal ${
+        className={`w-full space-y-5 mb-12 sm:mb-16 text-base sm:text-[19px] leading-[1.7] tracking-[-0.33px] font-normal ${
           isLightMode ? 'text-stone-700' : 'text-neutral-300'
         }`}
       >
@@ -249,6 +249,28 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             </div>
           ))}
         </div>
+
+        {/* Edge Blurred Gradients */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20 backdrop-blur-[6px] [mask-image:linear-gradient(to_right,black_15%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,black_15%,transparent_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 left-0 z-20 w-12 sm:w-20 bg-gradient-to-r ${
+            isLightMode ? 'from-white via-white/55 to-transparent' : 'from-[#0A0A0A] via-[#0A0A0A]/55 to-transparent'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 backdrop-blur-[6px] [mask-image:linear-gradient(to_left,black_15%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_left,black_15%,transparent_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 right-0 z-20 w-12 sm:w-20 bg-gradient-to-l ${
+            isLightMode ? 'from-white via-white/55 to-transparent' : 'from-[#0A0A0A] via-[#0A0A0A]/55 to-transparent'
+          }`}
+        />
       </div>
 
       {/* Floating Photo Caption Tooltip */}
@@ -353,7 +375,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                     }`}
                   >
                     <p
-                      className={`text-base sm:text-[17px] leading-[1.7] font-normal ${
+                      className={`text-base sm:text-[17px] leading-[1.7] tracking-[-0.33px] font-normal ${
                         isLightMode ? 'text-stone-700' : 'text-neutral-300'
                       }`}
                     >

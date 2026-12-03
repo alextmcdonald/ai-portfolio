@@ -50,11 +50,11 @@ const AUDIENCE_DESCRIPTIONS: Record<AudienceId, React.ReactNode> = {
   everyone:
     "I help startups build products from the ground up and large enterprises rethink complex platforms and workflows. My studies in sociology and background in business give me a deep understanding of human behavior and how to approach problems beyond the interface. I combine this perspective with product design and front-end development to shape not just how products look, but how they work.",
   recruiters:
-    "I bring 15+ years of experience designing and scaling digital products across early-stage startups and complex enterprise platforms. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. My strength lies in combining product strategy, design craft, and technical fluency to move ideas from early concepts to shipped products.",
+    "I bring 15+ years of experience designing and scaling digital products across early-stage startups and enterprise organizations. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. I enjoy owning the entire design process end-to-end and working closely with a team to turn early ideas into shipped solutions.",
   founders:
     "I consider myself a design generalist who thrives on translating ambitious goals and early ideas into products that deliver meaningful value. From building a design foundation to owning design solutions end-to-end, I bring a broad skill set and a builder’s mindset to help take your vision to the next level. I’ve helped scale multiple startups with 1 exit (StackSocial).",
   'design-directors':
-    "I believe great design is as much about the decisions behind the experience as the details on the screen. I care deeply about craft, but always look beyond individual interfaces to understand the bigger picture. I enjoy connecting user insights, thoughtful interactions, and scalable design systems to create products that feel cohesive, intentional, and built to last.",
+    "I believe great design is as much about the decisions behind the experience as the details on the screen. I care deeply about craft, but look beyond interfaces to understand the bigger picture. I enjoy connecting user insights, thoughtful interactions, and scalable design systems to create products that feel cohesive, intentional, and built to last.",
   'product-managers':
     "Give me a messy problem, a room full of competing ideas, and a good team to work with and I’ll get us headed in the right direction towards a solution. I ask the right questions, challenge assumptions, and help turn ambiguity into a clear direction that balances user needs with business goals.",
   engineers:
@@ -402,7 +402,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
               </div>
             </div>
-            <p className={`text-sm sm:text-base font-normal ${isLightMode ? 'text-[#79716b]' : 'text-neutral-400'}`}>
+            <p className={`text-sm sm:text-base font-normal tracking-[-0.33px] ${isLightMode ? 'text-[#79716b]' : 'text-neutral-400'}`}>
               {DESIGNER_INFO.title} · {DESIGNER_INFO.roleSubtext}
             </p>
           </div>
@@ -457,7 +457,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`w-full text-lg sm:text-2xl font-normal tracking-[-1px] leading-[1.6] min-h-[5.5rem] ${
+            className={`w-full text-lg sm:text-2xl font-normal tracking-[-0.5px] leading-[1.6] min-h-[5.5rem] ${
               isLightMode ? 'text-stone-700' : 'text-neutral-300'
             }`}
           >

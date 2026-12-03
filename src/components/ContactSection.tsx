@@ -177,7 +177,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         {/* Right Column: Minimalist Message Form */}
         <div className="lg:col-span-7 flex flex-col">
           <p
-            className={`text-base sm:text-lg font-normal leading-relaxed mb-6 ${
+            className={`text-base sm:text-lg font-normal leading-relaxed tracking-[-0.33px] mb-6 ${
               isLightMode ? 'text-stone-600' : 'text-neutral-400'
             }`}
           >
