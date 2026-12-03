@@ -202,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }}
                 aria-label={`Cycle keyword (current: ${currentWord})`}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className={`relative inline-block overflow-hidden rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 pt-[0.02em] pb-[0.16em] leading-[1.22] align-baseline cursor-pointer focus:outline-none ${
+                className={`relative inline-block overflow-hidden rounded-xl sm:rounded-2xl px-2.5 sm:px-3.5 pt-0 pb-[0.23em] leading-[0.94] align-baseline cursor-pointer focus:outline-none ${
                   isLightMode ? 'bg-[#D2FFF9]' : 'bg-[#0E3B35]'
                 }`}
               >
