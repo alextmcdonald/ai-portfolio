@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Plus, Zap } from 'lucide-react';
 import { DESIGNER_INFO } from '../data/portfolioData';
 import { sounds } from '../utils/audio';
 import { TechStackSection } from './TechStackSection';
+import { HeroGeometricBackground } from './HeroGeometricBackground';
 
 interface HeroSectionProps {
   onScrollToSection: (sectionId: string) => void;
@@ -152,9 +153,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* STAGE 1: Full-Viewport Minimalist White Canvas matching reference */}
       <section
         id="overview"
-        className="min-h-[100svh] w-full flex flex-col justify-between items-center px-6 pt-20 pb-8"
+        className="relative overflow-hidden min-h-[100svh] w-full flex flex-col justify-between items-center px-6 pt-20 pb-8"
       >
-        <div className="flex-1 flex flex-col items-center justify-center w-full pb-8 sm:pb-12">
+        <HeroGeometricBackground isLightMode={isLightMode} />
+
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full pb-8 sm:pb-12">
           <button
             type="button"
             onClick={() => {
@@ -235,7 +238,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onScrollToSection('intro');
           }}
           aria-label="Scroll to introduction and work"
-          className={`w-11 h-11 flex items-center justify-center transition-all duration-200 hover:rotate-90 cursor-pointer bg-transparent border-0 ${
+          className={`relative z-10 w-11 h-11 flex items-center justify-center transition-all duration-200 hover:rotate-90 cursor-pointer bg-transparent border-0 ${
             isLightMode ? 'text-stone-400 hover:text-[#111111]' : 'text-neutral-500 hover:text-white'
           }`}
         >

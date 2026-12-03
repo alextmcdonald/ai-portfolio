@@ -13,6 +13,141 @@ interface CaseStudiesSectionProps {
 
 type WorkViewMode = 'list' | 'grid';
 
+interface MagnifierThumbnailProps {
+  src?: string;
+  videoUrl?: string;
+  alt: string;
+  isNDA?: boolean;
+  isGridView: boolean;
+  isLightMode: boolean;
+  isPriority?: boolean;
+}
+
+const MagnifierThumbnail: React.FC<MagnifierThumbnailProps> = ({
+  src,
+  videoUrl,
+  alt,
+  isNDA = false,
+  isGridView,
+  isLightMode,
+  isPriority = false
+}) => {
+  const [lens, setLens] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
+
+  const canMagnify = !isNDA && !videoUrl && Boolean(src);
+  const lensSize = isGridView ? 124 : 152;
+  const zoom = 2.1;
+
+  const updateLens = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!canMagnify || e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setLens({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      width: rect.width,
+      height: rect.height
+    });
+  };
+
+  return (
+    <div
+      onPointerEnter={updateLens}
+      onPointerMove={updateLens}
+      onPointerLeave={() => setLens(null)}
+      onPointerCancel={() => setLens(null)}
+      className={`relative overflow-hidden ${
+        isGridView
+          ? 'rounded-2xl sm:rounded-3xl aspect-[16/10]'
+          : 'rounded-3xl aspect-[16/9] sm:aspect-[21/10]'
+      } ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'} ${
+        canMagnify && lens ? 'cursor-none' : ''
+      }`}
+    >
+      {videoUrl ? (
+        <video
+          src={videoUrl}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+            isNDA ? '' : 'group-hover:scale-[1.018]'
+          }`}
+        />
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          decoding="sync"
+          fetchPriority={isPriority ? 'high' : 'auto'}
+          referrerPolicy="no-referrer"
+          className={`w-full h-full object-cover select-none transition-transform duration-700 ease-out ${
+            isNDA ? '' : 'group-hover:scale-[1.018]'
+          }`}
+        />
+      )}
+
+      {/* Optical Magnifier Loupe Cursor */}
+      <AnimatePresence>
+        {canMagnify && lens && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.55 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.55 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            aria-hidden="true"
+            className="pointer-events-none absolute z-20"
+            style={{
+              width: `${lensSize}px`,
+              height: `${lensSize}px`,
+              left: `${lens.x - lensSize / 2}px`,
+              top: `${lens.y - lensSize / 2}px`
+            }}
+          >
+            {/* Circular Zoomed Lens */}
+            <div
+              className={`relative w-full h-full rounded-full overflow-hidden ${
+                isLightMode
+                  ? 'ring-2 ring-white shadow-[0_14px_34px_rgba(0,0,0,0.28),0_0_0_1px_rgba(0,0,0,0.16)] bg-stone-50'
+                  : 'ring-2 ring-white/85 shadow-[0_14px_34px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.2)] bg-neutral-900'
+              }`}
+            >
+              <div
+                className="absolute top-0 left-0 pointer-events-none"
+                style={{
+                  width: `${lens.width * zoom}px`,
+                  height: `${lens.height * zoom}px`,
+                  transform: `translate3d(${lensSize / 2 - lens.x * zoom}px, ${lensSize / 2 - lens.y * zoom}px, 0)`
+                }}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  decoding="sync"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover select-none"
+                />
+              </div>
+
+              {/* Glass Specular Sheen & Subtle Focus Reticle */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/25 via-transparent to-black/10 pointer-events-none" />
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-3 h-px bg-white/55 shadow-[0_0_2px_rgba(0,0,0,0.45)]" />
+                <div className="absolute w-px h-3 bg-white/55 shadow-[0_0_2px_rgba(0,0,0,0.45)]" />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
   unlockedStudyIds = [],
@@ -30,7 +165,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             isLightMode ? 'text-[#111111]' : 'text-white'
           }`}
         >
-          Selected work
+          Select work
         </h2>
 
         {/* View Mode Toggle */}
@@ -135,38 +270,16 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 }}
                 className={`group flex flex-col ${study.isNDA ? 'cursor-default' : 'cursor-pointer'}`}
               >
-                {/* Clean Media Container (Zero overlay text, zero gradient scrim) */}
-                <div
-                  className={`relative overflow-hidden ${
-                    isGridView
-                      ? 'rounded-2xl sm:rounded-3xl aspect-[16/10]'
-                      : 'rounded-3xl aspect-[16/9] sm:aspect-[21/10]'
-                  } ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}
-                >
-                  {study.videoUrl ? (
-                    <video
-                      src={study.videoUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-                        study.isNDA ? '' : 'group-hover:scale-[1.018]'
-                      }`}
-                    />
-                  ) : (
-                    <img
-                      src={study.heroImage}
-                      alt={study.title}
-                      decoding="sync"
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      referrerPolicy="no-referrer"
-                      className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
-                        study.isNDA ? '' : 'group-hover:scale-[1.018]'
-                      }`}
-                    />
-                  )}
-                </div>
+                {/* Clean Media Container with Optical Magnifier Hover */}
+                <MagnifierThumbnail
+                  src={study.heroImage}
+                  videoUrl={study.videoUrl}
+                  alt={study.title}
+                  isNDA={study.isNDA}
+                  isGridView={isGridView}
+                  isLightMode={isLightMode}
+                  isPriority={index === 0}
+                />
 
                 {/* Clean Below-Media Editorial Details */}
                 <div
