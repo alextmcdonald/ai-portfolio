@@ -73,8 +73,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 pl-4 sm:pl-7 pr-[18px] backdrop-blur-md grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none transition-colors duration-200 ${
-        isLightMode ? 'bg-white/88' : 'bg-[#0A0A0A]/88'
+      className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 pl-4 sm:pl-7 pr-[18px] backdrop-blur-2xl grid grid-cols-[1fr_auto_1fr] items-center gap-3 select-none transition-colors duration-200 ${
+        isLightMode ? 'bg-white/65' : 'bg-[#0A0A0A]/65'
       }`}
     >
       {/* Left: Logo */}

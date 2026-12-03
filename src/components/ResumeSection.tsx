@@ -28,23 +28,22 @@ const LATEST_STRAVA_ACTIVITY = {
 interface PersonalPhoto {
   id: string;
   url: string;
-  tilt: string;
   width?: string;
   description: string;
 }
 
 const PERSONAL_PHOTOS: PersonalPhoto[] = [
-  { id: 'img-7012', url: '/assets/images/about/IMG_7012.jpeg', tilt: '-rotate-1', width: '185px', description: 'Seattle Half Marathon finish line' },
-  { id: 'img-8568', url: '/assets/images/about/IMG_8568.jpeg', tilt: 'rotate-1', width: '218px', description: 'Pike Place Market, Seattle' },
-  { id: 'img-4126', url: '/assets/images/about/IMG_4126.JPG', tilt: 'rotate-1', width: '385px', description: 'Pacific Science Center & Seattle Center' },
-  { id: 'dsc00309', url: '/assets/images/about/DSC00309-1.jpg', tilt: '-rotate-1', width: '200px', description: 'Sunny afternoon stroll' },
-  { id: 'img-6915', url: '/assets/images/about/IMG_6915.JPG', tilt: 'rotate-1', width: '290px', description: 'Seattle Marathon 13.1 expo' },
-  { id: 'rnd-4', url: '/assets/images/about/RND-4.jpg', tilt: '-rotate-1', width: '410px', description: 'Dinner & design team discussions' },
-  { id: 'img-3292', url: '/assets/images/about/IMG_3292.jpeg', tilt: 'rotate-1', width: '218px', description: 'Mailbox Peak summit hike' },
-  { id: 'about-3594', url: '/assets/images/about/3594173892521836429.jpg', tilt: '-rotate-1', width: '385px', description: 'Bandon Dunes, Oregon' },
-  { id: 'img-7074', url: '/assets/images/about/IMG_7074.jpeg', tilt: 'rotate-1', width: '185px', description: 'Issaquah Reindeer Festival' },
-  { id: 'img-9850', url: '/assets/images/about/IMG_9850.JPG', tilt: '-rotate-1', width: '320px', description: 'Morning 5K community parkrun' },
-  { id: 'img-5111', url: '/assets/images/about/IMG_5111.jpeg', tilt: 'rotate-1', width: '205px', description: 'Los Angeles Marathon start line' }
+  { id: 'img-7012', url: '/assets/images/about/IMG_7012.jpeg', width: '185px', description: 'Seattle Half Marathon finish line' },
+  { id: 'img-8568', url: '/assets/images/about/IMG_8568.jpeg', width: '218px', description: 'Pike Place Market, Seattle' },
+  { id: 'img-4126', url: '/assets/images/about/IMG_4126.JPG', width: '385px', description: 'Pacific Science Center & Seattle Center' },
+  { id: 'dsc00309', url: '/assets/images/about/DSC00309-1.jpg', width: '200px', description: 'Sunny afternoon stroll' },
+  { id: 'img-6915', url: '/assets/images/about/IMG_6915.JPG', width: '290px', description: 'Seattle Marathon 13.1 expo' },
+  { id: 'rnd-4', url: '/assets/images/about/RND-4.jpg', width: '410px', description: 'Dinner & design team discussions' },
+  { id: 'img-3292', url: '/assets/images/about/IMG_3292.jpeg', width: '218px', description: 'Mailbox Peak summit hike' },
+  { id: 'about-3594', url: '/assets/images/about/3594173892521836429.jpg', width: '385px', description: 'Bandon Dunes, Oregon' },
+  { id: 'img-7074', url: '/assets/images/about/IMG_7074.jpeg', width: '185px', description: 'Issaquah Reindeer Festival' },
+  { id: 'img-9850', url: '/assets/images/about/IMG_9850.JPG', width: '320px', description: 'Morning 5K community parkrun' },
+  { id: 'img-5111', url: '/assets/images/about/IMG_5111.jpeg', width: '205px', description: 'Los Angeles Marathon start line' }
 ];
 
 function shuffleArray<T>(array: T[]): T[] {
@@ -232,7 +231,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                   onMouseLeave={() => setHoveredPhotoTooltip(null)}
                   className={`shrink-0 relative rounded-2xl overflow-hidden ${
                     isLightMode ? 'bg-stone-100' : 'bg-neutral-900'
-                  } ${photo.tilt}`}
+                  }`}
                   style={{
                     width: photo.width || (idx % 2 === 0 ? '240px' : '205px'),
                     height: '275px'
