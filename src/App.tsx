@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ProfileHeader } from './components/ProfileHeader';
 import { HeroSection } from './components/HeroSection';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
@@ -26,6 +26,7 @@ export default function App() {
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [showBottomBlur, setShowBottomBlur] = useState(false);
+  const cancelScrollAnimRef = useRef<(() => void) | null>(null);
 
   const [isLightMode, setIsLightMode] = useState<boolean>(() => {
     try {
@@ -172,15 +173,82 @@ export default function App() {
     setTimeout(() => setEmailCopied(false), 2600);
   };
 
+  const smoothScrollTo = (targetY: number) => {
+    cancelScrollAnimRef.current?.();
+
+    const startY = window.scrollY || window.pageYOffset || 0;
+    const diff = targetY - startY;
+    if (Math.abs(diff) < 2) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const duration = Math.min(1150, Math.max(680, 520 + Math.abs(diff) * 0.18));
+    let startTime: number | null = null;
+    let rafId: number | null = null;
+    let active = true;
+
+    const cleanup = () => {
+      if (!active) return;
+      active = false;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', cleanup);
+      window.removeEventListener('touchstart', cleanup);
+      window.removeEventListener('keydown', handleKeyCancel);
+      if (cancelScrollAnimRef.current === cleanup) {
+        cancelScrollAnimRef.current = null;
+      }
+    };
+
+    const handleKeyCancel = (e: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+        cleanup();
+      }
+    };
+
+    cancelScrollAnimRef.current = cleanup;
+    window.addEventListener('wheel', cleanup, { passive: true });
+    window.addEventListener('touchstart', cleanup, { passive: true });
+    window.addEventListener('keydown', handleKeyCancel);
+
+    const easeInOutQuart = (t: number) =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+    const step = (now: number) => {
+      if (!active) return;
+      if (startTime === null) {
+        startTime = now;
+      }
+      const elapsed = Math.max(0, now - startTime);
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutQuart(progress);
+      window.scrollTo(0, startY + diff * eased);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        cleanup();
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+  };
+
+  useEffect(() => {
+    return () => {
+      cancelScrollAnimRef.current?.();
+    };
+  }, []);
+
   const handleScrollToSection = (sectionId: string) => {
     if (sectionId === 'overview') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0);
       return;
     }
     const el = document.getElementById(sectionId);
     if (el) {
-      const topPos = Math.max(0, el.offsetTop - 56);
-      window.scrollTo({ top: topPos, behavior: 'smooth' });
+      const topPos = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 56);
+      smoothScrollTo(topPos);
     }
   };
 
