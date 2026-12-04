@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CASE_STUDIES } from '../data/portfolioData';
@@ -154,7 +154,21 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   isLightMode = true
 }) => {
   const [viewMode, setViewMode] = useState<WorkViewMode>('list');
-  const isGridView = viewMode === 'grid';
+  const [isMobilePortrait, setIsMobilePortrait] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(max-width: 639px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobilePortrait(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const isGridView = viewMode === 'grid' && !isMobilePortrait;
 
   return (
     <div className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-20 sm:pb-28">
@@ -168,11 +182,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
           Select work
         </h2>
 
-        {/* View Mode Toggle */}
+        {/* View Mode Toggle (hidden on mobile portrait) */}
         <div
           role="group"
           aria-label="Case studies layout view"
-          className="inline-flex items-center gap-1 shrink-0"
+          className="hidden sm:inline-flex items-center gap-1 shrink-0"
         >
           <button
             type="button"
@@ -246,7 +260,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
       {/* Editorial Case Studies List / 2-Column Grid */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={viewMode}
+          key={isGridView ? 'grid' : 'list'}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
