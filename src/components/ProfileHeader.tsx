@@ -124,7 +124,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <img
             src={isLightMode ? '/assets/icons/logo-black.svg' : '/assets/icons/logo-white.svg'}
             alt="Alex McDonald"
-            className="h-[14px] w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity select-none"
+            className="h-[14px] w-auto object-contain rotate-1 opacity-80 group-hover:opacity-100 transition-opacity select-none"
             draggable={false}
           />
         </button>
