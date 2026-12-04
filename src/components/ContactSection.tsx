@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               isLightMode ? 'text-stone-600' : 'text-neutral-400'
             }`}
           >
-            Have a 0-to-1 idea, ambitious project in mind, or just want to talk shop? Drop a note below and I&apos;ll respond ASAP.
+            Have a 0-to-1 idea, ambitious project in mind, or just want to talk shop? Drop a note below and I&apos;ll respond within 24 hours.
           </p>
 
           {isSubmitted ? (

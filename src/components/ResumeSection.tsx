@@ -14,14 +14,14 @@ import { sounds } from '../utils/audio';
 import appleChillImg from '../assets/images/applechill.jpg';
 
 const LATEST_STRAVA_ACTIVITY = {
-  title: 'Turkey Trot 🦃',
-  type: 'Run',
+  title: 'Evening Weight Training',
+  type: 'Weight Training',
   date: 'Today',
   location: 'Seattle, WA',
-  distance: '3.13 mi',
-  steps: '5,498',
-  time: '1h 0m',
-  imageUrl: '/assets/aistudio/strava_map_e953e91e.png',
+  time: '30m 44s',
+  avgHr: '97 bpm',
+  cal: '143 Cal',
+  imageUrl: '/assets/images/dumbbell.jpg',
   activityUrl: 'https://www.strava.com/athletes/127252273',
 };
 
@@ -485,26 +485,26 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               <div className="flex items-center gap-5 text-xs">
                 <div>
                   <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Distance
-                  </span>
-                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.distance}
-                  </span>
-                </div>
-                <div>
-                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Steps
-                  </span>
-                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.steps}
-                  </span>
-                </div>
-                <div>
-                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                     Time
                   </span>
                   <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.time}
+                  </span>
+                </div>
+                <div>
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Avg HR
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
+                    {LATEST_STRAVA_ACTIVITY.avgHr}
+                  </span>
+                </div>
+                <div>
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Cal
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
+                    {LATEST_STRAVA_ACTIVITY.cal}
                   </span>
                 </div>
               </div>
@@ -544,7 +544,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               <p className={`text-xs ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>Radio Station</p>
             </div>
 
-            <div className={`w-18 h-18 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
+            <div className={`w-20 h-20 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
               <img
                 src={appleChillImg || STATUS_CARD_MEDIA.albumCover}
                 alt="Apple Music Chill"
@@ -578,7 +578,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               <p className={`text-xs ${isLightMode ? 'text-stone-500' : 'text-neutral-400'}`}>Jeff Gothelf &amp; Josh Seiden</p>
             </div>
 
-            <div className={`w-18 h-18 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
+            <div className={`w-20 h-20 rounded-xl overflow-hidden shrink-0 ${isLightMode ? 'bg-stone-50' : 'bg-neutral-900'}`}>
               <img
                 src={STATUS_CARD_MEDIA.bookCover}
                 alt="Lean UX Book Cover"

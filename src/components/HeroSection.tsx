@@ -311,9 +311,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     )}
                   </AnimatePresence>
 
-                  <span className="relative w-5 h-5 rounded-full bg-emerald-500/15 flex items-center justify-center">
+                  <span className="relative w-5 h-5 rounded-full flex items-center justify-center">
                     <span
-                      className={`animate-ping [animation-duration:2.2s] absolute inline-flex w-3 h-3 rounded-full opacity-75 ${
+                      className={`animate-availability-ping absolute inline-flex w-3 h-3 rounded-full ${
                         isLightMode ? 'bg-emerald-500' : 'bg-emerald-400'
                       }`}
                     />
