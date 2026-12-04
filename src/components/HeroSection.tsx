@@ -52,7 +52,7 @@ const AUDIENCE_DESCRIPTIONS: Record<AudienceId, React.ReactNode> = {
   recruiters:
     "I bring 15+ years of experience designing and scaling digital products across early-stage startups and enterprise organizations. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. I enjoy owning the entire design process end-to-end and working closely with a team to turn early ideas into shipped solutions.",
   founders:
-    "I consider myself a design generalist who thrives on translating ambitious goals and early ideas into products that deliver meaningful value. From building a design foundation to owning design solutions end-to-end, I bring a broad skill set and a builder’s mindset to help take your vision to the next level. I’ve helped scale multiple startups with 1 exit (StackSocial).",
+    "I consider myself a design generalist who thrives on translating ambitious goals and early ideas into products that deliver meaningful value. From building a design system to owning design solutions end-to-end, I bring a broad skill set and a builder’s mindset to help take your vision to the next level. I’ve helped scale multiple startups with 1 exit (StackSocial).",
   'design-directors':
     "I believe great design is as much about the decisions behind the experience as the details on the screen. I care deeply about craft, but look beyond interfaces to understand the bigger picture. I enjoy connecting user insights, thoughtful interactions, and scalable design systems to create products that feel cohesive, intentional, and built to last.",
   'product-managers':

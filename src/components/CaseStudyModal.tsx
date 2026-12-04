@@ -27,21 +27,21 @@ const CASE_STUDY_GALLERY: Record<string, {
       {
         title: 'AI Media & Budget Copilot',
         caption: 'Automated VIN-to-campaign orchestration with predictive market pacing',
-        image: '/assets/images/driveauto-thumb.jpg'
+        image: '/assets/aistudio/driveauto-thumb_a6f619ff.jpg'
       },
       {
         title: 'Multi-Rooftop Telemetry Workspace',
         caption: 'Executive dealer group analytics unifying spend, inventory turn, and OEM compliance',
-        image: '/assets/images/driveauto-thumb.jpg'
+        image: '/assets/aistudio/driveauto-thumb_a6f619ff.jpg'
       }
     ],
     screenImages: [
-      '/assets/images/driveauto-thumb.jpg',
-      '/assets/images/driveauto-thumb.jpg',
-      '/assets/images/driveauto-thumb.jpg'
+      '/assets/aistudio/driveauto-thumb_a6f619ff.jpg',
+      '/assets/aistudio/driveauto-thumb_a6f619ff.jpg',
+      '/assets/aistudio/driveauto-thumb_a6f619ff.jpg'
     ],
-    systemSpecImage: '/assets/images/driveauto-thumb.jpg',
-    impactImage: '/assets/images/driveauto-thumb.jpg'
+    systemSpecImage: '/assets/aistudio/driveauto-thumb_a6f619ff.jpg',
+    impactImage: '/assets/aistudio/driveauto-thumb_a6f619ff.jpg'
   },
   'aura-spatial-os': {
     explorations: [
