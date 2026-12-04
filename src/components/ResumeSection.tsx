@@ -475,7 +475,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               </div>
 
               <h4
-                className={`text-base font-medium tracking-tight ${
+                className={`h-5 text-base font-medium tracking-tight ${
                   isLightMode ? 'text-[#111111]' : 'text-white'
                 }`}
               >
@@ -528,7 +528,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             className="flex items-center justify-between gap-4 py-6 group no-underline text-inherit"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="flex items-center gap-2">
+              <div className="h-5 flex items-center gap-2">
                 <Music className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`} />
                 <span className={`text-xs font-mono font-medium ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`}>
                   Current listening
@@ -562,7 +562,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
             className="flex items-center justify-between gap-4 pt-6 group no-underline text-inherit"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="flex items-center gap-2">
+              <div className="h-5 flex items-center gap-2">
                 <BookOpen className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`} />
                 <span className={`text-xs font-mono font-medium ${isLightMode ? 'text-indigo-600' : 'text-indigo-400'}`}>
                   Current reading
