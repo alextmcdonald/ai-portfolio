@@ -154,7 +154,7 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
         </p>
 
         <p>
-          Away from the screen, you&apos;ll likely find me outdoors exploring the Pacific Northwest, playing tennis or golf, cycling, running, or spending time with the people who matter most: family.
+          I&apos;m a Seattle native currently residing in Renton. Away from the screen, you&apos;ll likely find me outdoors exploring the PNW, playing tennis or golf, cycling, running, or spending time with the people who matter most: family.
         </p>
       </div>
 
