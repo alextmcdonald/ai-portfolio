@@ -152,7 +152,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
                   onMouseLeave={() => setHoveredId(null)}
                   onTouchStart={() => setHoveredId(item.id)}
                   aria-label={item.name}
-                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 hover:-translate-y-0.5 cursor-default ${
                     isLightMode
                       ? 'bg-white border-black/[0.08] hover:border-black/25'
                       : 'bg-[#141414] border-white/[0.10] hover:border-white/30'
