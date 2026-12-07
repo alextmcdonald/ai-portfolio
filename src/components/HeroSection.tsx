@@ -48,7 +48,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
 
 const AUDIENCE_DESCRIPTIONS: Record<AudienceId, React.ReactNode> = {
   everyone:
-    "I help startups build products from the ground up and large enterprises rethink complex platforms and workflows. My studies in sociology and background in business give me a deep understanding of human behavior and how to approach problems beyond the interface. I combine this perspective with product design and front-end development to shape not just how products look, but how they work.",
+    "I help startups build products from the ground up and large enterprises rethink complex platforms and workflows. My background in sociology and business shapes how I understand people and approach problems beyond the interface. I bring this perspective to product design and front-end development with a high level of craft and care.",
   recruiters:
     "I bring 15+ years of experience designing and scaling digital products across early-stage startups and enterprise organizations. I’m comfortable navigating ambiguity, taking ownership, and adapting to what a team needs. I enjoy owning the entire design process end-to-end and working closely with a team to turn early ideas into shipped solutions.",
   founders:
