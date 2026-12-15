@@ -14,13 +14,13 @@ import { sounds } from '../utils/audio';
 import appleChillImg from '../assets/images/applechill.jpg';
 
 const LATEST_STRAVA_ACTIVITY = {
-  title: 'Evening Weight Training',
+  title: 'Evening workout',
   type: 'Weight Training',
   date: 'Today',
   location: 'Seattle, WA',
-  time: '30m 44s',
-  avgHr: '97 bpm',
-  cal: '143 Cal',
+  time: '44m 53s',
+  volume: '32,165 lb',
+  sets: '21',
   imageUrl: '/assets/images/dumbbell.jpg',
   activityUrl: 'https://www.strava.com/athletes/127252273',
 };
@@ -493,18 +493,18 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                 </div>
                 <div>
                   <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Avg HR
+                    Volume
                   </span>
                   <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.avgHr}
+                    {LATEST_STRAVA_ACTIVITY.volume}
                   </span>
                 </div>
                 <div>
                   <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Cal
+                    Sets
                   </span>
                   <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.cal}
+                    {LATEST_STRAVA_ACTIVITY.sets}
                   </span>
                 </div>
               </div>
