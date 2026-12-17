@@ -14,14 +14,14 @@ import { sounds } from '../utils/audio';
 import appleChillImg from '../assets/images/applechill.jpg';
 
 const LATEST_STRAVA_ACTIVITY = {
-  title: 'Evening workout',
-  type: 'Weight Training',
+  title: 'Afternoon Ride',
+  type: 'Ride',
   date: 'Today',
   location: 'Seattle, WA',
-  time: '44m 53s',
-  volume: '32,165 lb',
-  sets: '21',
-  imageUrl: '/assets/images/dumbbell.jpg',
+  distance: '20.17 mi',
+  elevGain: '299 ft',
+  time: '1h 17m',
+  imageUrl: '/assets/images/strava_map.png?v=2',
   activityUrl: 'https://www.strava.com/athletes/127252273',
 };
 
@@ -485,26 +485,26 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
               <div className="flex items-center gap-5 text-xs">
                 <div>
                   <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Distance
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
+                    {LATEST_STRAVA_ACTIVITY.distance}
+                  </span>
+                </div>
+                <div>
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Elev Gain
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
+                    {LATEST_STRAVA_ACTIVITY.elevGain}
+                  </span>
+                </div>
+                <div>
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                     Time
                   </span>
                   <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.time}
-                  </span>
-                </div>
-                <div>
-                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Volume
-                  </span>
-                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.volume}
-                  </span>
-                </div>
-                <div>
-                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Sets
-                  </span>
-                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.sets}
                   </span>
                 </div>
               </div>

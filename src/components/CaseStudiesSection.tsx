@@ -17,6 +17,7 @@ interface MagnifierThumbnailProps {
   src?: string;
   videoUrl?: string;
   alt: string;
+  tags?: string[];
   isNDA?: boolean;
   isGridView: boolean;
   isLightMode: boolean;
@@ -27,6 +28,7 @@ const MagnifierThumbnail: React.FC<MagnifierThumbnailProps> = ({
   src,
   videoUrl,
   alt,
+  tags = [],
   isNDA = false,
   isGridView,
   isLightMode,
@@ -90,6 +92,32 @@ const MagnifierThumbnail: React.FC<MagnifierThumbnailProps> = ({
             isNDA ? '' : 'group-hover:scale-[1.018]'
           }`}
         />
+      )}
+
+      {/* Top-Left Tags Overlay */}
+      {tags.length > 0 && (
+        <div
+          className={`pointer-events-none absolute left-[22px] top-[22px] z-10 w-1/4 min-w-[116px] flex flex-wrap items-start content-start ${
+            isGridView ? 'gap-1' : 'sm:left-[26px] sm:top-[26px] gap-1 sm:gap-1.5'
+          }`}
+        >
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className={`inline-block rounded-full backdrop-blur-md font-mono font-medium leading-none tracking-[-0.01em] whitespace-nowrap transition-colors ${
+                isGridView
+                  ? 'px-2.5 py-1 text-[11px]'
+                  : 'px-2.5 py-1 text-[11px] sm:px-3 sm:py-1.5 sm:text-xs'
+              } ${
+                isLightMode
+                  ? 'bg-white/70 text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.08)]'
+                  : 'bg-black/55 text-white shadow-[0_2px_12px_rgba(0,0,0,0.35)]'
+              }`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
       )}
 
       {/* Optical Magnifier Loupe Cursor */}
@@ -289,6 +317,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                   src={study.heroImage}
                   videoUrl={study.videoUrl}
                   alt={study.title}
+                  tags={study.cardTags ?? study.tags}
                   isNDA={study.isNDA}
                   isGridView={isGridView}
                   isLightMode={isLightMode}
