@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, CheckCircle, ShieldCheck, Sparkles, SlidersHorizontal, BarChart3, Layers, ChevronLeft, ChevronRight, Lock, Eye, EyeOff, Mail, Send, ArrowLeft } from 'lucide-react';
+import { X, CheckCircle, ShieldCheck, Sparkles, SlidersHorizontal, BarChart3, Layers, ChevronLeft, ChevronRight, Lock, Eye, EyeOff, Mail, Send, ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
 import { CASE_STUDIES } from '../data/portfolioData';
 import { CaseStudy } from '../types';
 import { sounds } from '../utils/audio';
@@ -198,6 +198,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
     x: number;
     y: number;
   } | null>(null);
+  const [isIframeLoading, setIsIframeLoading] = useState(true);
+  const [showEmbedFallback, setShowEmbedFallback] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const tabsContainerRef = useRef<HTMLDivElement>(null);
   const isProgrammaticScroll = useRef(false);
@@ -224,13 +226,29 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
       setActiveTab('overview');
       setActiveScreenIndex(0);
       setHoveredNavTooltip(null);
+      setIsIframeLoading(Boolean(caseStudy.figmaUrl));
+      setShowEmbedFallback(false);
       if (scrollContainerRef.current) {
         scrollContainerRef.current.scrollTop = 0;
       }
     } else {
       setHoveredNavTooltip(null);
+      setIsIframeLoading(false);
+      setShowEmbedFallback(false);
     }
   }, [caseStudy?.id]);
+
+  // Show direct "Open in Figma" fallback if embed takes too long (e.g., older iPad WebKit)
+  React.useEffect(() => {
+    if (!caseStudy?.figmaUrl || !isIframeLoading) {
+      setShowEmbedFallback(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setShowEmbedFallback(true);
+    }, 5500);
+    return () => clearTimeout(timer);
+  }, [caseStudy?.id, caseStudy?.figmaUrl, isIframeLoading]);
 
   // Auto-scroll the active tab into view horizontally inside tab container only
   React.useEffect(() => {
@@ -514,7 +532,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   sounds.playTap();
                   onClose();
                 }}
-                className={`fixed inset-0 backdrop-blur-xl overscroll-none touch-none ${
+                className={`fixed inset-0 backdrop-blur-md overscroll-none touch-none ${
                   light ? 'bg-black/45' : 'bg-black/85'
                 }`}
               />
@@ -534,8 +552,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   border: 'none',
                   boxShadow: 'none',
                   touchAction: 'auto',
-                  contain: 'paint',
-                  isolation: 'isolate',
                 }}
               >
                 {/* Header matching ResumeModal */}
@@ -557,6 +573,26 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2">
+                    {/* Open in Figma Link */}
+                    {currentStudy.figmaUrl && !isLocked && (
+                      <a
+                        href={currentStudy.figmaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => sounds.playTap()}
+                        title="Open in Figma"
+                        aria-label={`Open ${currentStudy.title} in Figma`}
+                        className={`h-9 px-3 sm:px-3.5 rounded-full border flex items-center justify-center gap-1.5 text-xs font-medium transition-all duration-200 active:scale-95 whitespace-nowrap ${
+                          light
+                            ? 'bg-[#FAFAF9] border-black/15 hover:border-black/35 text-stone-700 hover:text-[#111111]'
+                            : 'bg-[#141414] border-white/15 hover:border-white/40 text-neutral-300 hover:text-white'
+                        }`}
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        <span className="hidden sm:inline">Open in Figma</span>
+                      </a>
+                    )}
+
                     {/* Previous Case Study */}
                     <button
                       onClick={handlePrevCaseStudy}
@@ -936,25 +972,66 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                     className={`relative flex-1 min-h-0 w-full overflow-hidden case-study-iframe-container rounded-b-[24px] sm:rounded-b-[32px] p-0 m-0 border-0 shadow-none ${
                       light ? 'bg-stone-100' : 'bg-[#191715]'
                     }`}
-                    style={{
-                      WebkitOverflowScrolling: 'touch',
-                      touchAction: 'auto',
-                      contain: 'paint',
-                      isolation: 'isolate',
-                    }}
                   >
+                    {isIframeLoading && (
+                      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6 text-center pointer-events-none">
+                        <Loader2
+                          className={`w-7 h-7 animate-spin ${
+                            light ? 'text-stone-400' : 'text-stone-500'
+                          }`}
+                        />
+                        <span
+                          className={`text-xs font-mono tracking-wider uppercase ${
+                            light ? 'text-stone-500' : 'text-stone-400'
+                          }`}
+                        >
+                          Loading case study...
+                        </span>
+                        {showEmbedFallback && (
+                          <div className="pointer-events-auto mt-2 flex flex-col items-center gap-2.5">
+                            <p
+                              className={`text-xs sm:text-sm max-w-sm ${
+                                light ? 'text-stone-600' : 'text-neutral-300'
+                              }`}
+                            >
+                              Taking a while to load? Older iPads and browsers sometimes block embedded Figma prototypes.
+                            </p>
+                            <a
+                              href={currentStudy.figmaUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => sounds.playTap()}
+                              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                                light
+                                  ? 'bg-[#111111] hover:bg-black/85 text-white'
+                                  : 'bg-white hover:bg-neutral-200 text-[#111111]'
+                              }`}
+                            >
+                              <span>Open directly in Figma</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     <iframe
                       key={currentStudy.id}
                       src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(currentStudy.figmaUrl)}`}
                       title={`${currentStudy.title} Prototype`}
                       allowFullScreen
                       allow="fullscreen; clipboard-read; clipboard-write"
-                      className="w-full h-full min-h-full border-0 outline-none shadow-none rounded-b-[24px] sm:rounded-b-[32px]"
+                      onLoad={() => {
+                        setIsIframeLoading(false);
+                        setShowEmbedFallback(false);
+                      }}
+                      className={`relative z-0 w-full h-full min-h-full border-0 outline-none shadow-none rounded-b-[24px] sm:rounded-b-[32px] transition-opacity duration-300 ${
+                        isIframeLoading ? 'opacity-0' : 'opacity-100'
+                      }`}
                       style={{
                         border: 'none',
                         outline: 'none',
                         boxShadow: 'none',
-                        touchAction: 'auto',
                       }}
                     />
                   </div>

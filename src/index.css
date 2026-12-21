@@ -111,22 +111,14 @@ html.dark-mode ::-webkit-scrollbar-thumb:hover {
   animation: availabilityPing 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* GPU hardware clipping for modal window, embedded iframe, and scroll container */
+/* Clipping for modal window, embedded iframe, and scroll container (avoid mask-image/clip-path/contain:paint around cross-origin iframes for iPadOS WebKit compatibility) */
 .case-study-modal-window {
   border-radius: 24px !important;
   overflow: hidden !important;
-  contain: paint !important;
-  isolation: isolate !important;
-  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
-  mask-image: radial-gradient(white, black) !important;
-  clip-path: inset(0 round 24px) !important;
-  -webkit-clip-path: inset(0 round 24px) !important;
 }
 @media (min-width: 640px) {
   .case-study-modal-window {
     border-radius: 28px !important;
-    clip-path: inset(0 round 28px) !important;
-    -webkit-clip-path: inset(0 round 28px) !important;
   }
 }
 
@@ -134,19 +126,11 @@ html.dark-mode ::-webkit-scrollbar-thumb:hover {
   border-bottom-left-radius: 24px !important;
   border-bottom-right-radius: 24px !important;
   overflow: hidden !important;
-  contain: paint !important;
-  isolation: isolate !important;
-  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
-  mask-image: radial-gradient(white, black) !important;
-  clip-path: inset(0 round 0 0 24px 24px) !important;
-  -webkit-clip-path: inset(0 round 0 0 24px 24px) !important;
 }
 @media (min-width: 640px) {
   .case-study-iframe-container {
     border-bottom-left-radius: 28px !important;
     border-bottom-right-radius: 28px !important;
-    clip-path: inset(0 round 0 0 28px 28px) !important;
-    -webkit-clip-path: inset(0 round 0 0 28px 28px) !important;
   }
 }
 
@@ -154,7 +138,6 @@ html.dark-mode ::-webkit-scrollbar-thumb:hover {
   border-bottom-left-radius: 24px !important;
   border-bottom-right-radius: 24px !important;
   overflow: hidden !important;
-  contain: paint !important;
 }
 @media (min-width: 640px) {
   .case-study-iframe-container iframe {
