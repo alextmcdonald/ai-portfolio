@@ -14,14 +14,14 @@ import { sounds } from '../utils/audio';
 import appleChillImg from '../assets/images/applechill.jpg';
 
 const LATEST_STRAVA_ACTIVITY = {
-  title: 'Afternoon Ride',
-  type: 'Ride',
+  title: 'Zwift - The Hogsback',
+  type: 'Virtual Ride',
   date: 'Today',
-  location: 'Seattle, WA',
-  distance: '20.17 mi',
-  elevGain: '299 ft',
-  time: '1h 17m',
-  imageUrl: '/assets/images/strava_map.png?v=2',
+  location: 'Zwift',
+  distance: '9.62 mi',
+  time: '36:25',
+  elevGain: '1,007 ft',
+  imageUrl: '/assets/images/strava_map.png?v=3',
   activityUrl: 'https://www.strava.com/athletes/127252273',
 };
 
@@ -493,18 +493,18 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({
                 </div>
                 <div>
                   <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
-                    Elev Gain
-                  </span>
-                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
-                    {LATEST_STRAVA_ACTIVITY.elevGain}
-                  </span>
-                </div>
-                <div>
-                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
                     Time
                   </span>
                   <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
                     {LATEST_STRAVA_ACTIVITY.time}
+                  </span>
+                </div>
+                <div>
+                  <span className={`block text-[11px] ${isLightMode ? 'text-stone-400' : 'text-neutral-500'}`}>
+                    Elev Gain
+                  </span>
+                  <span className={`font-mono tabular-nums ${isLightMode ? 'text-stone-700' : 'text-neutral-300'}`}>
+                    {LATEST_STRAVA_ACTIVITY.elevGain}
                   </span>
                 </div>
               </div>
