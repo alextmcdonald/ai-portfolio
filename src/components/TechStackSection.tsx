@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   siHtml5,
   siJavascript,
@@ -34,6 +33,11 @@ interface TechStackSectionProps {
   isLightMode?: boolean;
 }
 
+const canHoverDevice = () => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+};
+
 interface ClampedTechTooltipProps {
   name: string;
   isLightMode: boolean;
@@ -63,73 +67,54 @@ const ClampedTechTooltip: React.FC<ClampedTechTooltipProps> = ({ name, isLightMo
     };
 
     updatePosition();
-
     window.addEventListener('resize', updatePosition);
     window.addEventListener('orientationchange', updatePosition);
-
-    let observer: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== 'undefined' && contentRef.current) {
-      observer = new ResizeObserver(updatePosition);
-      observer.observe(contentRef.current);
-    }
-
     return () => {
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('orientationchange', updatePosition);
-      observer?.disconnect();
     };
   }, []);
 
   return (
-    <motion.div
+    <div
       ref={contentRef}
-      initial={{ opacity: 0, y: 4, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, scale: 0.94 }}
-      transition={{ duration: 0.14 }}
-      style={{
-        left: leftPx !== null ? `${leftPx}px` : '50%',
-        transformOrigin: 'bottom center',
-        width: 'max-content'
-      }}
+      role="tooltip"
+      style={
+        leftPx !== null
+          ? { left: `${leftPx}px`, width: 'max-content' }
+          : { left: '50%', transform: 'translateX(-50%)', width: 'max-content' }
+      }
       className={`absolute bottom-full mb-2 z-50 pointer-events-none px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
-        leftPx === null ? '-translate-x-1/2' : ''
-      } ${
         isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
       }`}
     >
       {name}
-    </motion.div>
+    </div>
   );
 };
 
 export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode = true }) => {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const techIconsRef = useRef<HTMLDivElement>(null);
-  const openedByRef = useRef<'hover' | 'tap' | 'focus' | null>(null);
-  const lastPointerTypeRef = useRef<string>('mouse');
-  const lastTouchTimeRef = useRef<number>(0);
+  const focusOpenedRef = useRef<boolean>(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
-
-  const showTooltip = (id: string, source: 'hover' | 'tap' | 'focus') => {
-    openedByRef.current = source;
-    setHoveredId(id);
-  };
 
   useEffect(() => {
-    if (!hoveredId) return;
-    const handleOutsidePointerDown = (e: PointerEvent) => {
-      if (techIconsRef.current && !techIconsRef.current.contains(e.target as Node)) {
-        openedByRef.current = null;
-        setHoveredId(null);
+    if (!activeId) return;
+    const handleOutside = (e: Event) => {
+      const target = e.target as Node | null;
+      if (techIconsRef.current && target && !techIconsRef.current.contains(target)) {
+        focusOpenedRef.current = false;
+        setActiveId(null);
       }
     };
-    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('touchstart', handleOutside, { passive: true });
     return () => {
-      document.removeEventListener('pointerdown', handleOutsidePointerDown);
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
     };
-  }, [hoveredId]);
+  }, [activeId]);
 
   const TECH_ITEMS: TechItem[] = [
     {
@@ -202,102 +187,71 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div ref={techIconsRef} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {TECH_ITEMS.map((item) => {
-            const isHovered = hoveredId === item.id;
+            const isActive = activeId === item.id;
             return (
-              <div key={item.id} className={`relative ${isHovered ? 'z-50' : ''}`}>
-                <AnimatePresence>
-                  {isHovered && <ClampedTechTooltip key={item.id} name={item.name} isLightMode={isLightMode} />}
-                </AnimatePresence>
+              <div key={item.id} className={`relative ${isActive ? 'z-50' : ''}`}>
+                {isActive && <ClampedTechTooltip name={item.name} isLightMode={isLightMode} />}
 
                 <button
                   type="button"
                   onTouchStart={(e) => {
-                    lastPointerTypeRef.current = 'touch';
-                    lastTouchTimeRef.current = Date.now();
                     const touch = e.touches[0];
                     if (touch) {
                       touchStartRef.current = { x: touch.clientX, y: touch.clientY };
                     }
                   }}
                   onTouchEnd={(e) => {
-                    lastPointerTypeRef.current = 'touch';
-                    lastTouchTimeRef.current = Date.now();
                     const touch = e.changedTouches[0];
                     const start = touchStartRef.current;
                     touchStartRef.current = null;
                     if (touch && start && Math.hypot(touch.clientX - start.x, touch.clientY - start.y) < 12) {
-                      showTooltip(item.id, 'tap');
+                      focusOpenedRef.current = false;
+                      setActiveId(item.id);
                     }
                   }}
                   onTouchCancel={() => {
                     touchStartRef.current = null;
                   }}
-                  onPointerDown={(e) => {
-                    lastPointerTypeRef.current = e.pointerType;
-                    if (e.pointerType !== 'mouse') {
-                      lastTouchTimeRef.current = Date.now();
-                      pointerStartRef.current = { x: e.clientX, y: e.clientY };
-                    }
-                  }}
-                  onPointerUp={(e) => {
-                    lastPointerTypeRef.current = e.pointerType;
-                    if (e.pointerType !== 'mouse') {
-                      lastTouchTimeRef.current = Date.now();
-                      const start = pointerStartRef.current;
-                      pointerStartRef.current = null;
-                      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 12) {
-                        showTooltip(item.id, 'tap');
-                      }
-                    }
-                  }}
-                  onPointerCancel={() => {
-                    pointerStartRef.current = null;
-                  }}
                   onClick={() => {
-                    if (lastPointerTypeRef.current === 'mouse' && Date.now() - lastTouchTimeRef.current > 600) {
-                      showTooltip(item.id, 'hover');
-                    } else {
-                      showTooltip(item.id, 'tap');
+                    focusOpenedRef.current = false;
+                    setActiveId(item.id);
+                  }}
+                  onMouseEnter={() => {
+                    if (canHoverDevice()) {
+                      focusOpenedRef.current = false;
+                      setActiveId(item.id);
                     }
                   }}
-                  onPointerEnter={(e) => {
-                    lastPointerTypeRef.current = e.pointerType;
-                    if (e.pointerType === 'mouse' && Date.now() - lastTouchTimeRef.current > 600) {
-                      showTooltip(item.id, 'hover');
-                    }
-                  }}
-                  onPointerLeave={(e) => {
-                    if (e.pointerType === 'mouse' && openedByRef.current === 'hover') {
-                      openedByRef.current = null;
-                      setHoveredId(null);
+                  onMouseLeave={() => {
+                    if (canHoverDevice()) {
+                      focusOpenedRef.current = false;
+                      setActiveId(null);
                     }
                   }}
                   onFocus={(e) => {
-                    if (e.currentTarget.matches(':focus-visible')) showTooltip(item.id, 'focus');
+                    if (e.currentTarget.matches(':focus-visible')) {
+                      focusOpenedRef.current = true;
+                      setActiveId(item.id);
+                    }
                   }}
                   onBlur={() => {
-                    if (openedByRef.current === 'focus') {
-                      setHoveredId((prev) => (prev === item.id ? null : prev));
+                    if (focusOpenedRef.current) {
+                      focusOpenedRef.current = false;
+                      setActiveId((prev) => (prev === item.id ? null : prev));
                     }
                   }}
                   aria-label={item.name}
-                  className={`group w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 sm:hover:-translate-y-0.5 cursor-default touch-manipulation select-none ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 sm:hover:-translate-y-0.5 cursor-default touch-manipulation select-none ${
                     isLightMode
-                      ? isHovered
+                      ? isActive
                         ? 'bg-white border-black/25'
                         : 'bg-white border-black/[0.08] sm:hover:border-black/25'
-                      : isHovered
+                      : isActive
                         ? 'bg-[#141414] border-white/30'
                         : 'bg-[#141414] border-white/[0.10] sm:hover:border-white/30'
                   }`}
                 >
-                  <span
-                    className={`pointer-events-none inline-flex items-center justify-center transition-all duration-150 ${
-                      isHovered
-                        ? 'grayscale-0 opacity-100'
-                        : 'grayscale-[75%] opacity-85 sm:group-hover:grayscale-0 sm:group-hover:opacity-100'
-                    }`}
-                  >
+                  <span className="pointer-events-none inline-flex items-center justify-center">
                     {item.customIcon ? (
                       item.customIcon
                     ) : (
