@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   siHtml5,
@@ -34,21 +34,89 @@ interface TechStackSectionProps {
   isLightMode?: boolean;
 }
 
+interface ClampedTechTooltipProps {
+  name: string;
+  isLightMode: boolean;
+}
+
+const ClampedTechTooltip: React.FC<ClampedTechTooltipProps> = ({ name, isLightMode }) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [leftPx, setLeftPx] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const updatePosition = () => {
+      const wrapper = wrapperRef.current;
+      const content = contentRef.current;
+      const anchor = wrapper?.parentElement;
+      if (!wrapper || !content || !anchor) return;
+
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const pad = 12;
+      const anchorRect = anchor.getBoundingClientRect();
+      const tooltipWidth = content.offsetWidth;
+
+      let desiredViewportLeft = anchorRect.left + anchorRect.width / 2 - tooltipWidth / 2;
+      const maxLeft = viewportWidth - pad - tooltipWidth;
+      if (desiredViewportLeft > maxLeft) desiredViewportLeft = maxLeft;
+      if (desiredViewportLeft < pad) desiredViewportLeft = pad;
+
+      setLeftPx(Math.round(desiredViewportLeft - anchorRect.left));
+    };
+
+    updatePosition();
+
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('orientationchange', updatePosition);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined' && contentRef.current) {
+      observer = new ResizeObserver(updatePosition);
+      observer.observe(contentRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('orientationchange', updatePosition);
+      observer?.disconnect();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="absolute bottom-full mb-2 z-50 pointer-events-none"
+      style={{
+        left: leftPx !== null ? `${leftPx}px` : '50%',
+        width: 'max-content',
+        visibility: leftPx !== null ? 'visible' : 'hidden'
+      }}
+    >
+      <motion.div
+        ref={contentRef}
+        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+        transition={{ duration: 0.14 }}
+        style={{ transformOrigin: 'bottom center' }}
+        className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
+          isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
+        }`}
+      >
+        {name}
+      </motion.div>
+    </div>
+  );
+};
+
 export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode = true }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [tooltipAlign, setTooltipAlign] = useState<'left' | 'center' | 'right'>('center');
   const techIconsRef = useRef<HTMLDivElement>(null);
+  const openedByRef = useRef<'hover' | 'tap' | 'focus' | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
-  const showTooltipFor = (id: string, el: HTMLElement) => {
-    const rect = el.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    if (centerX < 92) {
-      setTooltipAlign('left');
-    } else if (window.innerWidth - centerX < 92) {
-      setTooltipAlign('right');
-    } else {
-      setTooltipAlign('center');
-    }
+  const showTooltip = (id: string, source: 'hover' | 'tap' | 'focus') => {
+    openedByRef.current = source;
     setHoveredId(id);
   };
 
@@ -56,6 +124,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
     if (!hoveredId) return;
     const handleOutsidePointerDown = (e: PointerEvent) => {
       if (techIconsRef.current && !techIconsRef.current.contains(e.target as Node)) {
+        openedByRef.current = null;
         setHoveredId(null);
       }
     };
@@ -137,59 +206,66 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
         <div ref={techIconsRef} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {TECH_ITEMS.map((item) => {
             const isHovered = hoveredId === item.id;
-            const alignClass =
-              tooltipAlign === 'left'
-                ? 'left-0'
-                : tooltipAlign === 'right'
-                  ? 'right-0'
-                  : 'left-1/2 -translate-x-1/2';
             return (
-              <div key={item.id} className="relative">
+              <div key={item.id} className={`relative ${isHovered ? 'z-50' : ''}`}>
                 <AnimatePresence>
-                  {isHovered && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 4, scale: 0.94 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                      transition={{ duration: 0.14 }}
-                      className={`absolute bottom-full ${alignClass} mb-2 z-50 pointer-events-none`}
-                    >
-                      <div
-                        className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
-                          isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
-                        }`}
-                      >
-                        {item.name}
-                      </div>
-                    </motion.div>
-                  )}
+                  {isHovered && <ClampedTechTooltip name={item.name} isLightMode={isLightMode} />}
                 </AnimatePresence>
 
                 <button
                   type="button"
-                  onClick={(e) => showTooltipFor(item.id, e.currentTarget)}
+                  onPointerDown={(e) => {
+                    if (e.pointerType !== 'mouse') {
+                      touchStartRef.current = { x: e.clientX, y: e.clientY };
+                    }
+                  }}
+                  onPointerUp={(e) => {
+                    if (e.pointerType !== 'mouse' && touchStartRef.current) {
+                      const dx = e.clientX - touchStartRef.current.x;
+                      const dy = e.clientY - touchStartRef.current.y;
+                      touchStartRef.current = null;
+                      if (Math.hypot(dx, dy) < 10) {
+                        showTooltip(item.id, 'tap');
+                      }
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    touchStartRef.current = null;
+                  }}
+                  onClick={() => showTooltip(item.id, 'tap')}
                   onPointerEnter={(e) => {
-                    if (e.pointerType === 'mouse') showTooltipFor(item.id, e.currentTarget);
+                    if (e.pointerType === 'mouse') showTooltip(item.id, 'hover');
                   }}
                   onPointerLeave={(e) => {
-                    if (e.pointerType === 'mouse') setHoveredId(null);
+                    if (e.pointerType === 'mouse') {
+                      openedByRef.current = null;
+                      setHoveredId(null);
+                    }
                   }}
                   onFocus={(e) => {
-                    if (e.currentTarget.matches(':focus-visible')) showTooltipFor(item.id, e.currentTarget);
+                    if (e.currentTarget.matches(':focus-visible')) showTooltip(item.id, 'focus');
                   }}
-                  onBlur={() => setHoveredId((prev) => (prev === item.id ? null : prev))}
+                  onBlur={() => {
+                    if (openedByRef.current === 'focus') {
+                      setHoveredId((prev) => (prev === item.id ? null : prev));
+                    }
+                  }}
                   aria-label={item.name}
-                  className={`group w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 hover:-translate-y-0.5 cursor-default ${
+                  className={`group w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 sm:hover:-translate-y-0.5 cursor-default touch-manipulation select-none ${
                     isLightMode
-                      ? 'bg-white border-black/[0.08] hover:border-black/25'
-                      : 'bg-[#141414] border-white/[0.10] hover:border-white/30'
+                      ? isHovered
+                        ? 'bg-white border-black/25'
+                        : 'bg-white border-black/[0.08] sm:hover:border-black/25'
+                      : isHovered
+                        ? 'bg-[#141414] border-white/30'
+                        : 'bg-[#141414] border-white/[0.10] sm:hover:border-white/30'
                   }`}
                 >
                   <span
-                    className={`inline-flex items-center justify-center transition-all duration-150 ${
+                    className={`pointer-events-none inline-flex items-center justify-center transition-all duration-150 ${
                       isHovered
                         ? 'grayscale-0 opacity-100'
-                        : 'grayscale-[75%] opacity-85 group-hover:grayscale-0 group-hover:opacity-100'
+                        : 'grayscale-[75%] opacity-85 sm:group-hover:grayscale-0 sm:group-hover:opacity-100'
                     }`}
                   >
                     {item.customIcon ? (

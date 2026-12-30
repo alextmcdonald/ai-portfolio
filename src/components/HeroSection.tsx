@@ -80,39 +80,65 @@ interface ClampedTooltipProps {
 }
 
 const ClampedTooltip: React.FC<ClampedTooltipProps> = ({ children, isLightMode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shiftX, setShiftX] = useState(0);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [leftPx, setLeftPx] = useState<number | null>(null);
 
   useLayoutEffect(() => {
-    const el = ref.current;
-    const parent = el?.parentElement?.parentElement;
-    if (!el || !parent) return;
-    const pad = 12;
-    const parentRect = parent.getBoundingClientRect();
-    const center = parentRect.left + parentRect.width / 2;
-    const halfWidth = el.offsetWidth / 2;
-    const left = center - halfWidth;
-    const right = center + halfWidth;
-    let delta = 0;
-    if (right > window.innerWidth - pad) {
-      delta = window.innerWidth - pad - right;
-    } else if (left < pad) {
-      delta = pad - left;
+    const updatePosition = () => {
+      const wrapper = wrapperRef.current;
+      const content = contentRef.current;
+      const anchor = wrapper?.parentElement;
+      if (!wrapper || !content || !anchor) return;
+
+      const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+      const pad = 12;
+      const anchorRect = anchor.getBoundingClientRect();
+      const tooltipWidth = content.offsetWidth;
+
+      let desiredViewportLeft = anchorRect.left + anchorRect.width / 2 - tooltipWidth / 2;
+      const maxLeft = viewportWidth - pad - tooltipWidth;
+      if (desiredViewportLeft > maxLeft) desiredViewportLeft = maxLeft;
+      if (desiredViewportLeft < pad) desiredViewportLeft = pad;
+
+      setLeftPx(Math.round(desiredViewportLeft - anchorRect.left));
+    };
+
+    updatePosition();
+
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('orientationchange', updatePosition);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined' && contentRef.current) {
+      observer = new ResizeObserver(updatePosition);
+      observer.observe(contentRef.current);
     }
-    setShiftX(delta);
+
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('orientationchange', updatePosition);
+      observer?.disconnect();
+    };
   }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 4, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, scale: 0.94 }}
-      transition={{ duration: 0.15 }}
-      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-max z-50 pointer-events-none"
-      style={shiftX !== 0 ? { marginLeft: `${shiftX}px` } : undefined}
+    <div
+      ref={wrapperRef}
+      className="absolute bottom-full mb-2.5 z-50 pointer-events-none"
+      style={{
+        left: leftPx !== null ? `${leftPx}px` : '50%',
+        width: 'max-content',
+        visibility: leftPx !== null ? 'visible' : 'hidden'
+      }}
     >
-      <div
-        ref={ref}
+      <motion.div
+        ref={contentRef}
+        initial={{ opacity: 0, y: 4, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 4, scale: 0.94 }}
+        transition={{ duration: 0.15 }}
+        style={{ transformOrigin: 'bottom center' }}
         className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
           isLightMode
             ? 'bg-[#111111] text-white'
@@ -120,8 +146,8 @@ const ClampedTooltip: React.FC<ClampedTooltipProps> = ({ children, isLightMode }
         }`}
       >
         {children}
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
