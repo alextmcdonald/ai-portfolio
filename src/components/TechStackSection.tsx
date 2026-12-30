@@ -40,16 +40,14 @@ interface ClampedTechTooltipProps {
 }
 
 const ClampedTechTooltip: React.FC<ClampedTechTooltipProps> = ({ name, isLightMode }) => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [leftPx, setLeftPx] = useState<number | null>(null);
 
   useLayoutEffect(() => {
     const updatePosition = () => {
-      const wrapper = wrapperRef.current;
       const content = contentRef.current;
-      const anchor = wrapper?.parentElement;
-      if (!wrapper || !content || !anchor) return;
+      const anchor = content?.parentElement;
+      if (!content || !anchor) return;
 
       const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
       const pad = 12;
@@ -83,29 +81,25 @@ const ClampedTechTooltip: React.FC<ClampedTechTooltipProps> = ({ name, isLightMo
   }, []);
 
   return (
-    <div
-      ref={wrapperRef}
-      className="absolute bottom-full mb-2 z-50 pointer-events-none"
+    <motion.div
+      ref={contentRef}
+      initial={{ opacity: 0, y: 4, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 4, scale: 0.94 }}
+      transition={{ duration: 0.14 }}
       style={{
         left: leftPx !== null ? `${leftPx}px` : '50%',
-        width: 'max-content',
-        visibility: leftPx !== null ? 'visible' : 'hidden'
+        transformOrigin: 'bottom center',
+        width: 'max-content'
       }}
+      className={`absolute bottom-full mb-2 z-50 pointer-events-none px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
+        leftPx === null ? '-translate-x-1/2' : ''
+      } ${
+        isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
+      }`}
     >
-      <motion.div
-        ref={contentRef}
-        initial={{ opacity: 0, y: 4, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 4, scale: 0.94 }}
-        transition={{ duration: 0.14 }}
-        style={{ transformOrigin: 'bottom center' }}
-        className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
-          isLightMode ? 'bg-[#111111] text-white' : 'bg-neutral-800 text-white border border-white/10'
-        }`}
-      >
-        {name}
-      </motion.div>
-    </div>
+      {name}
+    </motion.div>
   );
 };
 
@@ -113,7 +107,10 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const techIconsRef = useRef<HTMLDivElement>(null);
   const openedByRef = useRef<'hover' | 'tap' | 'focus' | null>(null);
+  const lastPointerTypeRef = useRef<string>('mouse');
+  const lastTouchTimeRef = useRef<number>(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const showTooltip = (id: string, source: 'hover' | 'tap' | 'focus') => {
     openedByRef.current = source;
@@ -209,35 +206,68 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
             return (
               <div key={item.id} className={`relative ${isHovered ? 'z-50' : ''}`}>
                 <AnimatePresence>
-                  {isHovered && <ClampedTechTooltip name={item.name} isLightMode={isLightMode} />}
+                  {isHovered && <ClampedTechTooltip key={item.id} name={item.name} isLightMode={isLightMode} />}
                 </AnimatePresence>
 
                 <button
                   type="button"
+                  onTouchStart={(e) => {
+                    lastPointerTypeRef.current = 'touch';
+                    lastTouchTimeRef.current = Date.now();
+                    const touch = e.touches[0];
+                    if (touch) {
+                      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+                    }
+                  }}
+                  onTouchEnd={(e) => {
+                    lastPointerTypeRef.current = 'touch';
+                    lastTouchTimeRef.current = Date.now();
+                    const touch = e.changedTouches[0];
+                    const start = touchStartRef.current;
+                    touchStartRef.current = null;
+                    if (touch && start && Math.hypot(touch.clientX - start.x, touch.clientY - start.y) < 12) {
+                      showTooltip(item.id, 'tap');
+                    }
+                  }}
+                  onTouchCancel={() => {
+                    touchStartRef.current = null;
+                  }}
                   onPointerDown={(e) => {
+                    lastPointerTypeRef.current = e.pointerType;
                     if (e.pointerType !== 'mouse') {
-                      touchStartRef.current = { x: e.clientX, y: e.clientY };
+                      lastTouchTimeRef.current = Date.now();
+                      pointerStartRef.current = { x: e.clientX, y: e.clientY };
                     }
                   }}
                   onPointerUp={(e) => {
-                    if (e.pointerType !== 'mouse' && touchStartRef.current) {
-                      const dx = e.clientX - touchStartRef.current.x;
-                      const dy = e.clientY - touchStartRef.current.y;
-                      touchStartRef.current = null;
-                      if (Math.hypot(dx, dy) < 10) {
+                    lastPointerTypeRef.current = e.pointerType;
+                    if (e.pointerType !== 'mouse') {
+                      lastTouchTimeRef.current = Date.now();
+                      const start = pointerStartRef.current;
+                      pointerStartRef.current = null;
+                      if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 12) {
                         showTooltip(item.id, 'tap');
                       }
                     }
                   }}
                   onPointerCancel={() => {
-                    touchStartRef.current = null;
+                    pointerStartRef.current = null;
                   }}
-                  onClick={() => showTooltip(item.id, 'tap')}
+                  onClick={() => {
+                    if (lastPointerTypeRef.current === 'mouse' && Date.now() - lastTouchTimeRef.current > 600) {
+                      showTooltip(item.id, 'hover');
+                    } else {
+                      showTooltip(item.id, 'tap');
+                    }
+                  }}
                   onPointerEnter={(e) => {
-                    if (e.pointerType === 'mouse') showTooltip(item.id, 'hover');
+                    lastPointerTypeRef.current = e.pointerType;
+                    if (e.pointerType === 'mouse' && Date.now() - lastTouchTimeRef.current > 600) {
+                      showTooltip(item.id, 'hover');
+                    }
                   }}
                   onPointerLeave={(e) => {
-                    if (e.pointerType === 'mouse') {
+                    if (e.pointerType === 'mouse' && openedByRef.current === 'hover') {
                       openedByRef.current = null;
                       setHoveredId(null);
                     }
