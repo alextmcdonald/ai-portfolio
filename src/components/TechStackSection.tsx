@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   siHtml5,
@@ -36,18 +36,32 @@ interface TechStackSectionProps {
 
 export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode = true }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [tooltipAlign, setTooltipAlign] = useState<'left' | 'center' | 'right'>('center');
+  const techIconsRef = useRef<HTMLDivElement>(null);
+
+  const showTooltipFor = (id: string, el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    if (centerX < 92) {
+      setTooltipAlign('left');
+    } else if (window.innerWidth - centerX < 92) {
+      setTooltipAlign('right');
+    } else {
+      setTooltipAlign('center');
+    }
+    setHoveredId(id);
+  };
 
   useEffect(() => {
     if (!hoveredId) return;
-    const handleDismiss = () => setHoveredId(null);
-    const timer = setTimeout(() => {
-      window.addEventListener('touchstart', handleDismiss, { once: true });
-      window.addEventListener('click', handleDismiss, { once: true });
-    }, 60);
+    const handleOutsidePointerDown = (e: PointerEvent) => {
+      if (techIconsRef.current && !techIconsRef.current.contains(e.target as Node)) {
+        setHoveredId(null);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener('touchstart', handleDismiss);
-      window.removeEventListener('click', handleDismiss);
+      document.removeEventListener('pointerdown', handleOutsidePointerDown);
     };
   }, [hoveredId]);
 
@@ -120,9 +134,15 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
   return (
     <div className={`py-8 border-y ${isLightMode ? 'border-black/[0.06]' : 'border-white/[0.08]'}`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div ref={techIconsRef} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {TECH_ITEMS.map((item) => {
             const isHovered = hoveredId === item.id;
+            const alignClass =
+              tooltipAlign === 'left'
+                ? 'left-0'
+                : tooltipAlign === 'right'
+                  ? 'right-0'
+                  : 'left-1/2 -translate-x-1/2';
             return (
               <div key={item.id} className="relative">
                 <AnimatePresence>
@@ -132,7 +152,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.94 }}
                       transition={{ duration: 0.14 }}
-                      className="hidden sm:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none"
+                      className={`absolute bottom-full ${alignClass} mb-2 z-50 pointer-events-none`}
                     >
                       <div
                         className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shadow-md ${
@@ -147,10 +167,17 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({ isLightMode 
 
                 <button
                   type="button"
-                  onClick={() => setHoveredId(item.id)}
-                  onMouseEnter={() => setHoveredId(item.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onTouchStart={() => setHoveredId(item.id)}
+                  onClick={(e) => showTooltipFor(item.id, e.currentTarget)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') showTooltipFor(item.id, e.currentTarget);
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setHoveredId(null);
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(':focus-visible')) showTooltipFor(item.id, e.currentTarget);
+                  }}
+                  onBlur={() => setHoveredId((prev) => (prev === item.id ? null : prev))}
                   aria-label={item.name}
                   className={`group w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-150 hover:-translate-y-0.5 cursor-default ${
                     isLightMode

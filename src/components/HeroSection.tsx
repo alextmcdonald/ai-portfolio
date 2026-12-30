@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Plus, Zap } from 'lucide-react';
 import { DESIGNER_INFO } from '../data/portfolioData';
@@ -74,6 +74,57 @@ function shuffleWords(words: string[], previousLastWord?: string): string[] {
   return shuffled;
 }
 
+interface ClampedTooltipProps {
+  children: React.ReactNode;
+  isLightMode: boolean;
+}
+
+const ClampedTooltip: React.FC<ClampedTooltipProps> = ({ children, isLightMode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shiftX, setShiftX] = useState(0);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const parent = el?.parentElement?.parentElement;
+    if (!el || !parent) return;
+    const pad = 12;
+    const parentRect = parent.getBoundingClientRect();
+    const center = parentRect.left + parentRect.width / 2;
+    const halfWidth = el.offsetWidth / 2;
+    const left = center - halfWidth;
+    const right = center + halfWidth;
+    let delta = 0;
+    if (right > window.innerWidth - pad) {
+      delta = window.innerWidth - pad - right;
+    } else if (left < pad) {
+      delta = pad - left;
+    }
+    setShiftX(delta);
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 4, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 4, scale: 0.94 }}
+      transition={{ duration: 0.15 }}
+      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-max z-50 pointer-events-none"
+      style={shiftX !== 0 ? { marginLeft: `${shiftX}px` } : undefined}
+    >
+      <div
+        ref={ref}
+        className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
+          isLightMode
+            ? 'bg-[#111111] text-white'
+            : 'bg-neutral-800 text-white border border-white/10'
+        }`}
+      >
+        {children}
+      </div>
+    </motion.div>
+  );
+};
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onScrollToSection,
   onOpenResume,
@@ -84,9 +135,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [heroEmojiIndex, setHeroEmojiIndex] = useState(0);
   const [activeAudience, setActiveAudience] = useState<AudienceId>('everyone');
   const [avatarRotation, setAvatarRotation] = useState(0);
-  const [isStatusHovered, setIsStatusHovered] = useState(false);
-  const [isLocationHovered, setIsLocationHovered] = useState(false);
-  const [isEnergyHovered, setIsEnergyHovered] = useState(false);
+  const [activeStatusTooltip, setActiveStatusTooltip] = useState<'status' | 'location' | 'energy' | null>(null);
+  const statusIconsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!activeStatusTooltip) return;
+    const handleOutsidePointerDown = (e: PointerEvent) => {
+      if (statusIconsRef.current && !statusIconsRef.current.contains(e.target as Node)) {
+        setActiveStatusTooltip(null);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePointerDown);
+    };
+  }, [activeStatusTooltip]);
   const [seattleTime, setSeattleTime] = useState<string>(() => {
     try {
       return new Intl.DateTimeFormat('en-US', {
@@ -276,38 +339,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </h2>
 
               {/* 4 Interactive Status & Info Micro-Icons */}
-              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <div ref={statusIconsRef} className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 {/* 1. Availability Dot */}
-                <div
-                  className="relative inline-flex items-center justify-center cursor-pointer"
-                  onMouseEnter={() => setIsStatusHovered(true)}
-                  onMouseLeave={() => setIsStatusHovered(false)}
-                  onFocus={() => setIsStatusHovered(true)}
-                  onBlur={() => setIsStatusHovered(false)}
-                  onClick={() => setIsStatusHovered((prev) => !prev)}
-                  tabIndex={0}
-                  role="button"
+                <button
+                  type="button"
+                  className="relative inline-flex items-center justify-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip('status');
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip(null);
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(':focus-visible')) setActiveStatusTooltip('status');
+                  }}
+                  onBlur={() => setActiveStatusTooltip((prev) => (prev === 'status' ? null : prev))}
+                  onClick={() => setActiveStatusTooltip('status')}
                   aria-label="Currently: Open to new opportunities"
                 >
                   <AnimatePresence>
-                    {isStatusHovered && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
-                      >
-                        <div
-                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
-                            isLightMode
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-neutral-800 text-white border border-white/10'
-                          }`}
-                        >
-                          Currently: Open to new opportunities
-                        </div>
-                      </motion.div>
+                    {activeStatusTooltip === 'status' && (
+                      <ClampedTooltip isLightMode={isLightMode}>
+                        Currently: Open to new opportunities
+                      </ClampedTooltip>
                     )}
                   </AnimatePresence>
 
@@ -319,78 +373,60 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     />
                     <span className={`relative w-2 h-2 rounded-full ${isLightMode ? 'bg-emerald-600' : 'bg-emerald-400'}`} />
                   </span>
-                </div>
+                </button>
 
                 {/* 2. Location Pin */}
-                <div
-                  className="relative inline-flex items-center justify-center cursor-pointer"
-                  onMouseEnter={() => setIsLocationHovered(true)}
-                  onMouseLeave={() => setIsLocationHovered(false)}
-                  onFocus={() => setIsLocationHovered(true)}
-                  onBlur={() => setIsLocationHovered(false)}
-                  onClick={() => setIsLocationHovered((prev) => !prev)}
-                  tabIndex={0}
-                  role="button"
+                <button
+                  type="button"
+                  className="relative inline-flex items-center justify-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip('location');
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip(null);
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(':focus-visible')) setActiveStatusTooltip('location');
+                  }}
+                  onBlur={() => setActiveStatusTooltip((prev) => (prev === 'location' ? null : prev))}
+                  onClick={() => setActiveStatusTooltip('location')}
                   aria-label={`Based in ${DESIGNER_INFO.location}${seattleTime ? ` – Local time: ${seattleTime}` : ''}`}
                 >
                   <AnimatePresence>
-                    {isLocationHovered && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
-                      >
-                        <div
-                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
-                            isLightMode
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-neutral-800 text-white border border-white/10'
-                          }`}
-                        >
-                          Based in {DESIGNER_INFO.location}{seattleTime ? ` · ${seattleTime}` : ''}
-                        </div>
-                      </motion.div>
+                    {activeStatusTooltip === 'location' && (
+                      <ClampedTooltip isLightMode={isLightMode}>
+                        Based in {DESIGNER_INFO.location}{seattleTime ? ` · ${seattleTime}` : ''}
+                      </ClampedTooltip>
                     )}
                   </AnimatePresence>
 
                   <span className="text-[13px] leading-none">
                     📍
                   </span>
-                </div>
+                </button>
 
                 {/* 3. Lightning Bolt */}
-                <div
-                  className="relative inline-flex items-center justify-center cursor-pointer"
-                  onMouseEnter={() => setIsEnergyHovered(true)}
-                  onMouseLeave={() => setIsEnergyHovered(false)}
-                  onFocus={() => setIsEnergyHovered(true)}
-                  onBlur={() => setIsEnergyHovered(false)}
-                  onClick={() => setIsEnergyHovered((prev) => !prev)}
-                  tabIndex={0}
-                  role="button"
+                <button
+                  type="button"
+                  className="relative inline-flex items-center justify-center cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip('energy');
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType === 'mouse') setActiveStatusTooltip(null);
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(':focus-visible')) setActiveStatusTooltip('energy');
+                  }}
+                  onBlur={() => setActiveStatusTooltip((prev) => (prev === 'energy' ? null : prev))}
+                  onClick={() => setActiveStatusTooltip('energy')}
                   aria-label="Powered by cold brew coffee and curiosity"
                 >
                   <AnimatePresence>
-                    {isEnergyHovered && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 4, scale: 0.94 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute bottom-full right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 mb-2.5 z-50 pointer-events-none"
-                      >
-                        <div
-                          className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shadow-lg ${
-                            isLightMode
-                              ? 'bg-[#111111] text-white'
-                              : 'bg-neutral-800 text-white border border-white/10'
-                          }`}
-                        >
-                          Powered by cold brew coffee and curiosity
-                        </div>
-                      </motion.div>
+                    {activeStatusTooltip === 'energy' && (
+                      <ClampedTooltip isLightMode={isLightMode}>
+                        Powered by cold brew coffee and curiosity
+                      </ClampedTooltip>
                     )}
                   </AnimatePresence>
 
@@ -399,7 +435,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                </div>
+                </button>
               </div>
             </div>
             <p className={`text-sm sm:text-base font-normal tracking-[-0.33px] ${isLightMode ? 'text-[#79716b]' : 'text-neutral-400'}`}>
