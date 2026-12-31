@@ -95,7 +95,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "UX Review",
     cardTags: ["UX Review", "Accessibility", "Usability", "Consulting", "Food"],
     figmaUrl: "https://www.figma.com/proto/Yi4skLvGbBc7dj1CSuBPyc/Get-Chef-d-UX-Review?node-id=8-687&viewport=2471%2C-470%2C0.22&t=2agswCaUj8SY8Wnn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=8%3A687&page-id=0%3A1&hide-ui=1",
-    heroImage: "/assets/aistudio/getchefd-thumb_eae328ab.jpg",
+    heroImage: "/assets/images/getchefd-thumb.jpg",
     statsSummary: "Comprehensive usability and accessibility audit paired with a prioritized design roadmap.",
     summary: "Conducted a UX review for GetChef'd as a consultant to pinpoint usability and accessibility gaps across the product and establish a clear, prioritized roadmap for the next phase of design work.",
     problem: "Key user journeys contained usability friction and accessibility issues that needed to be clearly documented, evaluated, and prioritized before investing in the next phase of product design.",
