@@ -87,6 +87,56 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ["B2B", "Automotive", "AI", "Enterprise", "SaaS", "Design Systems"]
   },
   {
+    id: "getchefd",
+    title: "GetChef'd + Kitchen Pass",
+    subtitle: "UX review and design roadmap for a culinary startup",
+    role: "UX Consultant",
+    timeline: "2026",
+    category: "UX Review",
+    cardTags: ["UX Review", "Accessibility", "Usability", "Consulting", "Food"],
+    figmaUrl: "https://www.figma.com/proto/Yi4skLvGbBc7dj1CSuBPyc/Get-Chef-d-UX-Review?node-id=8-687&viewport=2471%2C-470%2C0.22&t=2agswCaUj8SY8Wnn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=8%3A687&page-id=0%3A1&hide-ui=1",
+    heroImage: "/assets/aistudio/getchefd-thumb_eae328ab.jpg",
+    statsSummary: "Comprehensive usability and accessibility audit paired with a prioritized design roadmap.",
+    summary: "Conducted a UX review for GetChef'd as a consultant to pinpoint usability and accessibility gaps across the product and establish a clear, prioritized roadmap for the next phase of design work.",
+    problem: "Key user journeys contained usability friction and accessibility issues that needed to be clearly documented, evaluated, and prioritized before investing in the next phase of product design.",
+    solution: "Delivered a structured UX review mapping usability and accessibility findings alongside actionable recommendations organized into a phased design roadmap.",
+    researchInsights: [
+      "Audited core user flows to uncover friction points, clarity gaps, and interaction inconsistencies.",
+      "Evaluated interface contrast, hierarchy, and readability to surface actionable accessibility improvements.",
+      "Sequenced findings by user impact and effort to create a realistic roadmap for the next phase of design."
+    ],
+    designDecisions: [
+      {
+        title: "Usability Audit",
+        description: "Documented flow-by-flow usability issues with clear rationale and recommended design improvements."
+      },
+      {
+        title: "Accessibility Review",
+        description: "Identified accessibility barriers and practical fixes to support a more inclusive experience."
+      },
+      {
+        title: "Phased Design Roadmap",
+        description: "Translated review findings into prioritized next steps aligned with the upcoming design phase."
+      }
+    ],
+    metrics: [
+      { label: "Engagement", value: "Consulting", subtext: "Independent UX review and strategic audit" },
+      { label: "Focus Areas", value: "Usability & A11y", subtext: "End-to-end flow evaluation and accessibility review" },
+      { label: "Deliverable", value: "Roadmap", subtext: "Prioritized plan for the next phase of design work" }
+    ],
+    systemSpecs: [
+      { key: "Scope", value: "UX Review, Usability & Accessibility Audit" },
+      { key: "Role", value: "UX Consultant" },
+      { key: "Deliverable", value: "Interactive Figma Review & Phased Design Roadmap" }
+    ],
+    prototypeScreens: [
+      { name: "UX Review Overview", caption: "Executive summary of scope, goals, and key review themes", tag: "Overview" },
+      { name: "Usability & A11y Findings", caption: "Annotated screen-level audit highlighting priority issues", tag: "Audit" },
+      { name: "Design Roadmap", caption: "Sequenced recommendations for the next phase of design work", tag: "Roadmap" }
+    ],
+    tags: ["UX Review", "Accessibility", "Usability", "Consulting", "Food"]
+  },
+  {
     id: "strata-wealth",
     title: "TennisPal",
     subtitle: "Driving user growth with better onboarding and match scheduling",
