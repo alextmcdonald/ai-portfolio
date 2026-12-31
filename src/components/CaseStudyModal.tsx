@@ -566,9 +566,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                         light ? 'text-stone-950' : 'text-white'
                       }`}
                     >
-                      {currentStudy.title.endsWith('Case Study')
-                        ? currentStudy.title
-                        : `${currentStudy.title} Case Study`}
+                      {currentStudy.typeLabel
+                        ? `${currentStudy.title} ${currentStudy.typeLabel.replace(/\breview\b/i, 'Review')}`
+                        : currentStudy.title.endsWith('Case Study')
+                          ? currentStudy.title
+                          : `${currentStudy.title} Case Study`}
                     </h2>
                   </div>
 
@@ -985,7 +987,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                             light ? 'text-stone-500' : 'text-stone-400'
                           }`}
                         >
-                          Loading case study...
+                          Loading {currentStudy.typeLabel ?? 'case study'}...
                         </span>
                         {showEmbedFallback && (
                           <div className="pointer-events-auto mt-2 flex flex-col items-center gap-2.5">

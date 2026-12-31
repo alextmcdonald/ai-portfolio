@@ -5,6 +5,7 @@ export interface CaseStudy {
   role: string;
   timeline: string;
   category: string;
+  typeLabel?: string;
   cardTags?: string[];
   isNDA?: boolean;
   password?: string;

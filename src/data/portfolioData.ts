@@ -93,6 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: "UX Consultant",
     timeline: "2026",
     category: "UX Review",
+    typeLabel: "UX review",
     cardTags: ["UX Review", "Accessibility", "Usability", "Consulting", "Food"],
     figmaUrl: "https://www.figma.com/proto/Yi4skLvGbBc7dj1CSuBPyc/Get-Chef-d-UX-Review?node-id=8-687&viewport=2471%2C-470%2C0.22&t=2agswCaUj8SY8Wnn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=8%3A687&page-id=0%3A1&hide-ui=1",
     heroImage: "/assets/images/getchefd-thumb.jpg",

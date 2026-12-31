@@ -389,7 +389,11 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                             : 'border-white/15 bg-[#141414] text-white group-hover:border-white/40 hover:border-white/40'
                         }`}
                       >
-                        <span>{isPasswordLocked ? 'Unlock case study' : 'View case study'}</span>
+                        <span>
+                          {isPasswordLocked
+                            ? `Unlock ${study.typeLabel ?? 'case study'}`
+                            : `View ${study.typeLabel ?? 'case study'}`}
+                        </span>
                         {isPasswordLocked ? (
                           <Lock className="w-3.5 h-3.5 shrink-0" />
                         ) : (
